@@ -30,6 +30,7 @@ static const uint8_t STREAM_OBJ[] = {OBJ_PAT0, OBJ_PAT1, OBJ_SONG, OBJ_MOTION};
 #define RAW_LEN (sizeof(project_t) - RAW_OFF)   /* the patterns and the arrangement, contiguous */
 typedef char raw_fits[(RAW_LEN < 0xFFFFu) ? 1 : -1];
 typedef char raw_contiguous[(__builtin_offsetof(project_t, arr) == RAW_OFF + sizeof proj.pat) ? 1 : -1];
+typedef char settings_size[(sizeof(settings_t) == 32u) ? 1 : -1];   /* PC IN CH took the padding: the size is kept */
 
 static void arrange_defaults(void);
 static uint32_t packed_len;             /* the last save's (or load's) packed stream, bytes */
@@ -579,6 +580,12 @@ void project_apply_io(void)
     engine_out_loud(proj.set.out_loud);
     engine_usb_full(proj.set.usb_full);
     project_apply_cc();
+    project_apply_pc();
+}
+
+void project_apply_pc(void)
+{
+    engine_pc_config(proj.set.pc_ch >= 1 && proj.set.pc_ch <= 16 ? proj.set.pc_ch - 1 : SEQ_CH_OFF);
 }
 
 void project_apply_cc(void)

@@ -45,6 +45,8 @@ typedef struct {
                                           * beside it); applies at the next power-on. Older projects: 0, two */
     uint8_t cc_out;                      /* CC OUT: 0 OFF, 1 KNOBS, 2 ALL (CC_OUT_*). Older projects: 0, off */
     uint8_t mix_ch;                      /* MIX MIDI CH: 0 = its default (1), 1-16, 17 = OFF */
+    uint8_t pc_ch;                       /* PC IN CH: 0 = OFF, 1-16. It sits in what was the struct's padding,
+                                          * so the settings keep their size and older ones load it as 0, OFF */
 } settings_t;
 
 /* the song and the motion lanes: one blob, split across OBJ_SONG and OBJ_MOTION */
@@ -68,6 +70,7 @@ int project_save(void);                  /* 0 = saved and verified; -7 = too muc
 int project_save_settings(void);         /* the settings alone (proj.set as it is): 0 = saved */
 void project_apply_io(void);             /* the settings into the sequencer and the engine: MIDI, the output */
 void project_apply_cc(void);             /* CC OUT and MIX MIDI CH into the engine */
+void project_apply_pc(void);             /* PC IN CH into the engine */
 int project_mem_pct(void);
 void project_flash_changed(void);        /* a restore wrote the flash: the next save writes every object */               /* how full the room for patterns, song and motion is, % */
 

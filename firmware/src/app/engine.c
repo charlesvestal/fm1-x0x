@@ -685,6 +685,39 @@ int engine_cc_take(uint32_t *pkt)
     return 1;
 }
 
+/* ------------------------------------------------------- Program Change in --- */
+/* PC IN CH (GLO): Program Change n on that channel plays pattern n+1, so X0X follows another box's pattern
+ * changes (a drum machine sending one as it changes pattern). PCs from NPAT up have no pattern: they change
+ * nothing, as PCs on other channels do. */
+static volatile uint8_t pc_ch1 POOL;   /* PC IN CH + 1; 0 = OFF */
+static volatile uint8_t pc_pat POOL, pc_seen POOL;   /* the pattern the last followed PC cued, and how many were (UI) */
+static uint8_t pc_taken POOL;
+static const pattern_t *pc_pats POOL;   /* the project's patterns: a PC's number is one of theirs */
+void engine_pc_config(int ch) { pc_ch1 = (uint8_t)(ch >= 0 && ch < 16 ? ch + 1 : 0); }
+int engine_pc_take(int *pattern)
+{
+    uint8_t n = pc_seen;
+    if (n == pc_taken)
+        return 0;
+    pc_taken = n;
+    *pattern = pc_pat;
+    return 1;
+}
+/* A PC that names a pattern: every part cues it for the 909's next bar (at once when stopped) and a chain
+ * ends, as turning PRESETS on HOME does. A TR-8S, playing, sends its PC as it switches, 24-35 ms before the new
+ * pattern's first note (measured): one or two clocks before the bar line, so the cue plays on that line (seq_test.c
+ * test_ext_cue_last_tick). Stopped, it sends it on the pick. ISR: flag writes only */
+static void pc_in(int pc)
+{
+    if (pc >= NPAT || seq_song_playing(&seq) ||       /* a song playing decides itself; the PERF test's */
+        seq.pat != pc_pats)                           /* own three patterns are not the project's */
+        return;
+    seq_chain(&seq, 0, 0);
+    seq_cue(&seq, pc);
+    pc_pat = (uint8_t)pc;
+    pc_seen++;
+}
+
 /* ---------------------------------------------------------------- MIDI in --- */
 static volatile uint8_t bass_held[NBASS];   /* note held from MIDI, for legato = slide */
 static uint8_t brk_held POOL;          /* the break's slices held from MIDI (bit: key) */
@@ -727,6 +760,11 @@ static void midi_in(uint32_t pkt)
     case 0xFB: seq_continue(&seq); return;
     case 0xFC: seq_stop(&seq); return;
     default: break;
+    }
+    if (ty == 0xC0) {
+        if (pc_ch1 == ch + 1u)
+            pc_in(d1);
+        return;
     }
     if (ty == 0xB0) {
         if (d1 == 120 || d1 == 123) {                   /* all sound / notes off: the part's MIDI-held notes */
@@ -1243,6 +1281,7 @@ void engine_init(pattern_t *patterns, song_t *song, lane_t *lanes, const sound_t
     fxbus_init(&fx, dly_buf, DLY_LEN);
     master_init(&mst);
     seq_init(&seq, patterns);
+    pc_pats = patterns;
     seq.song = song;
     motion_init(&mot, lanes);
     mot.base = mot_base;

@@ -1,0 +1,130 @@
+# A Program Change while the hands are in the middle of something: what was on screen as the gesture began is
+# what it acts on. HOME's bank waits for the pattern keys and SAVE, a paste copies and CLEAR clears the pattern
+# of the moment they were asked for, and a held step is let be when the pattern changes under it.
+wait 300
+# P1: the 909's kick on steps 1 and 9
+tapkey b0
+tapkey w0
+tapkey w8
+expect hit0.0.8 1
+# PC IN CH 10
+tap GLO
+turn SELECT 9
+turn ALGO 10
+expect pcch 10
+tap HOME
+tap HOME
+expect view 0
+# P1's key held on HOME, PC 19 (P20): the bank waits for the release, and the next key is one pattern, not a chain
+key w0 down
+wait 50
+midi C9 13 00
+wait 100
+expect pattern 20
+expect pbank 0
+key w0 up
+wait 100
+expect pbank 1
+tapkey w2
+wait 100
+expect pattern 19
+expect cue 0
+# SAVE held on P1, P1-16 chosen, then PC 19: the paste still goes to P2, and copies P1
+tap OCT-
+expect pbank 0
+midi C9 00 00
+wait 100
+expect pattern 1
+press SAVE
+tap OCT-
+midi C9 13 00
+wait 100
+expect pattern 20
+expect pbank 0
+tapkey w1
+release SAVE
+wait 100
+expect pbank 1
+midi C9 01 00
+wait 100
+expect pattern 2
+expect pbank 0
+expect hit0.0.0 1
+expect hit0.0.8 1
+# CLEAR 909 asked on P2, PC 0 before the answer: P2 is cleared, P1 is not
+press SAVE
+tap REC
+release SAVE
+midi C9 00 00
+wait 100
+tap SEL
+wait 100
+expect pattern 1
+expect hit0.0.0 1
+midi C9 01 00
+wait 100
+expect hit0.0.0 0
+# GLO > CLEAR PATTERN asked on P1, PC 2 before the answer: P1 is cleared
+midi C9 00 00
+wait 100
+tap GLO
+turn SELECT 17
+tap SEL
+listen
+midi C9 02 00
+wait 100
+tap SEL
+wait 400
+said PATTERN CLEARED
+tap HOME
+midi C9 00 00
+wait 100
+expect pattern 1
+expect hit0.0.0 0
+expect hit0.0.8 0
+# stopped, a 909 step held while a PC switches the pattern: its release leaves the new pattern's step on
+tap EDIT
+tapkey b0
+tapkey w0
+expect hit0.0.0 1
+midi C9 01 00
+wait 100
+tapkey w0
+expect hit0.0.0 1
+midi C9 00 00
+wait 100
+key w0 down
+wait 50
+midi C9 01 00
+wait 50
+key w0 up
+wait 100
+expect pattern 2
+expect hit0.0.0 1
+# a PC for the pattern already there changes nothing: the tap takes the step off, as ever
+key w0 down
+wait 50
+midi C9 01 00
+wait 50
+key w0 up
+wait 100
+expect hit0.0.0 0
+# the same with a 303 step held on SEQ
+turn ALGO 2
+tap SEQ
+tapkey w0
+expect gate0.0 1
+midi C9 00 00
+wait 100
+tapkey w0
+expect gate0.0 1
+midi C9 01 00
+wait 100
+key w0 down
+wait 50
+midi C9 00 00
+wait 50
+key w0 up
+wait 100
+expect pattern 1
+expect gate0.0 1

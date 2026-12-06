@@ -31,6 +31,7 @@
  *   lane T V I S VALUE           set step S of the motion lane on sound pot T V I (in the part's
  *                                current pattern) to VALUE, making the lane if need be
  *   lanefill T V I A B           every step of that lane: A on the even ones, B on the odd
+ *   clocks N MS                  N MIDI clocks (F8), each followed by MS ms: a drum machine's clock
  *   midiclear                    forget the CCs sent (expect ccCH.N, ccouts, ccblockmax, notedrops)
  *   midirate N                   the computer takes N MIDI packets a second (0: as fast as they come)
  *   settrunc N                   the saved settings cut to N bytes (as an older firmware saved them)
@@ -963,6 +964,10 @@ static int expect(const char *what, const char *val)
         got = proj.set.cc_out;
     else if (!strcmp(what, "mixchset"))            /* MIX MIDI CH as saved: 0 the default (1), 1-16, 17 OFF */
         got = proj.set.mix_ch;
+    else if (!strcmp(what, "pcch"))                /* PC IN CH as saved: 0 OFF, 1-16 */
+        got = proj.set.pc_ch;
+    else if (!strcmp(what, "pbank"))               /* HOME's bank of patterns: 0 = 1-16, 1 = 17-32 */
+        got = ui.pbank;
     else if (!strcmp(what, "store_writes"))
         got = (int)store_writes;
     else if (!strcmp(what, "peak_db_max")) {
@@ -1195,6 +1200,16 @@ int main(int argc, char **argv)
                                                        * the last ones were added saved them */
             if (store_len[OBJ_SET] > atoi(a))
                 store_len[OBJ_SET] = atoi(a);
+        } else if (!strcmp(cmd, "clocks")) {
+            int k, n = atoi(a), ms = atoi(b);
+            if (n < 1 || ms < 1) {
+                printf("line %d: clocks N MS: how many, and the ms after each\n", lineno);
+                return 2;
+            }
+            for (k = 0; k < n; k++) {
+                min_q[mi_w++ % MQ] = 0x0Fu | 0xF8u << 8;
+                run_ms((uint32_t)ms);
+            }
         } else if (!strcmp(cmd, "midi")) {
             uint32_t s = (uint32_t)strtoul(a, 0, 16), d1 = (uint32_t)strtoul(b, 0, 16), d2 = (uint32_t)strtoul(c, 0, 16);
             uint32_t cin = s >= 0xF0 ? 0x0F : s >> 4;

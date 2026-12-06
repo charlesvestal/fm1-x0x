@@ -601,6 +601,7 @@ OCT+ while you hold SAVE.
 
 - On HOME, press a white key or turn PRESETS.
 - On any other screen, hold HOME and press a white key.
+- From another device, send a Program Change (see [Program Change](#program-change)).
 
 While X0X plays, the new pattern starts at the end of the bar, so you can press the key early.
 While it's stopped, the pattern changes right away.
@@ -913,6 +914,7 @@ value.
 | 909 … BREAK MIDI CH | Sets each part's MIDI channel, for notes and CCs in both directions. Choose 1–16, or OFF to ignore MIDI for that part and send none. |
 | CC OUT | Sends knobs as MIDI CCs. OFF (the default) sends none. KNOBS sends the knobs you turn. ALL also sends what knob motion and p-locks play. See [MIDI CC](#midi-cc). |
 | MIX MIDI CH | Sets the MIDI channel for the mixer's levels, the effects and the master: 1 (the default) to 16, or OFF. |
+| PC IN CH | Sets the MIDI channel X0X takes Program Changes on, 1–16, so another device can switch its patterns. OFF (the default) ignores them. See [Program Change](#program-change). |
 | OUTPUT | NORMAL, or LOUD for 6 dB more from the headphones, the line out and USB audio. Use LOUD if your headphones are too quiet. Keep the master's LIMIT on so it doesn't clip. |
 | USB AUDIO | With FOLLOWS KNOB (the default), the MASTER knob also sets the level of USB audio. With FULL, USB audio stays at full level, so you can record with the speaker turned down. |
 | LIGHTS | ON lights the keys, and lights the buttons dimly so you can read them. KEYS lights only the keys. OFF turns both off. |
@@ -1071,6 +1073,24 @@ whatever part is on screen.
 
 X0X doesn't record MIDI notes for the break, or on the SONG screen. If NOTES OUT is on too, make sure
 your DAW doesn't send X0X's notes back while you record, or they're written again.
+
+### Program Change
+
+X0X can switch patterns along with another device, such as a drum machine that sends a Program
+Change when its pattern changes. Press GLO and set PC IN CH to the channel it sends them on.
+
+Program Change 0 plays pattern 1, 1 plays pattern 2, and so on up to 31, which plays pattern 32.
+X0X ignores higher numbers and other channels. Some devices show these numbers starting from 1.
+
+A Program Change works like turning PRESETS on HOME. All five parts switch at the end of the bar, or
+right away when X0X is stopped. If you were playing several patterns in a row, that ends.
+
+- If the other device also sends Program Changes for its kits, as a TR-8S does, send those on a
+  different channel.
+- A drum machine often sends its notes on the same channel. If you don't want X0X's 909 to play or
+  record them, set 909 MIDI CH to OFF.
+- While a song plays, and on the SONG screen, the song chooses the patterns, so X0X ignores Program
+  Changes. While you record a song, they're recorded as pattern changes.
 
 ### MIDI CC
 
