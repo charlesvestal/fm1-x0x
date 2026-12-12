@@ -4,6 +4,9 @@
 
   tools/manual_html.py [IN.md [OUT.html]] [--fragment]
 
+docs/MANUAL-ja.md -> docs/manual-ja.html is the Japanese translation, made the same way (the language is in the
+file's name). Its headings say the English manual's ids, so a link works in both: ### リスト {#lists}
+
 --fragment writes the page without its <!doctype>/<html>/<head>/<body> wrapper (for hosts that
 add their own); the default is a complete document that opens in any browser.
 
@@ -66,6 +69,7 @@ table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-
 th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
 th { font-family: "Barlow Semi Condensed", "Barlow", sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: .82rem; color: var(--muted); }
 td:first-child { white-space: nowrap; }
+.table.tasks td:first-child { white-space: normal; min-width: 9rem; width: 32%; }
 .lede { color: var(--muted); margin-bottom: 1.6rem; }
 .status { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; }
 .status p { margin: 0; }
@@ -104,7 +108,7 @@ SCRIPT = """<script>
   const tables = [...document.querySelectorAll(".table")];
   tables.forEach((t) => {
     const th = t.querySelector("th");
-    t.setAttribute("aria-label", "Table" + (th ? ": " + th.textContent : ""));
+    t.setAttribute("aria-label", "@TABLE@" + (th ? ": " + th.textContent : ""));
   });
   const fit = () => tables.forEach((t) => {
     if (t.scrollWidth > t.clientWidth + 1) { t.tabIndex = 0; t.setAttribute("role", "region"); }
@@ -125,6 +129,28 @@ def inline(t):
     for name, col in PART_COLOURS.items():          # a part named at the start of a table cell gets its swatch
         t = re.sub(rf"^<strong>{name}</strong>", f'<span class="swatch" style="background:{col}"></span><strong>{name}</strong>', t)
     return t
+
+
+# the words the page itself adds, by language
+WORDS = {
+    "en": {"contents": "Contents", "command": "Command", "commands": "Commands", "table": "Table", "skip": "Skip to content",
+           "title": "Manual · X0X", "about": "The manual for X0X, groovebox firmware for the M-VAVE FM-1."},
+    "ja": {"contents": "目次", "command": "コマンド", "commands": "コマンド", "table": "表", "skip": "本文へスキップ",
+           "title": "マニュアル · X0X", "about": "X0X のマニュアル。M-VAVE FM-1 用グルーヴボックスファームウェアです。"},
+}
+W = WORDS["en"]
+CSS_JA = """body { font-family: "Barlow", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI",
+       "Noto Sans JP", "Meiryo", sans-serif; }
+"""
+
+
+def width(t):                                         # a kana or kanji is as wide as two letters
+    return sum(2 if ord(c) > 0x2E80 else 1 for c in re.sub(r"\]\([^)]*\)", "]", t))
+
+
+def heading(t):                                       # "リスト {#lists}" -> its text and its id
+    m = re.match(r"(.*?)\s*\{#([a-z0-9-]+)\}$", t)
+    return (m.group(1), m.group(2)) if m else (t, slug(t))
 
 
 def slug(title):
@@ -161,7 +187,7 @@ def convert(md):
             j = i + 1
             while j < len(lines) and not lines[j].startswith("```"):
                 j += 1
-            label = "Command" if j - i == 2 else "Commands"     # a pre scrolls: the keyboard can reach it
+            label = W["command"] if j - i == 2 else W["commands"]     # a pre scrolls: the keyboard can reach it
             out.append(f'<pre tabindex="0" aria-label="{label}"><code>' + html.escape("\n".join(lines[i + 1:j]), quote=False) +
                        "</code></pre>")
             i = j + 1
@@ -201,15 +227,16 @@ def convert(md):
         elif ln.startswith("## "):
             t = ln[3:].strip()
             m = re.match(r"(\d+)\. (.+)", t)
-            if t == "Contents":
+            if t == W["contents"]:
                 contents = True
-                out.append('<nav class="contents" aria-label="Contents"><h2 id="contents">Contents</h2>')
+                out.append(f'<nav class="contents" aria-label="{t}"><h2 id="contents">{t}</h2>')
             elif m:
                 out.append(f'<h2 id="s{m.group(1)}"><span class="num">{m.group(1)}</span>{inline(m.group(2))}</h2>')
             else:
                 out.append(f'<h2 id="{slug(t)}">{inline(t)}</h2>')
         elif ln.startswith("### "):
-            out.append(f'<h3 id="{slug(ln[4:])}">{inline(ln[4:])}</h3>')
+            t, at = heading(ln[4:].strip())
+            out.append(f'<h3 id="{at}">{inline(t)}</h3>')
         elif ln.strip() == "---":
             if contents:
                 out.append("</nav>")
@@ -221,7 +248,8 @@ def convert(md):
                 rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
                 i += 1
             head, body = rows[0], [r for r in rows[1:] if not set("".join(r)) <= set("-: ")]
-            out.append('<div class="table"><table><thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in head) +
+            tasks = " tasks" if any(width(r[0]) > 24 for r in body) else ""    # sentences in the first column: they wrap
+            out.append(f'<div class="table{tasks}"><table><thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in head) +
                        "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>"
                                                          for r in body) + "</tbody></table></div>")
             continue
@@ -259,32 +287,34 @@ def convert(md):
 
 def main():
     args = [a for a in sys.argv[1:] if a != "--fragment"]
-    global EMBED
+    global EMBED, W
     fragment = "--fragment" in sys.argv
     EMBED = fragment
     src = Path(args[0]) if args else SRC / "docs" / "MANUAL.md"
-    dst = Path(args[1]) if len(args) > 1 else SRC / "docs" / "manual.html"
-    md = src.read_text()
+    dst = Path(args[1]) if len(args) > 1 else SRC / "docs" / src.with_suffix(".html").name.replace("MANUAL", "manual")
+    md = src.read_text(encoding="utf-8")
+    lang = "ja" if src.stem.endswith("-ja") else "en"
+    W = WORDS[lang]
     h1 = re.search(r"^# (.+)$", md, re.M)
-    title, what = ("Manual · X0X", "The manual") if not h1 or h1.group(1) == "X0X" else (f"{h1.group(1)} · X0X", h1.group(1))
+    title, what = (W["title"], W["about"]) if not h1 or h1.group(1) == "X0X" else (f"{h1.group(1)} · X0X", f"{h1.group(1)} for X0X, groovebox firmware for the M-VAVE FM-1.")
     body = convert(md)
     page = (f"<title>{html.escape(title)}</title>\n"
-            f'<meta name="description" content="{html.escape(what)} for X0X, groovebox firmware for the M-VAVE FM-1.">\n'
+            f'<meta name="description" content="{html.escape(what)}">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&'
             'family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400&display=swap">\n'
-            f"<style>{CSS}</style>\n<main>\n{body}\n</main>\n{SCRIPT}")
+            f"<style>{CSS}{CSS_JA if lang == 'ja' else ''}</style>\n<main>\n{body}\n</main>\n{SCRIPT.replace('@TABLE@', W['table'])}")
     skip = re.search(r'</nav>\n<hr>\n<h2 id="([^"]+)"', body)     # past the contents, or to the page
-    page = page.replace("<main>", f'<a class="skip" href="#{skip.group(1) if skip else "content"}">Skip to content</a>\n'
+    page = page.replace("<main>", f'<a class="skip" href="#{skip.group(1) if skip else "content"}">{W["skip"]}</a>\n'
                         '<main id="content">', 1)
     if not fragment:
         head, _, rest = page.partition('<a class="skip"')
         rest = '<a class="skip"' + rest
-        page = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        page = ('<!doctype html>\n<html lang="' + lang + '">\n<head>\n<meta charset="utf-8">\n'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head +
                 "</head>\n<body>\n" + rest + "</body>\n</html>\n")
-    dst.write_text(page)
+    dst.write_text(page, encoding="utf-8")
     print(f"{dst}: {len(page)} bytes")
 
 

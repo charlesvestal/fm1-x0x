@@ -81,8 +81,59 @@ turn K1 -20
 tap REC
 expect lanes 1
 shot gs_motion.png
-# 10. save
+# 10. a second pattern, from the first: HOME, hold SAVE and press white key 2 (no question, it is empty), then
+# white key 2 to play it, from the next bar
+tap HOME
+expect view 0
+press SAVE
+wait 400
+tapkey w1
+release SAVE
+tapkey w1
+expect cue 2
+wait 2500
+expect pattern 2
+expect ppat2 2
+shot gs_home2.png
+# 11. change it: ALGORITHM back to 909, EDIT, black key 2, white keys 14, 15 and 16; pattern 1 stays as it was
+turn ALGO -2
+tap EDIT
+expect part 0
+tapkey b1
+tapkey w13
+tapkey w14
+tapkey w15
+expect hit0.1.13 1
+expect hit0.1.15 1
+expect hit0.0.0 1
+# 12. a song: PLAY to stop, HOME twice, white keys 1, 1, 1, 2, PLAY
 tap PLAY
+expect playing 0
+tap HOME
+tap HOME
+expect view 6
+tapkey w0
+tapkey w0
+tapkey w0
+tapkey w1
+expect songlen 4
+expect songbar3.0 1
+expect songbar4.0 2
+tap PLAY
+wait 200
+expect songon 1
+expect songpos 1
+expect hit0.1.13 0
+expect hit0.0.0 1
+shot gs_song.png
+wait 2000
+expect songpos 2
+wait 4000
+expect songpos 4
+expect hit0.1.13 1
+# 13. save
+tap PLAY
+expect playing 0
 tap SAVE
 wait 100
 expect store_writes 6

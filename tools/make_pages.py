@@ -11,7 +11,7 @@
                               x0x_breaks.js inlined; Chrome or Edge, Web MIDI)
   backup/index.html           the project to a file and back (web/backup/index.html; Chrome or Edge, Web MIDI)
   manual/index.html, img/     the manual (tools/manual_html.py, from docs/MANUAL.md)
-  manual-ja/index.html        its Japanese translation (docs/manual-ja.html; the manual's img/)
+  manual-ja/index.html        its Japanese translation (docs/MANUAL-ja.md; the manual's img/)
   new/index.html, img/new/    what's new in each version (the same, from docs/NEW.md)
   firmware/x0x-VERSION.fwsc   the package the installer writes; also the download
 
@@ -87,7 +87,7 @@ install it at your own risk.</div>
 <nav class="ways" aria-label="Get X0X">
   <a href="emu/"><strong>Try it in the browser</strong><span>Listen right here, and play it with a mouse, a touch screen or the keyboard. It runs the same code as the FM-1, so you don't need one.</span></a>
   <div class="card"><strong><a href="install/">Install v__VERSION__</a> <a class="new" href="new/">What's new?</a></strong><span>Connect your FM-1 by USB and install from Chrome or Edge. There's nothing to install on your computer.</span></div>
-  <a href="manual/"><strong>Manual</strong><span>Get started in ten steps, then read about everything else.</span></a>
+  <a href="manual/"><strong>Manual</strong><span>Make your first beat, a second pattern and a song, then look up the rest.</span></a>
   <a href="breaks/"><strong>Your own breaks</strong><span>Drop in your own loops and send them to the BREAK part from Chrome or Edge.</span></a>
   <a href="backup/"><strong>Back up your project</strong><span>Save your project to a file and load it back later. You can keep as many as you like.</span></a>
   <a href="https://charlesvestal.github.io/fm1-reader/"><strong>Screen reader</strong><span>Hear what the screen shows, in the page's own voice or through your own screen reader.</span></a>
@@ -138,10 +138,13 @@ def main(pkg, version, out):
     subprocess.run([sys.executable, str(SRC / "tools" / "manual_html.py"), str(SRC / "docs" / "MANUAL.md"),
                     str(out / "manual" / "index.html")], check=True, capture_output=True)
     shutil.copytree(SRC / "docs" / "img", out / "manual" / "img")
-    # the Japanese translation (a complete page, kept by hand): the English manual's pictures
+    # the Japanese translation (from docs/MANUAL-ja.md): the English manual's pictures
     (out / "manual-ja").mkdir(exist_ok=True)
-    ja = (SRC / "docs" / "manual-ja.html").read_text(encoding="utf-8")
-    (out / "manual-ja" / "index.html").write_text(ja.replace('src="img/', 'src="../manual/img/'), encoding="utf-8")
+    page = out / "manual-ja" / "index.html"
+    subprocess.run([sys.executable, str(SRC / "tools" / "manual_html.py"), str(SRC / "docs" / "MANUAL-ja.md"), str(page)],
+                   check=True, capture_output=True)
+    ja = page.read_text(encoding="utf-8")
+    page.write_text(ja.replace('src="img/', 'src="../manual/img/'), encoding="utf-8")
     # what's new (the same converter; its pictures beside it)
     subprocess.run([sys.executable, str(SRC / "tools" / "manual_html.py"), str(SRC / "docs" / "NEW.md"),
                     str(out / "new" / "index.html")], check=True, capture_output=True)

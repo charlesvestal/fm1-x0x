@@ -1,11 +1,14 @@
 # X0X
 
 X0X turns your M-VAVE FM-1 into a groovebox. It has a 909, an 808, two 303s and a breakbeat
-player, all playing at once, in stereo. Each part can play its own pattern. You can arrange
-patterns into a song, record your knob moves, and give single steps a sound and a chance of their
-own.
+player, and they all play at once, in stereo. You write patterns, switch between them as you play,
+and put them in order to make a song.
 
-To see what changed in this version, read [What's new](https://charlesvestal.github.io/fm1-x0x/new/).
+New to X0X? Start with [Getting started](#s2). If you want to do one particular thing, look it up
+in [How do I…](#how-do-i).
+
+To see what changed in this version, read [What's
+new](https://charlesvestal.github.io/fm1-x0x/new/).
 
 This manual is also in Japanese: [日本語版](https://charlesvestal.github.io/fm1-x0x/manual-ja/).
 
@@ -24,9 +27,9 @@ This manual is also in Japanese: [日本語版](https://charlesvestal.github.io/
 7. TB-3PO
 8. Break
 9. Patterns
-10. Recording
-11. Knob motion, p-locks and probability
-12. Song
+10. Song
+11. Recording
+12. Knob motion, p-locks and probability
 13. Effects
 14. Mix and master
 15. Settings and saving
@@ -39,33 +42,42 @@ This manual is also in Japanese: [日本語版](https://charlesvestal.github.io/
 
 ## 1. Install
 
-To try it first, open the [X0X emulator](https://charlesvestal.github.io/fm1-x0x/emu/). It runs
-the same code in your browser, with sound, and you play it with a mouse, a touch screen or the
-keyboard.
+To try X0X before you install it, open the [X0X
+emulator](https://charlesvestal.github.io/fm1-x0x/emu/). It runs the same code in your browser,
+with sound. You can play it with a mouse, a touch screen or the computer's keyboard.
 
-To install, open the [web installer](https://charlesvestal.github.io/fm1-x0x/install/) in Chrome or
-Edge, connect your FM-1 with a USB data cable and press Install. Don't unplug it while it's
-writing. When it finishes, the FM-1 restarts into X0X.
+To install X0X on your FM-1:
 
-To update, do the same. An update keeps your project: the patterns, sounds, song and settings.
-Installing another firmware doesn't keep it, because that firmware keeps its own things in the
-same memory. When you come back to X0X, you start with an empty project. To keep your project,
-save it to a file first (see [Back up your project](#back-up-your-project)).
+1. Open the [web installer](https://charlesvestal.github.io/fm1-x0x/install/) in Chrome or Edge.
+2. Connect the FM-1 to your computer with a USB data cable.
+3. Press Install, and leave the cable in until it finishes. The FM-1 then restarts into X0X.
 
-To go back to M-VAVE's firmware, use "Back to the stock firmware" at the bottom of the same page.
-Download the FM-1 file from the link there, choose it and press the button. If the FM-1 doesn't
-take it, use the V15 file from the second link. M-VAVE's own updater, M-UPGRADE, works too.
-M-UPGRADE 3.11 finds this version of X0X but not older ones. With an older one it says "A USB MIDI
-device is present but did not answer", so use the button instead.
+To update X0X, do the same again. Your patterns, sounds, song and settings stay as they are.
 
-> Installing other firmware is at your own risk. If your FM-1 ever won't start, see
-> [Recovering an FM-1 that won't start](#recovering-an-fm-1-that-won-t-start).
+If you install a different firmware, you lose your X0X project, because the other firmware uses
+the same memory. To keep the project, save it to a file first (see [Back up your
+project](#back-up-your-project)).
+
+> Installing other firmware is at your own risk. If your FM-1 ever won't start, see [Recovering an
+> FM-1 that won't start](#recovering-an-fm-1-that-won-t-start).
+
+### Go back to M-VAVE's firmware
+
+1. Open the same [web installer](https://charlesvestal.github.io/fm1-x0x/install/) and go to "Back
+   to the stock firmware" at the bottom of the page.
+2. Download the FM-1 file from the link there.
+3. Choose the file and press the button. If the FM-1 doesn't take it, use the V15 file from the
+   second link.
+
+You can also use M-VAVE's own updater, M-UPGRADE. M-UPGRADE 3.11 finds this version of X0X, but
+not older ones. If it says "A USB MIDI device is present but did not answer", use the web
+installer instead.
 
 <details><summary>Install from the command line</summary>
 
-Download the firmware file (for example `x0x-1.0.fwsc`) from the
-[releases page](https://github.com/charlesvestal/fm1-x0x/releases) and get the X0X source from
-GitHub. Install Python 3 and run `pip3 install mido python-rtmidi`. Then run:
+Download the firmware file (for example `x0x-1.0.fwsc`) from the [releases
+page](https://github.com/charlesvestal/fm1-x0x/releases) and get the X0X source from GitHub.
+Install Python 3 and run `pip3 install mido python-rtmidi`. Then run:
 
 ```
 python3 tools/fm1_install.py x0x-1.0.fwsc
@@ -79,117 +91,188 @@ The web installer on hugelton.github.io installs Felucca, not X0X.
 
 ## 2. Getting started
 
-This five-minute tour takes you from switching on to saving your first beat. When X0X starts, the
-screen shows the 909 and every part is empty.
+This tour takes about ten minutes. You'll make a beat, add a 303 line, make a second pattern and
+put the two in a song. When X0X starts, the screen shows the 909 and every pattern is empty.
 
-1. **Add a kick.** Press black key 1 to pick the bass drum, and you'll hear it. Then press white
-   keys 1, 5, 9 and 13.
+Count the white keys 1 to 16 from the left, and the black keys 1 to 11.
+
+1. **Add a kick.** Press black key 1 to choose the bass drum. You hear it. Then press white keys
+   1, 5, 9 and 13.
 2. **Press PLAY.** The kick plays on every beat.
-3. **Add a clap.** Press black key 7, then white keys 5 and 13. While the pattern plays, picking
-   a drum is silent, so you don't add a stray hit.
+3. **Add a clap.** Press black key 7, then white keys 5 and 13. You don't hear a drum when you
+   choose it while the pattern plays, so you can't add a stray hit by accident.
 4. **Add open hats.** Press black key 9, then white keys 3, 7, 11 and 15.
-5. **Write a 303 line.** Turn ALGORITHM two clicks clockwise to 303A and press ARP. Press OCT+,
-   and each press writes a new line. Keep going until you like one.
-6. **Shape the 303.** Press EDIT. The knobs now work the 303's filter: KNOB 1 opens and closes it,
-   and KNOB 2 sets the resonance.
-7. **Add the break.** Turn ALGORITHM two more clicks to BREAK and press all 16 white keys, so the
-   break plays through the whole bar.
+5. **Add a 303 line.** Turn ALGORITHM two clicks clockwise to 303A and press ARP. Press OCT+ to
+   write a new line. Keep pressing it until you hear one you like.
+6. **Shape the 303's sound.** Press EDIT. Turn KNOB 1 to open and close the filter, and KNOB 2 to
+   set the resonance.
+7. **Add the break.** Turn ALGORITHM two more clicks to BREAK and press all 16 white keys. The
+   break now plays through the whole bar.
 8. **Mute a part.** Press HOME, then press black key 5 to mute the break. Press it again to bring
-   it back.
-9. **Record a filter sweep.** Turn ALGORITHM back to 303A and press EDIT. Press REC, slowly turn
-   KNOB 1 for a bar or two, then press REC again. Now the sweep plays every time the pattern
-   comes round.
-10. **Save.** Press PLAY to stop, then press SAVE. Everything is kept when you switch off. X0X
-    also saves by itself a few seconds after you stop (see section 15).
+   the break back.
+9. **Record a filter sweep.** Turn ALGORITHM back to 303A and press EDIT. Press REC, turn KNOB 1
+   slowly for a bar or two, then press REC again. The sweep now plays every time the pattern
+   repeats.
+10. **Make a second pattern.** Press HOME. The boxes at the top are your patterns, one for each
+    white key. Hold SAVE and press white key 2 to copy pattern 1 to pattern 2. Let go of SAVE and
+    press white key 2 to switch to the copy. It starts at the next bar.
+11. **Change the second pattern.** Turn ALGORITHM back to 909 and press EDIT. Press black key 2
+    for the snare, then white keys 14, 15 and 16 for a fill. Pattern 1 stays as it was.
+12. **Put them in a song.** Press PLAY to stop. Press HOME twice to open the SONG screen. Press
+    white keys 1, 1, 1 and 2. That writes three bars of pattern 1 and one bar of pattern 2. Press
+    PLAY to hear the song.
+13. **Save.** Press PLAY to stop, then press SAVE. Your work is still there when you switch the
+    FM-1 off and on again.
 
-Next, section 9 shows you how to make more patterns and switch between them, and section 12 how
-to arrange them into a song.
+To learn more about switching and copying patterns, read [Patterns](#s9). To learn more about
+arranging them, read [Song](#s10). If you're not sure what a button does, hold it for a second and
+the screen tells you.
+
+### The words
+
+- A **part** is one of X0X's five instruments: 909, 808, 303A, 303B and BREAK.
+- A **track** is one sound of a drum machine, such as the 909's kick.
+- A **step** is one box of the grid, and it's usually a 16th note. A bar has 16 steps, and each
+  white key is one step.
+- A **pattern** (P1 to P32) holds the steps of all five parts. It repeats until you choose
+  another.
+- A **chain** plays a row of patterns one after another, a bar each.
+- A **song** is a list of bars. You choose the pattern for each bar.
+- **Knob motion** is a knob movement that you record into a pattern.
+- A **p-lock** (parameter lock) gives one step its own knob setting.
+- The **probability** of a step is the chance that it plays.
+
+### How do I…
+
+"Hold HOME and press…" means keep HOME down while you press the next control.
+
+| How do I… | Do this |
+|---|---|
+| choose a part | Turn ALGORITHM. |
+| write a beat | On the 909 or 808, press a black key to choose a drum, then press white keys to place it. |
+| take a hit off | Tap its white key again. |
+| add an accent | Hold ENV and press the step's white key. |
+| write a 303 line for me | Choose a 303, press ARP and press OCT+. |
+| write a 303 note by hand | Choose a 303 and press SEQ. Hold a step's white key and turn KNOB 1 to set the note. |
+| play the 303 from the keys | Choose a 303 and press REC. What you play is written into the pattern. To play without writing, use [free play](#play-the-303-without-recording). |
+| make a 303 note longer | On SEQ, hold its step and press a later step. |
+| make a pattern longer | Choose a drum machine or a 303, press SEQ and turn LENGTH up, to 64 steps at most. Each part has its own LENGTH. Press OCT+ to see the next 16 steps. |
+| start a second pattern | Press HOME and press white key 2. It's empty until you write in it. |
+| copy a pattern | Hold SAVE and press the white key of the pattern to copy to. |
+| switch patterns | Hold HOME and press a white key. This works on any screen. |
+| switch one part's pattern | Go to the part's own screen and turn PRESETS. The other parts keep theirs. |
+| play several patterns in a row | On HOME, hold the first pattern's white key and press the last one's. |
+| play patterns in my own order | Press HOME until you see SONG. Press a white key for each bar, then press PLAY. |
+| clear one part | Go to the part's screen, hold SAVE and press REC. X0X asks first. This clears only the pattern the part is playing. |
+| clear a whole pattern | Press GLO and choose CLEAR PATTERN. |
+| undo | Hold HOME and press REC. To redo, hold HOME and press PLAY. |
+| mute a part | On HOME, press black keys 1 to 5. |
+| mute one drum | On the 909 or 808, hold HOME and press the drum's black key. |
+| change the tempo | Hold HOME and turn SELECT. To tap it in, hold HOME and tap SEQ in time. |
+| add swing | Press HOME and turn KNOB 2. |
+| change a part's volume | Press LFO until you see PARTS. Press black key 1 to 5 for the part and turn KNOB 1. |
+| add reverb or delay | Press LFO until you see PARTS. Press black key 1 to 5 for the part. Turn KNOB 3 for reverb or KNOB 4 for delay. |
+| record a knob | Press REC, press PLAY and turn the knob. To clear it, hold SAVE and turn the knob. |
+| give one step its own sound | On EDIT, hold the step and turn a knob. |
+| make a step play sometimes | Hold the step and turn SELECT. |
+| put a knob back to its default | Hold ENV and turn the knob. |
+| load my own drum loops | Use the [break loops page](https://charlesvestal.github.io/fm1-x0x/breaks/) in Chrome or Edge. |
+| save | Press SAVE. X0X also saves by itself a few seconds after you stop. |
+| keep more than one project | Save each one to your computer with the [backup page](https://charlesvestal.github.io/fm1-x0x/backup/). |
 
 ---
 
 ## 3. Controls
 
-The drawing at the top of the manual names every control. Here they are in more detail.
+The drawing at the top of the manual names every control, and this table says what each one does.
 
-A button that opens a screen always opens the same one. Press it again for that screen's next
-page. SEQ, EDIT and ARP show the part you choose with ALGORITHM.
+Each screen has its own button. Press the button again, or turn SELECT, for that screen's next
+page. X0X remembers the page, so a button takes you back to the one you used last. SEQ, EDIT and
+ARP show the part you chose with ALGORITHM.
 
 | Control | What it does |
 |---|---|
 | MASTER | Sets the volume. |
-| SELECT | Moves to the previous or next page. In a list, it moves up and down. Hold a step and turn it to set the step's chance (section 11). |
-| PRESETS | Picks the next pattern. On a part's screen it changes that part only, and on HOME all five. |
-| ALGORITHM | Picks the part: 909, 808, 303A, 303B or BREAK. In a list, it changes the value. |
-| OCT-, OCT+ | Move through the steps, 16 at a time (1–16 … 49–64). On HOME and SONG, they switch between patterns 1–16 and 17–32. On the 303 keyboard, they change the octave. On TB-3PO, they mutate the line or write a new one. |
-| KNOB 1–4 | Set the four values at the bottom of the screen. Each click is one step, however quickly you turn a few, and when you spin them they speed up. Hold ENV and turn one to put it back to its default. |
+| SELECT | Goes to the next or previous page. In a list, it moves up and down. Hold a step and turn it to set the chance that the step plays (see [Probability](#probability)). |
+| PRESETS | Goes to the next or previous pattern. On a part's screen, only that part changes. On HOME, all five change. |
+| ALGORITHM | Chooses the part: 909, 808, 303A, 303B or BREAK. In a list, it changes the value. |
+| OCT-, OCT+ | Show the previous or next 16 steps. On HOME and SONG, they switch between patterns 1–16 and 17–32. When the keys play a 303, they change the octave. On TB-3PO, OCT+ writes a new line and OCT- changes the one you have. |
+| KNOB 1–4 | Set the four values at the bottom of the screen. Turn slowly to go one step at a time, or spin a knob to go faster. Hold ENV and turn a knob to put it back to its default. |
 | FX | Opens the reverb and the delay. |
-| SEL | Shows everything on this screen as a list, including the settings that are on no page (see Lists). In a question, it means yes. |
-| ENV | Hold it while you press keys to add an accent. Hold it and turn a knob to put the knob back to its default. |
-| LFO | Opens the mixer and the master. Hold it while you press keys to add a slide. |
-| EDIT | Opens the selected part's sound. The keys still write its steps. |
+| SEL | Shows everything on this screen as a list, with some extra settings (see [Lists](#lists)). When X0X asks a question, SEL means yes. |
+| ENV | Hold it and press a step to add an accent. Hold it and turn a knob to put the knob back to its default. |
+| LFO | Opens the mixer and the master. Hold it and press a key to add a slide on a 303. |
+| EDIT | Opens the part's sound. The keys still write steps. |
 | GLO | Opens the settings. Press it again to close them. |
-| HOME | Opens the pattern: all five parts, which pattern they play, and their mutes. Press it again for the song, and again to come back. In a list, it goes back. In a question, it means no. |
-| SAVE | Saves everything (while it plays, when you stop). Hold it to copy the pattern, then press a white key to paste it. |
-| ARP | Opens TB-3PO, which writes 303 lines for you (on a 303). |
-| SEQ | Opens the selected part's steps, with its LENGTH and RATE (on a 303, also DIRECTION and TRANSPOSE). |
+| HOME | Opens the pattern screen, with all five parts, their patterns and their mutes. Press it again for the song, and again to come back. In a list, it goes back. When X0X asks a question, HOME means no. |
+| SAVE | Saves everything. If X0X is playing, it saves when you stop. Hold it and press a white key to copy the pattern there. |
+| ARP | Opens TB-3PO, which writes 303 lines for you. It works on a 303. |
+| SEQ | Opens the part's steps. The drum machines and the 303s have LENGTH and RATE here, and the 303s also have DIRECTION and TRANSPOSE. The break has its [generator](#choose-how-much-it-jumps-around). |
 | PLAY | Starts and stops. |
-| REC | Turns recording on and off. It records drum hits, 303 notes, knob moves, and on the SONG screen the song. On a 303, the keys become a keyboard while it's on. |
-| White keys | Pick steps. On HOME, they pick patterns. On MASTER and FX, they do nothing. |
-| Black keys | Pick drum tracks, or play the break's slices. On HOME they mute parts, and on the mixer they pick a channel. |
+| REC | Turns recording on and off. You can record drum hits, 303 notes and knob moves, and on the SONG screen, the song. While it's on, the keys play the 303 like a keyboard. |
+| White keys | Choose steps. On HOME, they choose patterns. On MASTER and FX, they do nothing. |
+| Black keys | Choose drum tracks, or play the break's slices. On HOME, they mute parts. On the mixer, they choose a channel. |
 
-**Hold HOME** for these shortcuts:
+HOME also works as a shift key:
 
 - Hold HOME and press REC to undo, or press PLAY to redo.
+- Hold HOME and press a white key to switch patterns from any screen.
 - Hold HOME and turn SELECT to set the tempo.
 - Hold HOME and tap SEQ in time to tap the tempo.
-- Hold HOME and press a white key to pick a pattern from any screen.
-- Hold HOME and press a black key to mute a drum track (on the 909 or 808 screen) or a channel
-  (on the mixer).
+- Hold HOME and press a black key to mute a drum track (on the 909 or 808 screen) or a channel (on
+  the mixer).
 
 ![The keys: white keys 1 to 16 are steps 1 to 16 (on HOME, patterns). Black keys 1 to 11 are the 909's tracks BD, SD, LT, MT, HT, RS, CP, CH, OH, CR and RD (the 808's on the 808, the break's slices on BREAK, part mutes on HOME).](img/fm1-keys.svg "What the keys do")
 
-In Felucca, the SEL button is labeled SCL.
+On an FM-1 running Felucca, the SEL button is called SCL.
+
+> **Not sure what a button does?** Hold it on its own for a second. A card tells you what it does
+> on this screen, and what it does together with other controls. Nothing happens when you let go.
 
 ### Lists
 
-Press SEL to turn the screen you're on into a list of everything on it. You'll see every knob from
-its pages, grouped (on the 909, for example, BD: THIS TRACK and 909: ALL TRACKS), and then
-**MORE**, which holds the settings that are on no page. That's where the less used settings live,
-such as a drum track's DRIVE and DIST or the compressor's details.
+Press SEL to see everything on the current screen as a list. The knobs from its pages come first,
+in groups. On the 909, for example, the groups are BD: THIS TRACK and 909: ALL TRACKS. After them
+comes **MORE**, with settings you need less often and won't find on any page. A drum track's DRIVE
+and DIST are there, and so are the compressor's details.
 
-In a list, turn SELECT to move and ALGORITHM to change the highlighted value. Press SEL to run a
-row that has a return arrow, which is an action. HOME goes back. X0X always asks before it does
-anything that would lose notes: press SEL for yes and HOME for no.
+- Turn SELECT to move through the list.
+- Turn ALGORITHM to change the highlighted value.
+- Press SEL on a row with a return arrow to run it. These rows are actions, such as CLEAR PATTERN.
+- Press HOME to go back.
+
+X0X always asks before it does anything that would lose notes. Press SEL for yes or HOME for no.
 
 ![The MIX screen as a list: LEVEL -5 dB (highlighted), PAN C, REV 0%, DLY 0%, 909 SD LEVEL 58, 909 SD PAN C. At the bottom: SELECT: MOVE, ALGO: CHANGE, HOME: BACK.](img/screen-list.png "A list")
 ![A question in a box over the screen: FACTORY RESET? SOUND, PATTERNS, SONG, with SEL YES and HOME NO.](img/screen-ask.png "A question")
 
-> **Not sure what a button does?** Hold it for a second on its own, and a card tells you what it
-> does on the screen you're on, with its combinations. Let go and nothing happens.
-
 ### Undo
 
-Hold HOME and press REC to take back your last change. The screen says what it undid, for example
-UNDO 909 P1. Hold HOME and press PLAY to redo it. You can go back up to 32 steps, or fewer after
-very big changes. A step is whatever you did before pausing for a moment: a few steps tapped in a
-row, one turn of a knob, or a whole recording pass. Undo covers the sounds, patterns, song and
-knob motion, even CLEAR PATTERN and FACTORY RESET. It doesn't cover the tempo or the settings.
-The history is cleared when you switch off.
+Hold HOME and press REC to undo your last change. The screen says what it undid, for example UNDO
+909 P1. Hold HOME and press PLAY to redo it.
+
+You can undo up to 32 changes, or fewer if some of them were very big. Things you do quickly one
+after another count as one change. That can be a few steps tapped in a row, one turn of a knob or
+a whole recording.
+
+Undo works on the sounds, the patterns, the song and the knob motion, even after CLEAR PATTERN or
+FACTORY RESET. It doesn't work on the tempo or the settings. X0X forgets the history when you
+switch off.
 
 <details><summary>What the key lights show</summary>
 
-The key lights have two levels. Bright shows what is on or chosen, and dim shows what is there to
+A bright light means something is on or chosen. A dim light means something is there for you to
 choose.
 
 | Screen | Bright | Dim |
 |---|---|---|
-| HOME | the pattern playing (a cued one blinks); the parts playing | patterns with notes; muted parts |
+| HOME | the pattern that's playing (the next one blinks); the parts that are playing | patterns with notes; muted parts |
 | SONG | the bar's pattern; the bar's parts | patterns with notes; the bar's muted parts |
 | 909 / 808 | the track's hits; the track | the other tracks with hits |
 | 303 | notes | ties |
-| 303 with REC on | the keys you hold | the Cs, to find your place |
-| BREAK | the steps it plays | the slice pads 1–8 |
-| Mixer (PARTS, 909 MIX, 808 MIX) | the channel the knobs set (blinking while muted) | the other channels |
+| 303 with REC on | the keys you hold | every C, to help you find your place |
+| BREAK | the steps it plays | slices 1–8 |
+| Mixer (PARTS, 909 MIX, 808 MIX) | the channel the knobs set (it blinks while muted) | the other channels |
 
 </details>
 
@@ -201,30 +284,41 @@ choose.
 
 The **top line** shows, from left to right:
 
-- The part, in its color (909 orange, 808 red, 303A green, 303B blue, BREAK violet). If you're not
-  on the sound, the screen comes next: SEQ, TB-3PO, or KEYS while the 303 keyboard is on.
-- The pattern playing, such as P3. P3 >5 means pattern 5 is coming up next. On a part longer than
-  16 steps, the steps the white keys show come after it (33-48).
+- The part, in its color: 909 orange, 808 red, 303A green, 303B blue, BREAK violet. If you're not
+  on the part's sound, the name of the screen comes next: SEQ, TB-3PO, or KEYS while the keys play
+  a 303.
+- The pattern that's playing, such as P3. "P3 >5" means that pattern 5 plays next. If the part is
+  longer than 16 steps, you also see which steps the white keys show, such as 33-48.
 - The tempo. It turns amber when X0X follows an external MIDI clock.
-- A play symbol while it plays, and a red dot while you record. A small gray dot means you have
-  unsaved changes.
+- A play symbol while X0X plays, and a red dot while it records. A small gray dot means you have
+  changes that aren't saved yet.
 
-When a button does something, the top line tells you what for a second, for example SAVED or P1
-PASTED TO P5.
+When you press a button, the top line often says what it did, for example SAVED or P1 PASTED TO
+P5.
 
-The **knobs** sit under a tag that says whose they are. That can be the selected track (BD), the
-whole machine (909 KIT), a 303's sound (303A TONE), the pattern (P3 SEQUENCE), the mixer (PARTS:
-303A, 909 MIX: CP), a held 303 step on SEQ (303A STEP 5), or a p-lock (BD P-LOCK STEP 5). When a
-section has more than one page, the tag counts them (BD (1/2)). The dots at the end of the line
-stand for all the screen's pages, with the current one lit. Settings with only a few choices show
-a row of small squares instead of a ring.
+The **knobs** are at the bottom. The tag above them says what they belong to:
 
-When you turn a knob, its value shows in large type for a second, along with whose it is: a
-track's (BD TUNE) or a pattern's (P3 LENGTH). Settings that belong to the pattern change when the
-pattern does, and they're copied with it. The sound stays the same whatever pattern plays.
+| Tag | What the knobs set |
+|---|---|
+| BD | the drum track you chose |
+| 909 KIT | the whole drum machine |
+| 303A TONE | a 303's sound |
+| P3 SEQUENCE | the pattern |
+| PARTS: 303A, 909 MIX: CP | a channel on the mixer |
+| 303A STEP 5 | the 303 step you're holding |
+| BD P-LOCK STEP 5 | a p-lock on the step you're holding |
 
-The **footer** at the very bottom tells you what the keys do on this screen (BLACK: TRACK, WHITE:
-STEP). Until you first press a button, it says HOLD ANY BUTTON: WHAT IT DOES.
+A number such as (1/2) in the tag means there's more than one page. The dots at the end of the
+line are the screen's pages, and the lit one is the page you're on. A setting with only a few
+choices shows a row of small squares in place of a ring.
+
+When you turn a knob, you see its value in large type for a second, with what it belongs to, such
+as BD TUNE or P3 LENGTH. If it belongs to a pattern, each pattern has its own value. If it's a
+sound, it stays the same in every pattern.
+
+The **footer** on the bottom line says what the keys do on this screen, for example BLACK: TRACK
+and WHITE: STEP. Until you press a button for the first time, it says HOLD ANY BUTTON: WHAT IT
+DOES.
 
 ![The 909 screen while KNOB1 turns: a box over the grid says SD TUNE 70, and the TUNE knob below is highlighted at 70.](img/screen-readout.png "Turning a knob")
 
@@ -246,155 +340,216 @@ Each drum machine has eleven tracks, one on each black key:
 | 10 | Crash (CR) | Open hat (OH) |
 | 11 | Ride (RD) | Closed hat (CH) |
 
-The 909's hats and cymbals are samples, as on the original machine. Every other sound on both
-machines is synthesized. On the 808, a track's SOUND setting switches it between tom and conga,
-rim and claves, or clap and maracas. On both machines, the closed hat cuts off the open hat.
+The 909's hats and cymbals are samples, as on the original machine. All the other drums are
+synthesized. On both machines, the closed hat cuts off the open hat.
 
-**Writing a beat.** Press a black key to pick a track. While the pattern is stopped, you hear it
-too. While it plays, picking is silent so you don't add a stray hit; set GLO > KEY SOUND to ALWAYS
-to change that. Then press white keys. A press turns an empty step on, and a tap on a step that's
-on turns it off. To place accents instead, hold ENV while you press white keys. An accent makes
-every drum on that step louder.
+On the 808, some tracks have two sounds: tom or conga, rim shot or claves, and clap or maracas.
+Use the track's SOUND setting to switch between them.
 
-A pattern can be up to 64 steps long. The white keys show 16 at a time. Press OCT+ to move to the
-next 16 and OCT- to go back, and the top line shows which 16 you're on.
+### Write a beat
 
-**Muting a track.** Hold HOME and press its black key, and do it again to bring it back. A muted
-track's row turns gray. Track mutes aren't saved. Muting the whole part on HOME leaves them as they
-are.
+Press a black key to choose a drum. Then press white keys to place it on those steps. To take a
+hit off, tap its key again.
 
-**The pages.** EDIT shows the selected track's sound (one page, or two for the 909's kick), then
-KIT, where ACCENT sets how much louder accented steps are. A track's DRIVE and DIST are in SEL's
-list, under MORE. SEQ has the machine's LENGTH and RATE. SWING is on HOME, because it swings every
-part.
+To add an accent, hold ENV and press the step's white key. Every drum on that step plays louder.
 
-You'll find each track's level, pan and reverb and delay sends on the mixer. Press LFO and go to
-909 MIX or 808 MIX, which shows all eleven levels at once. The black keys pick a track, and the
-knobs set its LEVEL, PAN, REV and DLY. On the 808, the alternate sounds share their track's pan,
-so the conga sits where the tom does.
+While X0X is stopped, you hear a drum when you choose it. While it plays, you don't, so you can't
+add a stray hit by accident. To hear drums at all times, press GLO and set KEY SOUND to ALWAYS.
+
+A pattern can be up to 64 steps long. Press SEQ and turn LENGTH to make it longer. The white keys
+show 16 steps at a time. Press OCT+ for the next 16 and OCT- to go back. The top line shows which
+ones you're on.
+
+### Mute a drum
+
+Hold HOME and press the drum's black key. Do it again to bring it back. The row of a muted drum
+turns gray.
+
+X0X doesn't save these mutes. If you mute the whole drum machine on HOME, they stay as they are.
+
+### Change a drum's sound
+
+Press EDIT and choose a drum with its black key. The knobs set its sound. The 909's kick has two
+pages, and the others have one. The last page, KIT, has ACCENT, which sets how much louder
+accented steps are.
+
+For a drum's DRIVE and DIST (distortion), press SEL and look under MORE.
+
+For its level, pan, reverb and delay, press LFO and go to 909 MIX or 808 MIX. You see all eleven
+levels there. Press a black key to choose a drum, and use the knobs to set its LEVEL, PAN, REV and
+DLY. On the 808, the two sounds of a track share one pan, so the conga sits where the tom does.
+
+SEQ has the drum machine's LENGTH and RATE. SWING is on HOME, because it works on every part.
 
 ---
 
 ## 6. 303A and 303B
 
-There are two identical 303s, and each has its own sound and its own line.
+X0X has two 303s. They're the same, but each has its own sound and its own line.
 
 ![The 303A screen: the pattern's notes on a piano roll from A1 to A3, with rows for accents (AC) and slides (SL), the scale A MIN and SEED B5CD. The 303A TONE knobs: CUTOFF 48, RESO 100, ENVMOD 85, DECAY 64.](img/screen-303.png "303A")
 
-**Steps.** Press a white key to turn that step on, and tap it again to turn it off. To edit a
-step, press SEQ, hold the step's key and turn the knobs. KNOB 1 sets the note, KNOB 2 the gate
-(REST, NOTE, a length or TIE: see Long notes below), KNOB 3 the accent and KNOB 4 the slide. OCT- and OCT+ move the held note an
-octave. An empty step turns on as soon as you press it, so you can press, hold and set its note in
-one go. A slide glides from this step's note into the next one. Holding a step on EDIT gives it a
-sound of its own instead (see P-locks in section 11).
+### Write a line step by step
 
-A **tie** holds the note before it through the step, so the note doesn't play again. On the
-screen, a tied note joins the note it holds in one long bar. Turn KNOB 1 on a tie to make it a
-note of its own.
+Press a white key to turn a step on, and tap it again to turn it off.
 
-**Long notes.** To make a note last several steps, press SEQ, hold the note's step key and press
-a later step key. The note now lasts up to and including that step, the steps between become ties,
-and the screen shows LEN and the number of steps. To make it one step again, hold its step key and
-press its last step key again. A note only grows forward, within the pattern's length. KNOB 2 does
-the same one step at a time: after NOTE it offers LEN 2, LEN 3 and so on up to the next note, and
-then SLIDE, which holds the note until the next one and glides into it.
+To change a step, press SEQ. Then hold the step's white key and turn the knobs:
 
-**Keyboard.** Press REC and all 27 keys become a keyboard, and KEYS shows on the top line. The
-notes you play are written: step by step while the pattern is stopped, and live while it plays.
-OCT- and OCT+ change the octave. Play a key while you still hold another, and the 303 slides
-between them, and the slide is written too. While the pattern plays, a note lasts as long as you
-hold its key, written as ties (see Long notes). Press REC again to go back to steps.
+- KNOB 1 sets the note. Press OCT- or OCT+ to move it an octave.
+- KNOB 2 sets how long it plays: REST, NOTE, a length or TIE.
+- KNOB 3 turns the accent on or off.
+- KNOB 4 turns the slide on or off. A slide glides from this note into the next.
 
-**Free play.** To play the 303 without writing anything, press SEQ, turn SELECT to the KEYS page
-and set FREE PLAY to ON. Now the keys play the 303 on every 303 screen, stopped or playing, so you
-can try out lines and turn EDIT's knobs as you go. The top line says FREE PLAY. Nothing is written
-until you press REC, which records as above. Set FREE PLAY back to OFF to get the steps back. Each
-303 has its own FREE PLAY, and both are off when you switch on.
+You can do this on an empty step too. It turns on as soon as you press it, so you can hold it and
+set its note right away.
 
-**The pages.** EDIT has two pages. TONE has CUTOFF, RESO, ENVMOD and DECAY, and VOICE has ACCENT,
-WAVE (saw or square), DRIVE and SLIDE time. TUNE, VOLUME, DRIVE TYPE (off, soft or RAT) and ACCENT
-DECAY are in SEL's list. SEQ has the line's LENGTH (1–64 steps), RATE, DIRECTION (forward,
-reverse, ping-pong or random) and TRANSPOSE. Each 303's level, pan and sends are on the mixer
-(LFO).
+On EDIT, holding a step and turning a knob does something else. It gives that step its own sound
+(see [P-locks](#p-locks)).
 
-**Drive.** DRIVE at 0 is off. Turning it up keeps the 303 about as loud as without it, rising to
-3 dB louder at the top; RAT starts mild and distorts steadily more. VOLUME comes after the drive,
-so it sets the level without changing how hard the drive is hit.
+### Make a note longer
+
+On SEQ, hold the note's step and press a later step. The note now lasts through that step. The
+screen shows LEN and the number of steps. To make the note one step long again, hold its step and
+press its last step again.
+
+You can also hold the step and turn KNOB 2. After NOTE come LEN 2, LEN 3 and so on, up to the next
+note. After those comes SLIDE, which holds the note until the next one and glides into it.
+
+The steps a long note covers are called ties. A **tie** carries on the note before it and doesn't
+play it again. On the screen, the note and its ties are one long bar. To turn a tie into a note of
+its own, hold it and turn KNOB 1.
+
+A note can't go past the end of the pattern.
+
+### Play and record on the keys
+
+Press REC, and all 27 keys play the 303 like a keyboard. The top line says KEYS. Press OCT- and
+OCT+ to change the octave. X0X writes what you play:
+
+- While the pattern plays, each note goes where you play it and lasts as long as you hold the key.
+- While it's stopped, each key fills the next step.
+
+To slide between two notes, press the second key while you still hold the first. Press REC again
+when you're done, and the white keys are steps again.
+
+### Play the 303 without recording
+
+To try things out without changing the pattern, press SEQ, turn SELECT to the KEYS page and set
+FREE PLAY to ON. The keys now play the 303 on all of its screens, so you can go to EDIT and shape
+the sound as you play. The top line says FREE PLAY.
+
+If you press REC, X0X records what you play, as above. To use the white keys as steps again, set
+FREE PLAY to OFF. Each 303 has its own FREE PLAY, and both are off when you switch the FM-1 on.
+
+### Change the sound
+
+Press EDIT. There are two pages:
+
+- TONE has CUTOFF, RESO (resonance), ENVMOD (how much each note opens the filter) and DECAY.
+- VOICE has ACCENT, WAVE (saw or square), DRIVE and SLIDE (how long a slide takes).
+
+Press SEL for TUNE, VOLUME, DRIVE TYPE (off, soft or RAT) and ACCENT DECAY.
+
+DRIVE is off at 0. Turning it up adds distortion more than volume: at the top, the 303 is at most
+3 dB louder. RAT starts mild and gets steadily dirtier. VOLUME comes after the drive, so you can
+change the level and keep the same distortion.
+
+SEQ has the line's LENGTH (1 to 64 steps), RATE, DIRECTION (forward, reverse, ping-pong or random)
+and TRANSPOSE. To set a 303's level, pan, reverb and delay, press LFO for the mixer.
 
 ---
 
 ## 7. TB-3PO
 
-TB-3PO writes 303 lines for you. To use it, pick a 303 with ALGORITHM and press ARP.
+TB-3PO writes 303 lines for you. Choose a 303 with ALGORITHM and press ARP.
 
 ![303A with TB-3PO: the generated line on the piano roll, A MIN, SEED B5CD. The P1 GENERATE knobs: DENS 70%, ACCENT 40%, SLIDE 25%, OCTS 2. At the bottom: OCT+: NEW LINE, OCT-: MUTATE.](img/screen-tb3po.png "TB-3PO")
 
-Press **OCT+** to write a completely new line, or **OCT-** to mutate the current one. A mutation
-changes about a quarter of its steps.
+- Press **OCT+** to write a new line.
+- Press **OCT-** to change about a quarter of the steps in the line you have. X0X calls this
+  MUTATE.
 
-TB-3PO has two pages. Press ARP again, or turn SELECT, to switch between them.
+The knobs set what the next line will be like. They don't change the line you're hearing, so your
+own edits are safe until you press OCT+ or OCT-. If you've changed the knobs since the last line,
+the screen shows NEW LINE with a star.
 
-- On GENERATE, DENS, ACCENT and SLIDE set how many steps play, are accented and slide. OCTS sets
-  the range, from 1 to 3 octaves.
-- On SCALE, you set the ROOT, the SCALE (minor, Phrygian, harmonic minor, minor pentatonic, Dorian
-  or major) and the OCTAVE. MUTATE makes TB-3PO mutate the line by itself every 1–16 bars, or
+There are two pages. Press ARP again, or turn SELECT, to switch between them.
+
+- GENERATE has DENS (how many steps play), ACCENT (how many are accented), SLIDE (how many slide)
+  and OCTS (how many octaves the line covers, from 1 to 3).
+- SCALE has ROOT, SCALE (minor, Phrygian, harmonic minor, minor pentatonic, Dorian or major) and
+  OCTAVE. It also has MUTATE, which makes TB-3PO change the line by itself every 1 to 16 bars, or
   never.
 
-These knobs don't change the line you're hearing. They set up the next OCT+ or OCT-, so your line
-stays exactly as it is, hand edits included, until you press one. When the knobs no longer match
-the line, the screen shows NEW LINE with a star. The same settings and seed always give the same
-line, and it's the same line Schwung's TB-3PO module writes.
+Every line has a number called a seed, which you see on the screen. The same seed and settings
+always give the same line. Schwung's TB-3PO module writes the same lines.
 
-To edit the line by hand, press SEQ. To shape its sound, press EDIT.
+To edit the line by hand, press SEQ. To change its sound, press EDIT.
 
 ---
 
 ## 8. Break
 
-The break is a drum loop cut into eight slices, and X0X rearranges them as it plays.
+The break is a drum loop cut into eight slices. X0X plays the slices in a new order as it goes.
 
 ![The BREAK screen: the loop's waveform cut into 8 slices, the one playing highlighted, all 8 ON; A 909 GR, B 909 FL, PLAYING A. The P1 LOOPS knobs: LOOP A 909 GR, LOOP B 909 FL, B CHANCE 0%, PITCH 0.](img/screen-break.png "The break, slice 5 playing")
 
-**Steps.** The white keys are the bar's 16 steps. Press one to let the break play there, and tap
-it again to stop it.
+### Choose when it plays
 
-**Playing slices.** Hold black keys 1–8 to play those slices yourself. Let go, and the generator
-takes over again. Hold key 9 to play backwards, key 10 for half speed and key 11 to stutter.
+The white keys are the steps. Press one to have the break play there, and tap it again to stop it
+there.
 
-**A step's own slice.** Hold a white key and press black key 1–8. That step now always plays that
-slice of loop A, from its start, and its box shows the slice's number. To give the step back to
-the generator, hold it and press the same black key again. This way you can put the kick and
-snare where you want them and let the generator play with the rest.
+### Play the slices yourself
 
-**The generator.** Its settings are on SEQ's two pages, GROOVE and RETRIG:
+Hold black keys 1 to 8 to play the slices. Hold black key 9 to play backward, 10 to play at half
+speed and 11 to stutter. When you let go, X0X goes back to choosing the slices.
 
-- COMPLEXITY sets how often it jumps to a different slice instead of playing the next one. It's
-  the main amount. At 0 the loop plays straight. ROLL and FILL come in with it and reach full
-  effect at 25%, so low settings stay close to the loop.
-- ANCHOR sets how strongly it keeps the kick and snare slices on beats 1 and 3.
-- ROLL sets how often it repeats a slice or moves to the one next to it.
-- FILL sets how much the last bar of a phrase breaks these rules.
-- RETRIG 2X, 3X, 4X and 8X set the chance in each bar of stuttering a beat at that rate.
+### Put a slice on a step
 
-SEL's list has three more. PHRASE sets the length of a phrase (2, 4, 8 or 16 bars, or off). A
-LENGTH and B LENGTH set how often a new slice is chosen, from every 1/4 bar to every 8 bars.
+Hold a white key and press black key 1 to 8. That step now always plays that slice of loop A. Its
+box shows the slice's number. Do the same again to let X0X choose for that step.
 
-**The loops.** EDIT has LOOP A, LOOP B, B CHANCE and PITCH. B CHANCE is the chance of switching to
-loop B in the last bar of a phrase, or in any bar with PHRASE off. Press EDIT again for FILTER and
-LEVEL. FILTER is one knob: it's OFF in the middle, turn it left for a low-pass and right for a
-high-pass. A high-pass keeps a loop's hats and lets the 909 or 808 play the kick and snare. Loops
-follow the tempo by playing faster or slower, so their pitch follows it too, as on a sampler.
-PITCH shifts it on top of that. X0X comes with two loops of its own, 909 GR and 909 FL, played by
-its 909. Loops you upload come after them.
+This way you can fix the kick and snare where you want them, and let X0X play with the rest.
 
-The steps, slices and loops are all saved with the pattern. The break's level, pan and sends are
-on the mixer's PARTS page (LFO, black key 5).
+### Choose how much it jumps around
+
+Press SEQ. There are two pages, GROOVE and RETRIG.
+
+- COMPLEXITY (CMPLX on the screen) is the main one. It sets how often X0X jumps to a different
+  slice. At 0, the loop plays straight, and ROLL and FILL do nothing. They reach their full effect
+  when COMPLEXITY is at 25%, so a lower setting stays close to the loop.
+- ANCHOR sets how strongly the kick and snare stay on beats 1 and 3.
+- ROLL sets how often a slice repeats or moves to the one beside it.
+- FILL sets how wild the last bar of a phrase gets.
+- RETRIG 2X, 3X, 4X and 8X (RTG on the screen) set the chance, in each bar, that one beat stutters
+  at that speed.
+
+Press SEL for three more. PHRASE sets how long a phrase is: 2, 4, 8 or 16 bars, or off. A LENGTH
+and B LENGTH set how often X0X chooses a new slice, from every quarter of a bar to every 8 bars.
+
+### Choose the loops
+
+Press EDIT. The break uses two loops, LOOP A and LOOP B. B CHANCE sets how likely it is to switch
+to loop B in the last bar of a phrase. If PHRASE is off, it can switch in any bar.
+
+Loops follow the tempo by playing faster or slower, so their pitch goes up and down with it, as on
+a sampler. Use PITCH to raise or lower it from there.
+
+Press EDIT again for FILTER and LEVEL. FILTER is off in the middle. Turn it left to take away the
+highs, or right to take away the lows. With the lows gone, you keep the loop's hats and can let
+the 909 or 808 play the kick and snare.
+
+X0X comes with two loops, 909 GR and 909 FL, which were made with its own 909. Your own loops come
+after them.
+
+The steps, slices and loops are saved with the pattern. To set the break's level, pan, reverb and
+delay, press LFO until you see PARTS and press black key 5.
 
 ### Your own breaks
 
-To load your own loops, open the [break loops page](https://charlesvestal.github.io/fm1-x0x/breaks/)
-in Chrome or Edge with your FM-1 connected. They appear after X0X's own loops as BR1, BR2 and so
-on. There's room for about 21 seconds in all, which is around nine one-bar loops.
+Connect your FM-1 and open the [break loops page](https://charlesvestal.github.io/fm1-x0x/breaks/)
+in Chrome or Edge. The loops you load are called BR1, BR2 and so on, and come after X0X's own.
+There's room for about 21 seconds, or around nine one-bar loops.
 
 <details><summary>From the command line</summary>
 
@@ -415,182 +570,272 @@ firmware itself, see BUILDING.md.
 
 ## 9. Patterns
 
+X0X has 32 patterns. Use them for the different sections of your music: a beat, the same beat with
+a fill, a breakdown. A pattern repeats until you choose another.
+
 ![HOME, pattern P1 at 125 BPM: a row of pattern slots, then a line of steps for each part: 909, 808, 303A, 303B and BRK. The PERFORM knobs: TEMPO 125 bpm, SWING 50%, FILTER OFF, PUMP 4.0 dB.](img/screen-home.png "HOME")
 
-There are 32 patterns. A pattern holds each part's steps, length and rate, the break's settings,
-the swing, and any knob motion, p-locks and probabilities. Sounds, effects and master settings
-aren't part of a pattern, so they don't change when the pattern does.
+Press **HOME** to see them. Each box is a pattern, and each white key is a box. You see patterns 1
+to 16 first. Press OCT+ for 17 to 32 and OCT- to go back.
 
-Each part plays its own pattern, so the 303s can play pattern 3 while the drums play pattern 7.
+The lines in a box show which parts have notes in that pattern. A line is bright if its part is
+playing that pattern now.
 
-**HOME** shows patterns 1–16 as boxes, one per white key. Press OCT+ to see 17–32 (P17-32 appears
-under the boxes), and OCT- to go back. Every fourth box is numbered. Each box has a line for each
-part with notes in that pattern. The line is bright where that part is playing the pattern now,
-and dim otherwise.
+### Make a second pattern
 
-**Choosing patterns**
+The quickest way is to copy the first one and change it:
 
-- To change all five parts, press a white key on HOME or turn PRESETS. From any other screen, hold
-  HOME and press a white key.
-- To change one part, turn PRESETS on that part's screen (SEQ, EDIT, TB-3PO).
-- To play a chain, hold two white keys at once on HOME. All five parts play each pattern from the
-  first to the second, a bar each, then start again. Choosing a single pattern ends the chain.
+1. Hold SAVE. The top line says P1 COPIED.
+2. Press white key 2. The top line says P1 PASTED TO P2. Let go of SAVE.
+3. Press HOME, then press white key 2. You're now on pattern 2.
+4. Turn ALGORITHM to the part you want to change, press EDIT and change its steps.
 
-While it plays, the new pattern starts when the current bar ends. When it's stopped, the new
-pattern takes over at once. A part that changes pattern starts again from step 1, and the others
-carry on.
+Pattern 1 stays as it was. To start from nothing instead, leave out the copy: press HOME and press
+the white key of an empty pattern.
 
-**Copy and paste.** Hold SAVE, and the top line says P1 COPIED. Press a white key to paste onto
-that pattern (P1 PASTED TO P2). This pastes all five parts, as they're playing now. If the pattern
-you paste onto has notes, X0X asks first. While you hold SAVE, OCT- and OCT+ switch between
-patterns 1–16 and 17–32.
+Copying takes all five parts, each from the pattern it's playing, with their knob motion. If the
+pattern you're copying to already has notes, X0X asks first. To copy to patterns 17 to 32, press
+OCT+ while you hold SAVE.
 
-**Clearing.** Hold SAVE and press REC to clear the selected part in its pattern. To clear all
-five, use GLO > CLEAR PATTERN.
+### Switch patterns
 
-**Muting.** On HOME, black keys 1–5 mute and unmute the parts. Mutes aren't saved, except inside
-a song.
+- On HOME, press a white key or turn PRESETS.
+- On any other screen, hold HOME and press a white key.
 
-**Lengths and swing.** Parts can have different lengths, so they drift against each other. The
-909's length sets the length of a bar. The 909's pattern also holds the swing, which applies to
-every part. Swing delays every second 16th note: 50% is straight, and 75% is the most.
+While X0X plays, the new pattern starts at the end of the bar, so you can press the key early.
+While it's stopped, the pattern changes right away.
 
-HOME's knobs are for playing live: TEMPO, SWING, and the master's FILTER and PUMP.
+### Change the pattern of one part
 
-**Tap tempo.** Hold HOME and tap SEQ in time with the beat. This works from any screen, playing or
-stopped. From the third tap in a row, it sets the tempo, and if you keep tapping it follows your
-last four taps. One or two taps change nothing, so a stray press does no harm. Pause for two
-seconds and it starts over. While it plays, from the third tap on, each tap also puts the beat on
-your tap: every part jumps to the nearest quarter note and plays on from there. A tap a little
-late goes back to the beat just passed, and a tap a little early skips ahead to the coming one.
-Just before the bar line, the bar ends on your tap, which brings in the next pattern or the song's
-next bar. The TEMPO readout shows the result. While X0X follows an external MIDI clock, the clock
-sets the tempo and tapping does nothing.
+Each part can play a different pattern. For example, the drums can play pattern 7 while the 303s
+play pattern 3.
+
+Choose the part with ALGORITHM, press SEQ or EDIT and turn PRESETS. Only that part changes. It
+starts from step 1, and the other parts carry on.
+
+To bring all five parts back together, press a white key on HOME.
+
+### Play several patterns in a row
+
+On HOME, hold the white key of the first pattern and press the key of the last one. For example,
+hold white key 1 and press white key 4. X0X plays patterns 1, 2, 3 and 4, a bar each, and then
+starts again. This is called a chain. To end it, press a single white key.
+
+A chain always plays from the lower number to the higher one. To choose your own order, or to play
+a pattern for more than one bar, make a [song](#s10).
+
+### Clear a pattern
+
+To clear one part, go to its screen, hold SAVE and press REC. X0X asks first. This clears only the
+pattern the part is playing.
+
+To clear all five parts, press GLO and choose CLEAR PATTERN.
+
+### What a pattern holds
+
+A pattern holds each part's steps, length and rate. It also holds the break's settings, the swing,
+the knob motion, the p-locks and the probabilities.
+
+It doesn't hold the sounds, the effects or the mix. If you change the 303's CUTOFF, it changes in
+every pattern. To have a sound change with the pattern, record [knob motion](#knob-motion) or use
+[p-locks](#p-locks).
+
+### Mute parts
+
+On HOME, press black keys 1 to 5 to mute the 909, 808, 303A, 303B or the break. Press the key
+again to bring the part back. X0X doesn't save these mutes, but you can write mutes into a song.
+
+### Tempo and swing
+
+HOME's four knobs are there for playing live: TEMPO, SWING, FILTER and PUMP. FILTER and PUMP are
+the same as on the [master](#s14).
+
+SWING delays every second 16th note in all the parts. 50% is straight and 75% is the most. Each
+pattern has its own swing, stored with the 909's steps.
+
+To tap the tempo, hold HOME and tap SEQ in time with the beat. The third tap sets the tempo. Keep
+tapping, and it follows your last four taps. Pause for two seconds to start over.
+
+<details><summary>More about tapping the tempo</summary>
+
+One or two taps change nothing, so pressing SEQ by accident does no harm.
+
+While X0X plays, each tap from the third on also lines the beat up with you. Every part jumps to
+the nearest quarter note and plays on from there. If your tap is a little late, X0X goes back to
+the beat it just passed. If it's a little early, X0X skips ahead to the next one. If you tap just
+before the end of the bar, the bar ends on your tap and the next pattern, or the song's next bar,
+comes in.
+
+Tapping does nothing while X0X follows an external MIDI clock, because the clock sets the tempo.
+
+</details>
+
+### Parts of different lengths
+
+You can set a LENGTH for each drum machine and each 303 on its SEQ screen. If the lengths are
+different, the parts drift against each other and the music takes longer to repeat. The 909's
+length sets how long a bar is.
 
 ---
 
-## 10. Recording
+## 10. Song
 
-Press REC to turn recording on, and press it again to turn it off.
+Use a song to play your patterns in an order you choose. A song is a list of up to 192 bars. For
+each bar, you choose the pattern each part plays and the parts that are muted.
 
-- To record **drums**, press black keys while the pattern plays. With REC on, you always hear
-  them. Hold ENV for accented hits.
-- To record a **303 live**, play its keys while the pattern runs. With REC on, they're a keyboard.
-- To record a **303 step by step**, turn REC on while the pattern is stopped. Each key you press
-  fills the next step, from step 1. Hold ENV while you press a key for an accent, or LFO for a
-  slide. For a rest, hold ENV and press OCT- or OCT+. For a tie, hold LFO and press OCT- or OCT+.
-- To record **knob moves**, turn REC on, play the pattern and turn any sound knob (section 11).
-- To record **the song**, turn on REC on the SONG screen and press PLAY (section 12).
+![The SONG screen, song S3 at 120 BPM: bar 1 plays P1 on all five parts, bar 2 P2 (303B P5), bar 3 P1 with the 808 silent, and bar 4 is END; bar 3 is playing. The BAR knobs: BAR 1, 303B P1, BREAK P1, REPEAT x1.](img/screen-song.png "SONG")
+
+Press HOME until you see the SONG screen. From any other screen, that's twice. Press HOME again to
+go back to the patterns.
+
+### Write a song
+
+Press a white key for each bar. For example, press 1, 1, 1, 2 for three bars of pattern 1 and one
+bar of pattern 2. Each key fills the selected bar and moves on to the next. At the end of the
+song, it adds a bar.
+
+### Play it
+
+Press PLAY on the SONG screen. The song starts at the selected bar and goes back to the start when
+it reaches the end.
+
+You can go to other screens while it plays, to mute parts or change sounds. The top line shows S
+and the number of the bar.
+
+X0X plays the song only if you start it from the SONG screen. If you press PLAY on any other
+screen, it plays the pattern. The top line shows S for the song and P for a pattern.
+
+### Change a bar
+
+Turn KNOB 1 to select the bar. Then:
+
+- Press a white key to change the pattern of all five parts.
+- Turn the other knobs to change the pattern of one part. Turn SELECT for the rest of the parts.
+- Press black keys 1 to 5 to mute parts in that bar.
+- Turn SELECT to the second page and turn REPEAT to play the bar up to 8 times. The row then ends
+  in x2 to x8.
+
+Press SEL for INSERT BAR, DELETE BAR, LENGTH and CLEAR SONG.
+
+### Record a song as you play
+
+1. Turn KNOB 1 to the bar you want to start from.
+2. Press REC, then press PLAY.
+3. Switch patterns and mute parts as you like. X0X writes each bar into the song as it goes by.
+
+If you play past the end, the song gets longer. Recording replaces what was in those bars before.
 
 ---
 
-## 11. Knob motion, p-locks and probability
+## 11. Recording
 
-All three give steps values of their own, and all three are saved with the pattern.
+Press REC to turn recording on, and press it again to turn it off. What X0X records depends on the
+part and on whether it's playing.
+
+| To record | Do this |
+|---|---|
+| drums | Turn REC on, press PLAY and play the black keys. You always hear them while REC is on. Hold ENV for accents. |
+| a 303, live | Turn REC on, press PLAY and play the keys. |
+| a 303, step by step | Stop X0X and turn REC on. Each key you press fills the next step, starting from step 1. |
+| knob moves | Turn REC on, press PLAY and turn any sound knob (see [Knob motion](#knob-motion)). |
+| a song | Go to the SONG screen, turn REC on and press PLAY (see [Song](#s10)). |
+
+When you record a 303 step by step:
+
+- Hold ENV and press a key for an accent.
+- Hold LFO and press a key for a slide.
+- Hold ENV and press OCT- or OCT+ for a rest.
+- Hold LFO and press OCT- or OCT+ for a tie.
+
+---
+
+## 12. Knob motion, p-locks and probability
+
+These three ways of changing a pattern as it plays are all saved with the pattern.
 
 ### Knob motion
 
 ![The 303A screen playing a recorded cutoff sweep: a dot beside CUTOFF marks its motion, and it reads 18; RESO 100, ENVMOD 85, DECAY 64.](img/screen-motion.png "A recorded cutoff sweep playing")
 
-Turn on REC, press PLAY and turn any sound knob. X0X records the knob on the steps where you moved
-it and fills in short pauses, so a slow sweep has no gaps. On playback, it glides from step to
-step.
+To record a knob, press REC, press PLAY and turn any sound knob. Press REC again when you're done.
+X0X plays the movement back every time the pattern repeats. It glides from step to step, and fills
+short gaps so a slow sweep sounds smooth.
 
-- A knob with motion has a dot in its corner, and its ring follows the recording as it plays.
-- On steps you didn't touch, the knob's own setting plays.
-- If you turn the knob without REC, you take over for one pass of the pattern, and then the
-  recording plays again.
-- **To clear a knob's motion,** hold SAVE and turn the knob.
-- Motion belongs to a part's pattern. The 303's knobs record into the 303's pattern, and the
-  effects and master into the 909's. Copying or clearing a pattern copies or clears its motion
-  too.
+To clear a knob's motion, hold SAVE and turn the knob.
+
+- A knob with motion has a dot in its corner, and its ring moves as the recording plays.
+- On steps where you didn't move the knob, it plays at its own setting.
+- If you turn the knob while REC is off, you take over until the pattern has gone around once.
+  Then the recording plays again.
 - When you stop, every knob goes back to its own setting.
+- A 303's knobs are recorded into that 303's pattern. The effects and the master are recorded into
+  the 909's pattern. If you copy or clear a pattern, its motion goes with it.
 
 ### P-locks
 
-A step can have a sound of its own, such as a higher tune on one kick, an open filter on one 303
-note, or the break pitched up for one step.
+Use a p-lock to give one step its own sound. You can tune one kick higher, open the filter on one
+303 note or raise the pitch of the break for one step.
 
-- On EDIT, hold a step that's on and turn a sound knob. That step plays the new value, and the
-  others keep the knob's. While you hold the step, the knob row says P-LOCK STEP 5, the knobs show
-  the step's values, and an amber dot marks the locked ones. When it's stopped, you hear the lock
-  while you hold the step.
-- A tap still turns a step on or off. Only a hold with a knob turn makes a lock. An empty step
-  turns on as soon as you press it, so you can press, hold and lock in one go.
-- **To clear one lock,** hold the step, hold SAVE and turn the knob.
-- On SEQ, holding a step locks nothing. On a 303, the knobs set the step's note instead.
+On EDIT, hold a step and turn a sound knob. That step plays the new value, and the other steps
+stay as they were. If the step was empty, it turns on when you press it.
+
+While you hold the step, the tag says P-LOCK STEP 5, the knobs show that step's values, and an
+amber dot marks the knobs you've locked. If X0X is stopped, you also hear the step.
+
+To clear a lock, hold the step, hold SAVE and turn the knob.
+
+P-locks work on EDIT only. On SEQ, holding a 303 step and turning the knobs changes its note.
 
 ### Probability
 
-Hold a step (on SEQ or EDIT) and turn SELECT to set the chance it plays, from 100% down to 5% in
-steps of 5. The top line shows it (STEP 5: 50%). The dice are rolled every time the step comes
-round, so at 50% it plays about every other pass.
+To make a step play only some of the time, hold it on SEQ or EDIT and turn SELECT. You can set the
+chance from 100% down to 5%. The top line shows it, for example STEP 5: 50%. At 50%, the step
+plays about every other time.
 
-Keep turning past 5% for **cycles**: 1:2, 2:2, 1:3 and so on up to 8:8. A step at 1:4 plays on the
-first of every four times round its part's pattern, and 2:4 on the second. There's nothing random
-about it. Each part counts its own passes, and starts from 1 again whenever you press PLAY or it
+Keep turning past 5% to make the step play on certain repeats. These are called **cycles**, and
+there's nothing random about them. A step at 1:4 plays on the first of every four times through
+the pattern. A step at 2:4 plays on the second. The cycles go from 1:2 to 8:8.
+
+Each part counts its own repeats. It starts again from 1 when you press PLAY or when the part
 changes pattern.
 
-- On the 909 and 808, the chance belongs to the selected track's step, so the kick and the hats
-  on one step can each have their own.
-- On a 303, a skipped step is a rest. On the break, a skipped step doesn't fire.
-- A skipped drum hit sends no MIDI note.
+- On the 909 and 808, each drum on a step has its own chance, so you can set the kick and the hat
+  separately.
+- On a 303, a step that doesn't play is a rest.
+- A drum hit that doesn't play sends no MIDI note.
 
 ### Good to know
 
-- Steps with p-locks or a chance below 100% have a small notch on the step grid.
-- P-locks and probabilities are stored like recorded motion, as one "knob" per locked setting in
-  each part's pattern. There's room for 160 across all patterns. When it's full, the top line says
-  MOTION FULL.
-- Two locked steps next to each other glide from one value to the other, like a recording.
-
----
-
-## 12. Song
-
-![The SONG screen, song S3 at 120 BPM: bar 1 plays P1 on all five parts, bar 2 P2 (303B P5), bar 3 P1 with the 808 silent, and bar 4 is END; bar 3 is playing. The BAR knobs: BAR 1, 303B P1, BREAK P1, REPEAT x1.](img/screen-song.png "SONG")
-
-A song is a list of up to 192 bars. Each bar says which pattern each part plays and which parts
-are muted. To open the song, press HOME twice. Press HOME again to come back to the pattern.
-
-- To **write bars**, press a white key. The selected bar gets that pattern for all five parts, and
-  the next bar is selected. Press keys at the end of the song to add new bars.
-- To **edit a bar**, turn KNOB 1 to select it, then use the other knobs to set each part's pattern
-  for that bar.
-- To **mute parts in a bar**, press black keys 1–5.
-- To **repeat a bar**, turn SELECT to the SONG screen's second page. REPEAT plays the selected bar
-  up to 8 times, and x2 … x8 shows at the end of its row, so four bars of the same pattern take
-  one row.
-- To **play the song**, press PLAY on the SONG screen. The song starts at the selected bar and
-  loops. It keeps playing wherever you go (HOME for mutes, EDIT for sounds) until you stop it.
-  While it plays, the top line shows S and the current bar number. PLAY on any other screen plays
-  the patterns. The screen you start from decides, and the top line says which (S or P).
-- To **record the song**, turn on REC on the SONG screen and press PLAY. As it plays, change
-  patterns and mute parts however you like. Each bar is written into the song as it goes by,
-  starting from the bar you started on, and the song grows if you play past its end. Recording
-  replaces what was in those bars before.
-
-Press SEL on the SONG screen for LENGTH, INSERT BAR, DELETE BAR and CLEAR SONG.
+- A step with a p-lock or a probability has a small notch on the grid.
+- If you lock a knob on two steps next to each other, it glides from one value to the other.
+- All your patterns together have room for 160 recorded or locked knobs. Each setting you lock in
+  a part's pattern counts as one, however many steps use it. So does each drum's, 303's or break's
+  probability. When there's no more room, the top line says MOTION FULL.
 
 ---
 
 ## 13. Effects
 
+X0X has one reverb and one delay, and all the parts share them. You choose how much of each part
+goes to them.
+
 ![The FX screen: REVERB and DELAY sends for 909, 808, 303A, 303B and BRK as bars; DELAY 1/8. TAPE, FEEDBACK 40%, REVERB 57. The REVERB knobs: DECAY 73, TONE 57.](img/screen-fx.png "FX")
 
-There is one reverb and one delay, and every part can send to both. Each part's sends are on the
-mixer's PARTS page (LFO), and each drum track's are on 909 MIX and 808 MIX. FX shows how much
-every part sends, and it has two pages:
+To add reverb or delay to a part, press LFO until you see PARTS. Press a black key to choose the
+part, and turn KNOB 3 (REV) or KNOB 4 (DLY). For a single drum, do the same on 909 MIX or 808 MIX.
 
-- REVERB has DECAY and TONE. It's a smooth stereo reverb, so whatever you send it comes back wide.
-- DELAY has TIME (in note values from 1/32 to a dotted half note), FEEDBACK, TONE and TAPE. With
-  TAPE at the far left (DIGI), it's a clean 12-bit digital delay. Turn TAPE up and it becomes a
-  tape delay that wobbles, saturates and wears more the further you turn it. At high feedback it
-  can feed back on itself.
+To change the reverb and the delay themselves, press FX. The screen shows how much each part
+sends. There are two pages:
 
-SEL's list has more under MORE: each effect's low cut and return level, and PING WIDTH. PING WIDTH
-bounces the echoes between left and right. At 0 it's off, at 127 the echoes go hard left and
-right, and in between they sit closer together. A new project starts at 20, a narrow bounce.
+- REVERB has DECAY and TONE. It's a smooth, wide stereo reverb.
+- DELAY has TIME, FEEDBACK, TONE and TAPE. TIME is a note value, from a 1/32 note to a dotted half
+  note. With TAPE all the way left (DIGI), you get a clean 12-bit digital delay. Turn it up for a
+  tape delay that wobbles, distorts and wears out more as you go. With a lot of feedback, it can
+  keep feeding itself.
+
+Press SEL and look under MORE for each effect's low cut and return level, and for PING WIDTH. PING WIDTH
+makes the echoes bounce between left and right. At 0 it's off, and at 127 the bounce is widest. A
+new project starts at 20, which is a narrow bounce.
 
 ---
 
@@ -598,43 +843,55 @@ right, and in between they sit closer together. A new project starts at 20, a na
 
 ![The MIX screen with the compressor pumping: the output's waveform, a gain reduction meter (GR), COMP -14dB, PUMP 11.5dB, AUDIO LOAD 0%. The MASTER knobs: DRIVE 41, COMP 78%, PUMP 11.5 dB, FILTER OFF.](img/screen-mix.png "MIX, with the compressor pumping")
 
-Press LFO to open the mixer, and press it again (or turn SELECT) for its four pages. The red bar
-on the right shows the compressor's gain reduction.
+Press LFO to open the mixer. Press it again, or turn SELECT, to go through its four pages:
 
-- On **PARTS**, each part has a level and a meter. Press black keys 1-5 to pick the 909, 808,
-  303A, 303B or the break, and the knobs set its LEVEL, PAN, REV and DLY.
-- **909 MIX** and **808 MIX** are each drum machine's own mixer, with every track's level at a
-  glance. The black keys pick a track, and the knobs set its LEVEL, PAN, REV and DLY.
-- On **MASTER**, four knobs work on the whole mix. The screen shows the output level over the last
-  couple of seconds, so you can see the pump and the compressor working.
+- **PARTS** has a level and a meter for each part. Press black keys 1 to 5 to choose the 909, 808,
+  303A, 303B or the break. Use the knobs to set its LEVEL, PAN, REV and DLY.
+- **909 MIX** and **808 MIX** show the level of every drum. Press a black key to choose a drum,
+  and use the knobs to set its LEVEL, PAN, REV and DLY.
+- **MASTER** works on the whole mix. The screen shows the level over the last couple of seconds,
+  so you can see what the compressor and the pump do.
 
-On PARTS, 909 MIX and 808 MIX, hold HOME and press a black key to mute or unmute that channel.
-That's a part on PARTS, and a track on the drum pages. The key lights show it: the channel the
-knobs set is bright (blinking while muted), the others are dim, and muted ones are dark.
+To mute a channel, hold HOME and press its black key. Do it again to bring it back. This mutes a
+part on PARTS, and a drum on 909 MIX and 808 MIX. The key of the channel you chose is bright, and
+it blinks while the channel is muted. Other channels are dim, or dark if they're muted.
 
-Turn ALGORITHM on the mixer to go to that part's page: 909 MIX or 808 MIX for the drum machines,
-and PARTS (with the part picked) for the 303s and the break.
+Turn ALGORITHM to go straight to a part's page. You get 909 MIX or 808 MIX for the drum machines,
+and PARTS for the 303s and the break.
+
+### The master
 
 | MASTER | What it does |
 |---|---|
-| DRIVE | Saturates the whole mix, with the 909's drive stage. |
-| COMP | Sets the compressor with one knob. At 0 it's off. Turning it up lowers its threshold, raises its ratio and adds makeup gain, all together. Three quarters is the factory's hard squeeze (4:1 from -24 dB, +16 dB). |
-| PUMP | Lowers the whole mix each time the kick plays, by up to 24 dB, and lets it swell back up for that big-beat breathing. Accented kicks pump harder. It works even with COMP at 0, and even when the kick is muted, so a silent kick can drive it. To choose which kick, use PUMP BY in SEL's list (the 909's, the 808's or both). |
-| FILTER | One knob. It's off in the middle. Turn it left to close a low-pass, or right to open a high-pass. |
+| DRIVE | Adds distortion to the whole mix. It's the same drive as the 909's. |
+| COMP | Compresses the mix. It's off at 0. As you turn it up, it squeezes harder and makes up the lost volume. X0X starts at about three quarters, which is a hard squeeze. |
+| PUMP | Ducks the whole mix on each kick, by up to 24 dB, and lets it swell back up. Accented kicks duck it more. It works with COMP at 0 and even with the kick muted, so you can pump to a kick you don't hear. |
+| FILTER | Filters the whole mix. It's off in the middle. Turn it left for a low-pass, which takes away the highs, or right for a high-pass, which takes away the lows. |
 
-FILTER and PUMP are also on HOME's PERFORM page, for playing live.
+The red bar on the right of the screen shows how much the compressor is turning the mix down.
 
-> **The factory mix is set up for big beat.** The break is up front with the 909 kick under it,
-> the 303s go through RAT distortion into a tape delay, and the clap has reverb. For a clean mix,
-> set COMP and PUMP to 0.
+PUMP follows the 909's kick, the 808's or both. To choose, press SEL and set PUMP BY.
+
+> **X0X starts with a loud big beat mix.** The break is up front with the 909 kick under it, the
+> 303s go through RAT distortion and a tape delay, and the clap has reverb. For a clean mix, set
+> COMP and PUMP to 0.
 
 <details><summary>The master in detail</summary>
 
-In SEL's list, under MORE, you'll find the compressor's THRESH (-48 to 0 dB), RATIO (1:1 to 20:1
-and INF), ATTACK (0.1 to 100 ms), RELEASE (10 to 1500 ms), MAKEUP (0 to 24 dB) and MIX (dry to
-fully compressed, for parallel compression). There's also PUMP BY (the 909's kick, the 808's, or
-both), the filter's RESO, and LIMIT, which prevents clipping (leave it on). Last come the drive
-stage's DIST type, its GLUE compressor and VOLUME. Turning COMP or FILTER sets their details
+Press SEL and look under MORE. The compressor has these settings:
+
+- THRESH, from -48 to 0 dB
+- RATIO, from 1:1 to 20:1, and INF
+- ATTACK, from 0.1 to 100 ms
+- RELEASE, from 10 to 1500 ms
+- MAKEUP, from 0 to 24 dB
+- MIX, from dry to fully compressed, for parallel compression
+
+You'll also find PUMP BY, the filter's RESO, and the drive's DIST type, GLUE compressor and
+VOLUME. LIMIT keeps the output from clipping, so leave it on.
+
+COMP sets THRESH, RATIO and MAKEUP together. At three quarters, that's 4:1 from -24 dB with +16 dB
+of makeup. If you turn COMP or FILTER after you've changed their details, X0X sets the details
 again.
 
 </details>
@@ -645,115 +902,117 @@ again.
 
 ![The GLOBAL list: CLOCK OUT ON (highlighted), NOTES OUT OFF, 909 MIDI CH 10, 808 MIDI CH 11, 303A MIDI CH 2, 303B MIDI CH 3.](img/screen-global.png "GLOBAL")
 
-Press GLO for these settings, in five sections (MIDI, AUDIO, KEYS AND SCREEN, PROJECT, SYSTEM):
+Press GLO to open the settings. Turn SELECT to move through the list and ALGORITHM to change a
+value.
 
 | Setting | What it does |
 |---|---|
-| CLOCK OUT | Sends MIDI clock and start/stop messages. |
+| CLOCK OUT | Sends MIDI clock, start and stop. |
 | NOTES OUT | Sends the patterns out as MIDI notes. |
-| 909 … BREAK MIDI CH | Sets each part's MIDI channel, for notes and CCs in and out. Choose 1–16, or OFF to ignore incoming notes and CCs for that part (and send none). |
-| CC OUT | At OFF (the default), X0X sends no CCs. At KNOBS, the knobs you turn go out as CCs. At ALL, what knob motion and p-locks play goes out too. For details, see section 16. |
-| MIX MIDI CH | Sets the channel for the mixer's levels, the effects and the master: 1 (the default) to 16, or OFF. |
-| OUTPUT | NORMAL, or LOUD, which gives 6 dB more at the headphones and line out (and USB audio), for headphones that need it. The master's LIMIT (on by default) keeps it from clipping. |
-| USB AUDIO | At FOLLOWS KNOB (the default), USB audio is as loud as the FM-1, MASTER knob and all. At FULL, USB audio stays at full level whatever the knob says, so you can record over the cable with the speaker turned down. |
-| LIGHTS | At ON, the key lights show the steps, and the unlit buttons glow dimly so you can read them. At KEYS, you get the key lights only. At OFF, neither. |
-| KEY SOUND | At STOPPED (the default), picking a drum or editing a 303 step is silent while the pattern plays, unless REC is on. At ALWAYS, you always hear it. The 303 keyboard always plays either way. |
+| 909 … BREAK MIDI CH | Sets each part's MIDI channel, for notes and CCs in both directions. Choose 1–16, or OFF to ignore MIDI for that part and send none. |
+| CC OUT | Sends knobs as MIDI CCs. OFF (the default) sends none. KNOBS sends the knobs you turn. ALL also sends what knob motion and p-locks play. See [MIDI CC](#midi-cc). |
+| MIX MIDI CH | Sets the MIDI channel for the mixer's levels, the effects and the master: 1 (the default) to 16, or OFF. |
+| OUTPUT | NORMAL, or LOUD for 6 dB more from the headphones, the line out and USB audio. Use LOUD if your headphones are too quiet. Keep the master's LIMIT on so it doesn't clip. |
+| USB AUDIO | With FOLLOWS KNOB (the default), the MASTER knob also sets the level of USB audio. With FULL, USB audio stays at full level, so you can record with the speaker turned down. |
+| LIGHTS | ON lights the keys, and lights the buttons dimly so you can read them. KEYS lights only the keys. OFF turns both off. |
+| KEY SOUND | With STOPPED (the default), you don't hear a drum when you choose it, or a 303 step when you change it, while X0X plays. With ALWAYS, you do. You always hear them while REC is on, and you always hear the 303 when you play it from the keys. |
 | THEME | Sets the screen's color: green, amber, cyan, red or mono. |
 | SAVE PROJECT | Saves everything. |
-| AUTOSAVE | At ON (the default), changes are saved by themselves while the pattern is stopped, once nothing has been touched for four seconds. At OFF, only SAVE saves. |
+| AUTOSAVE | With ON (the default), X0X saves by itself when it's stopped and you haven't touched anything for four seconds. With OFF, it saves only when you press SAVE. |
 | CLEAR PATTERN | Clears all five parts of the current pattern. |
-| FACTORY RESET | Goes back to the factory sounds and empty patterns, with no song and no knob motion. Your saved project is kept until you save over it. |
-| PERFORMANCE | Opens the performance page (below). |
-| 2ND CORE | At ON (the default), X0X uses both of the FM-1's processor cores. At OFF, it uses one. The change takes effect the next time you switch on. X0X sets it to OFF by itself if it crashes with two cores (see the performance page, below). |
-| ABOUT X0X | Shows the version, how full the memory for patterns is (MEM), and the audio load. |
-| BATTERY | Shows the battery's charge: FULL, 2/3, 1/3 or EMPTY, or USB POWER while a computer powers the FM-1. You can't change it. |
+| FACTORY RESET | Brings back the factory sounds and clears the patterns, the song and the knob motion. The project you saved stays until you save over it. |
+| PERFORMANCE | Shows how hard the FM-1 is working (see below). |
+| 2ND CORE | With ON (the default), X0X uses both of the FM-1's processor cores. With OFF, it uses one. A change takes effect the next time you switch on. If X0X crashes with two cores, it sets this to OFF by itself. |
+| ABOUT X0X | Shows the version, how full the pattern memory is (MEM) and the audio load. |
+| BATTERY | Shows the battery's charge: FULL, 2/3, 1/3 or EMPTY. It says USB POWER while a computer powers the FM-1. |
 
 ### Saving
 
-**SAVE** saves the sounds, all 32 patterns, the song, the knob motion, the tempo and the
-settings. A small gray dot at the top right of the screen means you have unsaved changes.
-Anything unsaved is lost when you switch off.
+Press SAVE to save the sounds, all 32 patterns, the song, the knob motion, the tempo and the
+settings.
 
-With **AUTOSAVE** on (the default), you'll rarely need SAVE. Whenever the pattern is stopped and
-nothing has been touched for four seconds, X0X saves and says AUTOSAVED.
+X0X also saves by itself. When it's stopped and you haven't touched anything for four seconds, it
+saves and says AUTOSAVED. You can turn this off with GLO > AUTOSAVE.
 
-> **X0X never saves while playing.** Saving pauses the sound for a moment, because the FM-1 plays
-> from the same memory it saves to. So if you press SAVE while it plays, it says SAVES WHEN
-> STOPPED and saves when you stop.
+A small gray dot at the top right of the screen means you have changes that aren't saved yet. You
+lose them if you switch off.
+
+> **X0X can't save while it plays.** Saving would interrupt the sound. If you press SAVE while it
+> plays, it says SAVES WHEN STOPPED and saves when you stop.
 
 <details><summary>How much fits</summary>
 
-X0X packs the patterns, the song and the knob motion to fit them in the FM-1's memory. Empty
-steps take almost no room, so a typical project uses a small part of it. To see how much, go to
-GLO > ABOUT X0X and read MEM. If a project ever grows too big to fit, X0X says MEMORY FULL: NOT
-SAVED and keeps what was saved before. Clear patterns you don't need to make room. Projects saved
-by earlier versions load as they were, with their steps on 1–32 and their patterns on 1–16.
+Empty steps take almost no room, so most projects use a small part of the memory. To see how much
+yours uses, press GLO, choose ABOUT X0X and read MEM.
+
+If a project gets too big, X0X says MEMORY FULL: NOT SAVED and keeps the last version you saved.
+To make room, clear patterns you don't need.
+
+Projects from earlier versions still load. Their steps are on 1–32 and their patterns on 1–16.
 
 </details>
 
-<details><summary>Performance: how hard the FM-1 is working</summary>
+<details><summary>How hard the FM-1 is working</summary>
 
-GLO > PERFORMANCE shows how hard the FM-1 is working, updated every second. You'll see the audio
-load and its peak, any dropouts, and how much of the processor each part is using.
+Press GLO and choose PERFORMANCE. The page shows the audio load and its peak, any dropouts, and
+how much of the processor each part uses. It updates every second.
 
-For a proper measurement, press SEL and choose RUN PERF TEST. X0X plays three patterns of its own
-for about 15 seconds, from a simple loop up to everything as busy as it gets. Then it puts your
-project back exactly as it was and shows the results. Press HOME or PLAY to stop the test early.
+To measure your FM-1, press SEL and choose RUN PERF TEST. X0X plays three patterns of its own for
+about 15 seconds, from a simple loop to the busiest it can be. Then it puts your project back as
+it was and shows the results. Press HOME or PLAY to stop the test early.
 
-X0X uses both of the FM-1's processor cores. The 808 and the break run on the second core, so the
-808's share on the performance page is the time the first core waits for them. The whole load is
-lower too. On one FM-1, the test's three patterns went from 43%, 83% and 115% on one core to 39%,
-54% and 68%, and the busiest moment of the worst case went from over the limit to 84%.
+**When X0X gets close to the limit**, it makes the sound a little simpler so it doesn't drop out.
+Bright 303 notes get slightly grittier, and 808 sounds end a little sooner. GUARD lights up in
+amber next to the audio load, and goes off after three quiet seconds. The page counts how often
+this has happened, for example GUARD 3x.
 
-The top right of the performance page says 2 CORES. On some FM-1s the second core reads its work
-wrongly. X0X notices the first time and carries on with one core, and the page says 1 CORE: BAD
-READS in red. Everything still works, but the busiest patterns may drop out.
+**X0X uses both of the FM-1's processor cores.** The 808 and the break run on the second one. The
+top right of the page says 2 CORES. In the 808's row, you see how long the first core waits for
+the second. On one FM-1, the test's three patterns took 43%, 83% and 115% on one core, and 39%,
+54% and 68% on two.
 
-If X0X crashes while both cores are running, it restarts with one core and sets GLO > 2ND CORE to
-OFF, so it doesn't crash again. The page then says 1 CORE (GLO). To try two cores again, set
-2ND CORE to ON and switch the FM-1 off and on. After a crash while starting, X0X also starts on
-one core, once.
+On some FM-1s, the second core misreads its data. X0X notices the first time and carries on with
+one core, and the page says 1 CORE: BAD READS in red. Everything still works, but the busiest
+patterns may drop out.
 
-Under the cores, the page shows the voltages X0X runs the processor's two supplies at: 1.38 /
-1.60V, the same as M-VAVE's own firmware. The FM-1's boot loader starts them lower, at 1.26 /
-1.40V. At those voltages, some FM-1s misread their memory when both cores are busy.
+If X0X crashes while it uses both cores, it restarts with one and sets GLO > 2ND CORE to OFF. The
+page then says 1 CORE (GLO). To try two cores again, set 2ND CORE to ON, switch the FM-1 off and
+switch it on. If X0X crashes while starting, it also uses one core for the next start.
 
-When the FM-1 gets close to its limit, X0X lightens the load by itself instead of dropping out.
-The 303s stop oversampling, so bright, resonant notes get a touch grittier, and the 808's sounds
-end a little sooner as they fade. While this is happening, GUARD lights up in amber next to the
-audio load, and it switches off again after three quiet seconds. The performance page counts how
-often it has kicked in (GUARD 3x).
+**The voltages** under the cores are the ones X0X runs the processor at: 1.38 / 1.60V, the same as
+M-VAVE's own firmware. The FM-1 starts up lower, at 1.26 / 1.40V. At those voltages, some FM-1s
+misread their memory when both cores are busy.
 
-If X0X drops out on one of your patterns, a photo of the test results and of the pattern is the
-most useful thing you can send.
+**After a crash**, X0X shows a red screen for a few seconds and starts again. The performance page
+keeps the crash's numbers in red at the bottom (CRASH PC … RA …, EMU … DBG …) until you switch
+off.
 
-If X0X crashes, it shows a red screen for a few seconds and starts again. Until you switch the
-FM-1 off, the performance page keeps that crash's numbers in red at the bottom (CRASH PC … RA …,
-EMU … DBG …). A photo of them is the most useful thing to send with a crash report.
+If you report a crash, send a photo of those numbers. If you report a dropout, send a photo of the
+test results and one of the pattern.
 
-Use KNOB 1 to turn on some extra counters (STALLS). They're experimental, so if the FM-1 acts up
-with them on, switch it off and on again.
+KNOB 1 turns on some extra counters (STALLS). They're experimental. If the FM-1 misbehaves with
+them on, switch it off and on again.
 
 </details>
 
 ### Back up your project
 
-X0X keeps one project. To keep more, or to keep yours while you try other firmware, save it to a
-file on your computer and load it back later. Open the
-[backup page](https://charlesvestal.github.io/fm1-x0x/backup/) in Chrome or Edge, with your FM-1
-connected by USB.
+X0X holds one project. To keep more than one, or to keep yours while you try another firmware,
+save it to a file on your computer. Connect the FM-1 by USB and open the [backup
+page](https://charlesvestal.github.io/fm1-x0x/backup/) in Chrome or Edge.
 
-To back up, press Back up. The project goes to an .x0b file in your downloads, with the sounds,
-all 32 patterns, the song, the knob motion, the tempo and the settings. X0X can keep playing, but
-changes it hasn't saved yet only go in the file when it's stopped.
+**To back up**, stop X0X and press Back up on the page. You get an .x0b file in your downloads. It
+holds the sounds, all 32 patterns, the song, the knob motion, the tempo and the settings. You can
+back up while X0X plays too, but then the file doesn't have the changes you haven't saved yet.
 
-To restore, stop X0X, choose a backup and press Restore. X0X checks the whole file before anything
-changes. Then its screen asks RESTORE FROM USB? Press SEL to restore, or HOME to keep what you
-have. The backup replaces the project on the FM-1, and X0X loads it at once.
+**To restore**, stop X0X, choose the file on the page and press Restore. The FM-1 asks RESTORE
+FROM USB? Press SEL to restore, or HOME to keep what you have. The backup replaces the project on
+the FM-1 and loads right away. X0X checks the whole file before it changes anything.
 
-A backup doesn't hold your break loops. Keep their WAV files, and load them again on the
-[break loops page](https://charlesvestal.github.io/fm1-x0x/breaks/). A backup made with an earlier
-version of X0X restores in a later one.
+The file doesn't hold your own break loops. Keep their WAV files, and load them again on the
+[break loops page](https://charlesvestal.github.io/fm1-x0x/breaks/).
+
+You can restore a backup from an earlier version of X0X in a later one.
 
 <details><summary>From the command line</summary>
 
@@ -773,10 +1032,12 @@ as the ones the backup page makes.
 
 ## 16. MIDI and USB audio
 
-When you connect it over USB, the FM-1 shows up as a MIDI device called "X0X FM-1".
+### MIDI notes and clock
 
-X0X takes MIDI from USB and from the FM-1's TRS MIDI IN jack, and treats both the same way. Each
-part listens on its own channel. These are the defaults:
+Connect the FM-1 by USB, and it shows up as a MIDI device called "X0X FM-1". You can also use its
+TRS MIDI IN jack. X0X treats both the same way.
+
+Each part listens on its own channel. These are the defaults:
 
 | Input | What it plays |
 |---|---|
@@ -784,25 +1045,28 @@ part listens on its own channel. These are the defaults:
 | Channel 11 | The 808, with the same notes, plus 56 for the cowbell and 49 for the cymbal. |
 | Channel 2 | 303A. Overlapping notes slide, and a velocity of 100 or more plays an accent. |
 | Channel 3 | 303B, in the same way. |
-| Channel 4 | Notes 36–43 play break slices 1–8. |
-| Clock | X0X follows an incoming MIDI clock automatically, and goes back to its own tempo half a second after the clock stops. Start, Stop and Continue start and stop the patterns. |
+| Channel 4 | The break. Notes 36–43 play slices 1–8. |
+| Clock | X0X follows a MIDI clock by itself, and goes back to its own tempo half a second after the clock stops. Start, Stop and Continue work too. |
 
-Use GLO to set each part's channel (909 MIDI CH and so on), or OFF to ignore its notes. That's
-useful when another box sends you its clock with notes on the same channels. X0X can also send
-MIDI. It sends clock and start/stop when CLOCK OUT is on, and the patterns as notes on each part's
-channel when NOTES OUT is on.
+To change a part's channel, press GLO and turn to 909 MIDI CH and the settings after it. Set a
+part to OFF if another device sends notes on its channel that you don't want X0X to play.
 
-While X0X follows an external clock, the tempo on the top line is averaged over about a second,
-so it doesn't flicker with every clock.
+X0X can send MIDI too. Set CLOCK OUT to ON to send clock, start and stop. Set NOTES OUT to ON to
+send the patterns as notes, each part on its own channel.
+
+While X0X follows an external clock, the tempo on the top line is an average over about a second.
 
 ### MIDI CC
 
-A controller can turn X0X's knobs with MIDI CCs. Each part takes its CCs on its own channel, the
-same one as its notes. MIX MIDI CH (channel 1 by default) takes the mixer, the effects and the
-master. A CC sets its knob just as turning it would, whatever page is showing. If REC is on while
-it plays, the CC records knob motion. Otherwise it sets the knob, and if the knob has motion in
-the pattern, the CC wins over it for one pass. A sweep of CCs is one undo step. The map is fixed,
-with no MIDI learn. Its first banks match CTL-1's, so CTL-1 plays these knobs as it comes.
+You can turn X0X's knobs from a MIDI controller. Each part takes CCs on the same channel as its
+notes. The mixer, the effects and the master use MIX MIDI CH, which is channel 1 by default.
+
+A CC works just like turning the knob, whatever screen you're on. If REC is on while X0X plays,
+the movement is recorded as knob motion. If the knob already has motion, the CC takes over until
+the pattern has gone around once. You can undo a whole sweep in one go.
+
+You can't change which CC sets which knob. The first banks match CTL-1's, so you can use CTL-1
+without setting anything up.
 
 On a part's channel (909 on 10, 808 on 11, 303A on 2, 303B on 3, the break on 4):
 
@@ -819,7 +1083,7 @@ On a part's channel (909 on 10, 808 on 11, 303A on 2, 303B on 3, the break on 4)
 
 The drum tracks count in screen order. On the 909 that's BD, SD, LT, MT, HT, RS, CP, CH, OH, CR,
 RD, and on the 808 BD, SD, LT, MT, HT, RS, CP, CB, CY, OH, CH. The 909 clap's DECAY is its TAIL.
-The 909 rimshot has no DECAY, so CC 75 does nothing on channel 10.
+The 909 rim shot has no DECAY, so CC 75 does nothing on channel 10.
 
 On MIX MIDI CH:
 
@@ -831,84 +1095,118 @@ On MIX MIDI CH:
 | 22–25 | The delay's TIME, FEEDBACK, TONE and TAPE |
 | 102–106 | The level of the 909, 808, 303A, 303B and break |
 
-A switch such as WAVE flips at 64. CC 120 (all sound off) and CC 123 (all notes off) on a part's
-channel let go of the notes that MIDI holds there.
+A switch such as WAVE changes at 64. CC 120 (all sound off) and CC 123 (all notes off) on a part's
+channel let go of the notes that MIDI is holding there.
 
-X0X sends CCs when CC OUT (GLO) is on. With KNOBS, it sends a knob's CC each time you change it by
-hand, whether with a knob, a row in a SEL list, or ENV and a knob. A CC that came in is never sent
-back, so a DAW that echoes MIDI doesn't loop. A part's level goes out twice, as CC 7 on the part's
-channel and as 102–106 on MIX MIDI CH. ALL also sends what knob motion and p-locks play, so X0X's
-lanes can drive other synths. The lanes send at most 4 CCs every 6 ms, and only while there is
-room left for the notes, so a busy pattern never loses a note to its CCs. In ALL, a CC that comes
-back with the value a lane just sent is ignored.
+### Send CCs from X0X
 
-When a project loads, and after an undo or a redo, X0X sends every knob on the map once, so a
-controller with LED rings shows the values as they are.
+Press GLO and set CC OUT. With KNOBS, X0X sends a CC each time you change a knob by hand, on a
+page or in a list. With ALL, it also sends what knob motion and p-locks play, so your patterns can
+move the knobs on another synth.
+
+When a project loads, and after an undo or a redo, X0X sends every knob once. A controller with
+LED rings then shows the right values.
+
+<details><summary>More about the CCs X0X sends</summary>
+
+X0X never sends back a CC it received, so a DAW that echoes MIDI doesn't cause a loop. With ALL,
+X0X ignores a CC that comes back with the value it just sent.
+
+A part's level goes out twice: as CC 7 on the part's channel, and as CC 102–106 on MIX MIDI CH.
+
+Knob motion and p-locks send at most 4 CCs every 6 ms, and only when there's room left after the
+notes. A busy pattern never loses a note to its CCs.
+
+</details>
 
 ### USB audio
 
-Over the same USB cable, the FM-1 also shows up on your computer as an audio input called
-"X0X FM-1". It has two channels at 44.1 kHz, and there's no driver to install. It carries what the
-headphones hear, after VOLUME, in stereo.
+Over the same USB cable, the FM-1 is also an audio input on your computer. It's called "X0X FM-1",
+and you don't need a driver. It sends what you hear in the headphones, in stereo at 44.1 kHz.
 
-Record it in any audio app, or monitor it live through one. The FM-1 keeps its USB audio in step
-with the computer's clock, so live monitoring doesn't drift or drop out. The first moment after an
-app opens the input can click while the FM-1 settles.
+Record it in any audio app, or listen to it live through one. It stays in time with the computer,
+so it doesn't drift or drop out. You may hear a click when an app first opens the input.
+
+The MASTER knob changes the level you record. To record at full level whatever the knob says,
+press GLO and set USB AUDIO to FULL.
 
 ### Screen reader
 
-X0X can tell a screen reader what its screen shows. Connect your FM-1 by USB, open the
-[FM-1 Screen Reader](https://charlesvestal.github.io/fm1-reader/) in Chrome or Edge, and click
-Connect. It reads out the page you're on and its knobs, and a knob's value as you turn it. It also
-reads list rows with their place ("clock out on, 1 of 22"), help cards, questions, steps you turn
-on or off, play and stop, and every message. It reads them in words: "bass drum tune 37", not "BD
-TUNE 37".
+X0X can send its screen to a screen reader. Connect the FM-1 by USB, open the [FM-1 Screen
+Reader](https://charlesvestal.github.io/fm1-reader/) in Chrome or Edge and click Connect.
 
-The page can speak with its own voice, at the speed and pitch you choose, or pass everything to
-your own screen reader (VoiceOver, NVDA, JAWS, TalkBack). Press W to hear the whole screen again.
-The FM-1 says nothing until the page connects, so a DAW on the same cable never sees it.
+It reads the page you're on, its knobs and their values as you turn them. It also reads lists,
+help cards, questions, messages, the steps you turn on or off, and play and stop. In a list, it
+says where you are, for example "clock out on, 1 of 22". It uses whole words: "bass drum tune 37",
+not "BD TUNE 37".
+
+The page can speak with its own voice, and you can set the speed and pitch. Or it can pass
+everything to your own screen reader, such as VoiceOver, NVDA, JAWS or TalkBack. Press W to hear
+the whole screen again.
+
+The FM-1 sends nothing until the page connects, so this doesn't get in the way of a DAW on the
+same cable.
 
 ---
 
 ## 17. Troubleshooting
 
-To put the FM-1 in update mode, hold OCT- and OCT+ together for five seconds. A countdown appears.
-Let go before it ends to cancel.
+### A part makes no sound
 
-If a button or knob does the wrong thing, calibrate the FM-1. Hold OCT- and OCT+ while you switch
-it on, and the screen asks you to press each button and turn each knob in turn.
+- Press HOME and look at the part's row. If it's muted, press its black key (1 to 5) to bring it
+  back.
+- Press LFO and go to PARTS. Choose the part with its black key and check that LEVEL is up.
+- Check that the part has steps in the pattern it's playing. Its pattern can be different from the
+  other parts' (see [Change the pattern of one part](#change-the-pattern-of-one-part)).
 
-If X0X crashes, it shows a red CRASH screen and restarts by itself a few seconds later. The next
-start shows RESTARTED AFTER A CRASH and an address (PC ...) for a moment. If you report the
-problem, include that address and what you were doing.
+### The white keys don't write steps
 
-If X0X crashes twice in a row while starting, it starts in SAFE MODE instead. There's no sound,
-but USB works, so the web installer can reach it. Reinstall X0X, or put the stock firmware back
-from the same page. Press PLAY to try starting X0X normally again. If even safe mode fails twice,
-the FM-1 drops into the chip's own update mode, and only the rescue below can reach it.
+The keys work differently on some screens. On HOME, they choose patterns. On SONG, they write
+bars. On a 303, they play notes while REC or FREE PLAY is on. Press SEQ or EDIT to get back to the
+steps, and look at the bottom line of the screen, which says what the keys do.
+
+### A button or knob does the wrong thing
+
+Calibrate the FM-1. Hold OCT- and OCT+ while you switch it on. The screen asks you to press each
+button and turn each knob in turn.
+
+### X0X crashes
+
+X0X shows a red CRASH screen and restarts by itself after a few seconds. When it starts, it shows
+RESTARTED AFTER A CRASH and an address (PC ...) for a moment. If you report the problem, send that
+address and say what you were doing.
+
+If X0X crashes twice in a row while starting, it starts in SAFE MODE. There's no sound, but USB
+works, so you can reinstall X0X or go back to the stock firmware from the web installer. Press
+PLAY to try a normal start again. If safe mode fails twice too, the FM-1 goes into its chip's own
+update mode, and you need the [rescue script](#recovering-an-fm-1-that-won-t-start).
+
+### Put the FM-1 in update mode
+
+Hold OCT- and OCT+ together for five seconds. A countdown appears. Let go before it ends to
+cancel.
 
 <details><summary>Stuck on the start screen after changing BRIGHTNESS (0.9-beta and earlier)</summary>
 
-Versions up to 0.9-beta had a brightness setting that could freeze the FM-1. Because the setting
-was saved, it stayed frozen at every start, even after reinstalling. Install 0.10-beta or later
-from the web installer. The setting is gone, the saved value is ignored, and the FM-1 starts
-normally.
+Versions up to 0.9-beta had a brightness setting that could freeze the FM-1. The setting was
+saved, so the FM-1 froze at every start, even after reinstalling. Install 0.10-beta or later from
+the web installer. It no longer has the setting, and the FM-1 starts normally.
 
 </details>
 
 ### Recovering an FM-1 that won't start
 
-Since 0.5-beta, an FM-1 that keeps crashing starts in safe mode (above), where the web installer
-can fix it. Older versions instead dropped into the chip's own update mode after two crashes.
-0.2-beta did this: you'd see the X0X screen, a red X0X CRASH screen, then a blank screen. An
-install cut short, by a pulled cable or a sleeping computer, can leave it there too, with a blank
-screen and only the red charging light. Neither the web installer nor M-VAVE's updater can see an
-FM-1 in that state. On a Mac, though, a script can put M-VAVE's firmware back, with the USB cable
-you already have.
+Try the web installer first. If X0X says SAFE MODE, the installer can fix it.
 
-The same script helps if X0X 1.2.0 is on one of the newer FM-1s (sold since autumn 2026, with the
-UC25HQ80 flash chip). X0X starts, but it can't save, and no installer can reach it. M-VAVE's updater
-can't either. Use the script, then install X0X 1.2.1 or later, which works on these FM-1s.
+If the screen stays blank and only the red charging light is on, the FM-1 may be in its chip's own
+update mode. This can happen if an install was cut short, for example because the cable came out
+or the computer went to sleep. Versions before 0.5-beta also went there after two crashes. The web
+installer and M-VAVE's updater can't see an FM-1 in this state. On a Mac, you can use a script to
+put M-VAVE's firmware back, with your normal USB cable.
+
+You also need the script if you put X0X 1.2.0 on one of the newer FM-1s, sold since autumn 2026
+with the UC25HQ80 flash chip. X0X starts on them, but it can't save, and no installer can reach
+it. Run the script, then install X0X 1.2.1 or later, which works on these FM-1s.
 
 Open Terminal, paste this line and press Return:
 
@@ -918,33 +1216,42 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/charlesvestal/fm1-x0x/ma
 
 1. If a window asks you to install the command line developer tools, click Install. When it has
    finished, paste the line again.
-2. If it asks for a password, type your Mac password (nothing shows as you type) and press Return.
+2. If it asks for a password, type your Mac password and press Return. Nothing shows as you type.
 3. When it says it's waiting, plug the FM-1 in and switch it on. It crashes and goes blank, and
-   the script catches it. If X0X starts normally instead, hold OCT- and OCT+ until the countdown
-   ends and the screen goes black. The script checks the chip, saves a backup of the FM-1's memory
-   in the `fm1-rescue` folder in your home folder, and asks before it writes anything.
-4. Type **yes** and press Return. Don't unplug anything until it says it's restarting the FM-1.
-   The FM-1 then starts into its original firmware, and you can install X0X again from there.
+   the script finds it. If X0X starts normally instead, hold OCT- and OCT+ until the countdown
+   ends and the screen goes black.
+4. The script checks the chip and saves a backup of the FM-1's memory in the `fm1-rescue` folder
+   in your home folder. Then it asks before it writes anything. Type **yes** and press Return.
+5. Leave everything plugged in until it says it's restarting the FM-1. The FM-1 starts with
+   M-VAVE's firmware, and you can install X0X again from there.
 
-The script downloads M-VAVE's FM-1 firmware (V16, and V15 from the Internet Archive) and JieLi's
-flash loader, and checks them against known fingerprints. It puts back the version whose
-bootloader the FM-1 already has. To go from V15 to V16 after that, use M-VAVE's M-UPGRADE. The
-script writes only the firmware area of the memory, never the bootloader or the FM-1's own
-settings, and it checks everything it writes. Running it again is always safe. If it fails, copy
-everything in the Terminal window and
-[open an issue](https://github.com/charlesvestal/fm1-x0x/issues). If the FM-1 never shows up at
-all, Felucca's [FM-1-transporter](https://github.com/kurogedelic/FM-1-transporter) can still reach
-it. It's a small RP2040 board wired to the USB lines.
+You can run the script again as often as you need. If it fails, copy everything in the Terminal
+window and [open an issue](https://github.com/charlesvestal/fm1-x0x/issues).
+
+If the FM-1 never shows up at all, Felucca's
+[FM-1-transporter](https://github.com/kurogedelic/FM-1-transporter) can still reach it. It's a
+small RP2040 board that you wire to the USB lines.
+
+<details><summary>What the script does</summary>
+
+It downloads M-VAVE's FM-1 firmware (V16, and V15 from the Internet Archive) and JieLi's flash
+loader, and checks that they're the right files. It puts back the version that matches the
+bootloader your FM-1 already has. To go from V15 to V16 after that, use M-VAVE's M-UPGRADE.
+
+It writes only the firmware area of the memory, never the bootloader or the FM-1's own settings,
+and it checks everything it writes.
+
+</details>
 
 ---
 
 ## 18. Parameters
 
-Drum settings range from 0 to 127. DIST sets the distortion type: DIODE, CLIP, SAT, BFZ, PDIST,
+Drum settings go from 0 to 127. DIST chooses the kind of distortion: DIODE, CLIP, SAT, BFZ, PDIST,
 FOLD or CRUSH. PAN goes from L64 through C (the middle) to R63.
 
-Each track's Level, Pan, Rev and Dly are on the mixer (909 MIX, 808 MIX), and its Drive and Dist
-are in SEL's list. The rest are on its sound pages.
+Each drum's Level, Pan, Rev and Dly are on the mixer (909 MIX and 808 MIX). Its Drive and Dist are
+in SEL's list. The rest are on its EDIT pages.
 
 <details><summary>909 tracks</summary>
 
@@ -1026,13 +1333,13 @@ one second play in the middle instead.
 
 ## 19. Credits
 
-X0X is free software under the GNU General Public License, version 3. If you share the
-firmware, you must also share its source code.
+X0X is free software under the GNU General Public License, version 3. If you share the firmware,
+you must also share its source code.
 
-- The platform (hardware layer, USB, update loader, installer and storage) comes from
-  **Felucca** by Leo Kuroshita, Hügelton Instruments.
-- The 909 comes from **9W9** by athousanddetails, which is based on **ER-99** by Matthew
-  Cieplak. Its hat and cymbal samples are ER-99's.
+- The platform (hardware layer, USB, update loader, installer and storage) comes from **Felucca**
+  by Leo Kuroshita, Hügelton Instruments.
+- The 909 comes from **9W9** by athousanddetails, which is based on **ER-99** by Matthew Cieplak.
+  Its hat and cymbal samples are ER-99's.
 - The 808 comes from **8W8** by athousanddetails.
 - The reverb is by **luchak**.
 - The 303 comes from **schwung-303**, built on Open303 by Robin Schmidt (MIT license), with
@@ -1043,3 +1350,4 @@ firmware, you must also share its source code.
 
 M-VAVE and FM-1 are trademarks of their owners, and TR-808, TR-909 and TB-303 are Roland
 trademarks. X0X is not affiliated with M-VAVE, Roland or Hügelton Instruments.
+
