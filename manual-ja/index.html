@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マニュアル · X0X</title>
+<meta name="description" content="X0X のマニュアル。M-VAVE FM-1 用グルーヴボックスファームウェアです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+:root {
+  --ground: #f4f5f6; --sheet: #ffffff; --ink: #1c1f23; --muted: #5b626a; --rule: #d9dde1;
+  --accent: #a35a08; --code-bg: #eef0f2; --swatch-ring: rgba(0,0,0,.18);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #131518; --sheet: #1a1d21; --ink: #e6e8eb; --muted: #9aa1a9; --rule: #2d3137;
+    --accent: #f0a043; --code-bg: #24282d; --swatch-ring: rgba(255,255,255,.22);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #131518; --sheet: #1a1d21; --ink: #e6e8eb; --muted: #9aa1a9; --rule: #2d3137;
+  --accent: #f0a043; --code-bg: #24282d; --swatch-ring: rgba(255,255,255,.22);
+  color-scheme: dark;
+}
+body {
+  background: var(--ground); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Barlow", "Helvetica Neue", Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+h1, h2, h3 { font-family: "Barlow Semi Condensed", "Barlow", "Arial Narrow", sans-serif; text-wrap: balance; line-height: 1.15; }
+h1 { font-size: 2.3rem; font-weight: 700; margin: 0 0 .3rem; letter-spacing: -.01em; }
+h2 { font-size: 1.55rem; font-weight: 600; margin: 3rem 0 .8rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+h2 .num { color: var(--accent); margin-right: .35em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+strong { font-weight: 600; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+code, pre { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--code-bg); padding: .08em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-family: "Barlow Semi Condensed", "Barlow", sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: .82rem; color: var(--muted); }
+td:first-child { white-space: nowrap; }
+.table.tasks td:first-child { white-space: normal; min-width: 9rem; width: 32%; }
+.lede { color: var(--muted); margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; }
+.status p { margin: 0; }
+a.home { color: inherit; text-decoration: none; }
+main > a.home { display: inline-block; font: 700 1rem "Barlow Semi Condensed", "Barlow", sans-serif; letter-spacing: .03em; color: var(--muted); margin: 0 0 .4rem; }
+a.home:hover { color: var(--accent); }
+pre:focus-visible, .table:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--sheet); color: var(--accent); padding: 8px 14px;
+        border: 2px solid var(--accent); border-radius: 8px; font-weight: 600; z-index: 10; }
+.skip:focus { top: 12px; }
+.callout { border-left: 3px solid var(--accent); background: var(--sheet); border-radius: 0 8px 8px 0; padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; }
+.callout p { margin: 0; }
+details { border: 1px solid var(--rule); border-radius: 8px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; font-weight: 600; color: var(--muted); }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; border-radius: 3px; margin-right: .4em; vertical-align: .02em; box-shadow: 0 0 0 1px var(--swatch-ring); }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; border-radius: 10px; }
+figure.shot img { width: 300px; image-rendering: pixelated; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { font-family: "Barlow", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI",
+       "Noto Sans JP", "Meiryo", sans-serif; }
+</style>
+</head>
+<body>
+<a class="skip" href="#s1">本文へスキップ</a>
+<main id="content">
+<h1><a class="home" href="../">X0X</a></h1>
+<p class="lede">X0X は、M-VAVE FM-1 をグルーヴボックスに変えるファームウェアです。909、808、2 台の 303、ブレイクビーツプレイヤーが、すべて同時にステレオで鳴ります。パターンを作り、演奏しながら切り替え、順番に並べて曲(ソング)にできます。</p>
+<p>X0X が初めてなら、<a href="#s2">はじめに</a>から読んでください。やりたいことが決まっているときは、<a href="#how-do-i">やりたいことから探す</a>が便利です。</p>
+<p>このバージョンの変更点は <a href="https://charlesvestal.github.io/fm1-x0x/new/">What's new</a>(英語)にあります。</p>
+<div class="callout"><p>このページは、qnosuke 氏による日本語訳をもとに、2026-12-12 時点の<a href="https://charlesvestal.github.io/fm1-x0x/manual/">英語版マニュアル</a>に合わせて書き直したものです(AI による翻訳支援を使用)。誤訳を見つけたら <a href="https://github.com/charlesvestal/fm1-x0x/issues">issue</a> で知らせてください。</p></div>
+<div class="figs"><figure class="wide"><img src="../manual/img/fm1-panel.svg" alt="X0X を実行している FM-1 のイラスト。左に MASTER(音量)、SELECT(ページ)、PRESETS(パターン)、ALGORITHM(パート)のノブ、その下に OCT- と OCT+(16 ステップ戻る/進む)。中央に画面。右に KNOB1〜KNOB4(そのページの 4 つの値)、その下に 2 段のボタン列:FX(エフェクト)、SEL(リスト)、ENV(押さえるとアクセント)、LFO(ミキサー)、EDIT(サウンド)、GLO(設定)、HOME(パターン/ソング)、SAVE(保存、押さえるとコピー)、ARP(TB-3PO)、SEQ(ステップ)、PLAY/STOP、REC(録音)。さらに下に黒鍵(ドラムトラック、ブレイクのスライス、パートミュート、ミキサーチャンネル)と白鍵(ステップ、HOME ではパターン)。各コントロールの詳細はセクション 3。" loading="lazy"><figcaption>FM-1 のイラスト。X0X 実行時の各コントロールの名称</figcaption></figure></div>
+<hr>
+<nav class="contents" aria-label="目次"><h2 id="contents">目次</h2>
+<ol><li><a href="#s1">インストール</a></li><li><a href="#s2">はじめに</a></li><li><a href="#s3">コントロール</a></li><li><a href="#s4">画面</a></li><li><a href="#s5">909 と 808</a></li><li><a href="#s6">303A と 303B</a></li><li><a href="#s7">TB-3PO</a></li><li><a href="#s8">ブレイク</a></li><li><a href="#s9">パターン</a></li><li><a href="#s10">ソング</a></li><li><a href="#s11">録音</a></li><li><a href="#s12">ノブモーション、Pロック、確率</a></li><li><a href="#s13">エフェクト</a></li><li><a href="#s14">ミックスとマスター</a></li><li><a href="#s15">設定と保存</a></li><li><a href="#s16">MIDI と USB オーディオ</a></li><li><a href="#s17">トラブルシューティング</a></li><li><a href="#s18">パラメータ</a></li><li><a href="#s19">クレジット</a></li></ol>
+</nav>
+<hr>
+<h2 id="s1"><span class="num">1</span>インストール</h2>
+<p>インストールする前に試したいときは、<a href="https://charlesvestal.github.io/fm1-x0x/emu/">X0X エミュレーター</a>を開いてください。同じコードがブラウザーで動き、音も出ます。マウス、タッチスクリーン、パソコンのキーボードで演奏できます。</p>
+<p>FM-1 にインストールするには:</p>
+<ol><li>Chrome か Edge で<a href="https://charlesvestal.github.io/fm1-x0x/install/">ウェブインストーラー</a>を開きます。</li><li>FM-1 を USB データケーブルでパソコンにつなぎます。</li><li>Install を押し、終わるまでケーブルを抜かずに待ちます。終わると FM-1 が再起動し、X0X が立ち上がります。</li></ol>
+<p>アップデートも同じ手順です。パターン、サウンド、ソング、設定はそのまま残ります。</p>
+<p>別のファームウェアを入れると、X0X のプロジェクトは消えます。同じメモリーを使うためです。残しておきたいときは、先にファイルへ保存してください(<a href="#back-up-your-project">プロジェクトのバックアップ</a>を参照)。</p>
+<div class="callout"><p>他のファームウェアのインストールは自己責任で行ってください。FM-1 が起動しなくなったときは、<a href="#recovering-an-fm-1-that-won-t-start">起動しなくなった FM-1 の復旧</a>を参照してください。</p></div>
+<h3 id="go-back-to-m-vave-s-firmware">M-VAVE のファームウェアに戻す</h3>
+<ol><li>同じ<a href="https://charlesvestal.github.io/fm1-x0x/install/">ウェブインストーラー</a>を開き、ページの一番下の「Back to the stock firmware」へ進みます。</li><li>そこのリンクから FM-1 用のファイルをダウンロードします。</li><li>ファイルを選んでボタンを押します。FM-1 が受け付けないときは、2 つ目のリンクの V15 ファイルを使ってください。</li></ol>
+<p>M-VAVE のアップデーター、M-UPGRADE も使えます。M-UPGRADE 3.11 はこのバージョンの X0X を認識しますが、古いバージョンは認識しません。「A USB MIDI device is present but did not answer」と表示されたら、ウェブインストーラーを使ってください。</p>
+<details><summary>コマンドラインからインストールする</summary>
+<p><a href="https://github.com/charlesvestal/fm1-x0x/releases">リリースページ</a>からファームウェアファイル(例:<code>x0x-1.0.fwsc</code>)をダウンロードし、GitHub から X0X のソースを入手します。Python 3 をインストールして <code>pip3 install mido python-rtmidi</code> を実行します。続けて次を実行します。</p>
+<pre tabindex="0" aria-label="コマンド"><code>python3 tools/fm1_install.py x0x-1.0.fwsc</code></pre>
+<p>hugelton.github.io のウェブインストーラーでインストールされるのは、X0X ではなく Felucca です。</p>
+</details>
+<hr>
+<h2 id="s2"><span class="num">2</span>はじめに</h2>
+<p>10 分ほどのツアーです。ビートを作り、303 のラインを加え、2 つ目のパターンを作って、その 2 つをソングに並べます。X0X を起動すると 909 の画面が開きます。パターンはすべて空です。</p>
+<p>白鍵は左から 1〜16、黒鍵は左から 1〜11 と数えます。</p>
+<ol><li><strong>キックを入れる。</strong> 黒鍵 1 を押してバスドラムを選びます。音が鳴ります。次に白鍵 1、5、9、13 を押します。</li><li><strong>PLAY を押す。</strong> 1 拍ごとにキックが鳴ります。</li><li><strong>クラップを加える。</strong> 黒鍵 7 を押し、白鍵 5 と 13 を押します。再生中はドラムを選んでも音が鳴らないので、余計な音が入りません。</li><li><strong>オープンハットを加える。</strong> 黒鍵 9 を押し、白鍵 3、7、11、15 を押します。</li><li><strong>303 のラインを加える。</strong> ALGORITHM を時計回りに 2 クリック回して 303A にし、ARP を押します。OCT+ を押すと新しいラインができます。気に入るものが出るまで押してください。</li><li><strong>303 の音を作る。</strong> EDIT を押します。KNOB 1 でフィルターを開け閉めし、KNOB 2 でレゾナンスを決めます。</li><li><strong>ブレイクを加える。</strong> ALGORITHM をさらに 2 クリック回して BREAK にし、16 個の白鍵をすべて押します。これで 1 小節を通してブレイクが鳴ります。</li><li><strong>パートをミュートする。</strong> HOME を押し、黒鍵 5 を押すとブレイクが消えます。もう一度押すと戻ります。</li><li><strong>フィルターの動きを録音する。</strong> ALGORITHM を 303A に戻して EDIT を押します。REC を押し、KNOB 1 を 1〜2 小節かけてゆっくり回し、もう一度 REC を押します。パターンが繰り返すたびに、同じ動きが再生されます。</li><li><strong>2 つ目のパターンを作る。</strong> HOME を押します。上に並ぶ枠がパターンで、白鍵 1 つが枠 1 つに対応します。SAVE を押さえたまま白鍵 2 を押すと、パターン 1 がパターン 2 にコピーされます。SAVE を離して白鍵 2 を押すと、コピーした方に切り替わります。次の小節から鳴ります。</li><li><strong>2 つ目のパターンを変える。</strong> ALGORITHM を 909 に戻して EDIT を押します。黒鍵 2 でスネアを選び、白鍵 14、15、16 を押してフィルを作ります。パターン 1 は元のままです。</li><li><strong>ソングに並べる。</strong> PLAY を押して止めます。HOME を 2 回押して SONG 画面を開きます。白鍵を 1、1、1、2 の順に押します。パターン 1 が 3 小節、パターン 2 が 1 小節のソングができます。PLAY を押して聴いてみましょう。</li><li><strong>保存する。</strong> PLAY を押して止め、SAVE を押します。電源を切っても残ります。</li></ol>
+<p>パターンの切り替えとコピーについては<a href="#s9">パターン</a>、並べ方については<a href="#s10">ソング</a>に詳しい説明があります。ボタンの働きがわからないときは、そのボタンを 1 秒押さえると画面に説明が出ます。</p>
+<h3 id="the-words">用語</h3>
+<ul><li><strong>パート</strong>は、X0X の 5 つの楽器(909、808、303A、303B、BREAK)のことです。</li><li><strong>トラック</strong>は、909 のキックのような、ドラムマシンの 1 つの音です。</li><li><strong>ステップ</strong>はグリッドの 1 マスで、ふつうは 16 分音符 1 つ分です。1 小節は 16 ステップで、白鍵 1 つが 1 ステップです。</li><li><strong>パターン</strong>(P1〜P32)には、5 つのパートのステップが入っています。別のパターンを選ぶまで繰り返します。</li><li><strong>チェーン</strong>は、続き番号のパターンを 1 小節ずつ順に演奏します。</li><li><strong>ソング</strong>は小節を並べたものです。小節ごとにパターンを選びます。</li><li><strong>ノブモーション</strong>は、パターンに録音したノブの動きです。</li><li><strong>Pロック</strong>(パラメーターロック)は、1 つのステップだけに別のノブの値を持たせます。</li><li>ステップの<strong>確率</strong>は、そのステップが鳴る割合です。</li></ul>
+<h3 id="how-do-i">やりたいことから探す</h3>
+<p>「HOME を押さえたまま」とあるときは、HOME を押したまま次の操作をします。</p>
+<div class="table tasks"><table><thead><tr><th>やりたいこと</th><th>操作</th></tr></thead><tbody><tr><td>パートを選ぶ</td><td>ALGORITHM を回します。</td></tr><tr><td>ビートを打ち込む</td><td>909 か 808 で、黒鍵を押してドラムを選び、白鍵を押して置きます。</td></tr><tr><td>打ち込んだ音を消す</td><td>その白鍵をもう一度押します。</td></tr><tr><td>アクセントを付ける</td><td>ENV を押さえたまま、ステップの白鍵を押します。</td></tr><tr><td>303 のラインを自動で作る</td><td>303 を選び、ARP を押して OCT+ を押します。</td></tr><tr><td>303 の音を手で入れる</td><td>303 を選んで SEQ を押します。ステップの白鍵を押さえたまま KNOB 1 を回し、音程を決めます。</td></tr><tr><td>303 を鍵盤で弾く</td><td>303 を選んで REC を押します。弾いた音はパターンに書き込まれます。書き込まずに弾くには<a href="#play-the-303-without-recording">フリープレイ</a>を使います。</td></tr><tr><td>303 の音を長くする</td><td>SEQ で、そのステップを押さえたまま後ろのステップを押します。</td></tr><tr><td>パターンを長くする</td><td>ドラムマシンか 303 を選び、SEQ を押して LENGTH を上げます(最大 64 ステップ)。LENGTH はパートごとに決めます。OCT+ で次の 16 ステップが見えます。</td></tr><tr><td>2 つ目のパターンを作る</td><td>HOME を押して白鍵 2 を押します。何か入れるまでは空です。</td></tr><tr><td>パターンをコピーする</td><td>SAVE を押さえたまま、コピー先のパターンの白鍵を押します。</td></tr><tr><td>パターンを切り替える</td><td>HOME を押さえたまま白鍵を押します。どの画面でも使えます。</td></tr><tr><td>1 つのパートだけパターンを替える</td><td>そのパートの画面で PRESETS を回します。他のパートは変わりません。</td></tr><tr><td>複数のパターンを続けて鳴らす</td><td>HOME で、最初のパターンの白鍵を押さえたまま、最後のパターンの白鍵を押します。</td></tr><tr><td>好きな順番で鳴らす</td><td>SONG が出るまで HOME を押します。1 小節につき 1 回白鍵を押し、PLAY を押します。</td></tr><tr><td>1 つのパートを消す</td><td>そのパートの画面で、SAVE を押さえたまま REC を押します。確認が出ます。消えるのは、そのパートが演奏しているパターンの分だけです。</td></tr><tr><td>パターン全体を消す</td><td>GLO を押して CLEAR PATTERN を選びます。</td></tr><tr><td>元に戻す</td><td>HOME を押さえたまま REC を押します。やり直すには、HOME を押さえたまま PLAY を押します。</td></tr><tr><td>パートをミュートする</td><td>HOME で黒鍵 1〜5 を押します。</td></tr><tr><td>ドラムを 1 つミュートする</td><td>909 か 808 で、HOME を押さえたままそのドラムの黒鍵を押します。</td></tr><tr><td>テンポを変える</td><td>HOME を押さえたまま SELECT を回します。タップで決めるには、HOME を押さえたまま SEQ を拍に合わせて叩きます。</td></tr><tr><td>スイングさせる</td><td>HOME を押して KNOB 2 を回します。</td></tr><tr><td>パートの音量を変える</td><td>PARTS が出るまで LFO を押します。黒鍵 1〜5 でパートを選び、KNOB 1 を回します。</td></tr><tr><td>リバーブやディレイをかける</td><td>PARTS が出るまで LFO を押します。黒鍵 1〜5 でパートを選び、KNOB 3 でリバーブ、KNOB 4 でディレイをかけます。</td></tr><tr><td>ノブの動きを録音する</td><td>REC を押し、PLAY を押してノブを回します。消すには、SAVE を押さえたままそのノブを回します。</td></tr><tr><td>1 ステップだけ音を変える</td><td>EDIT で、ステップを押さえたままノブを回します。</td></tr><tr><td>ときどきだけ鳴らす</td><td>ステップを押さえたまま SELECT を回します。</td></tr><tr><td>ノブを初期値に戻す</td><td>ENV を押さえたままノブを回します。</td></tr><tr><td>自分のドラムループを使う</td><td>Chrome か Edge で<a href="https://charlesvestal.github.io/fm1-x0x/breaks/">ブレイクループページ</a>を開きます。</td></tr><tr><td>保存する</td><td>SAVE を押します。止めてから数秒たつと、自動でも保存されます。</td></tr><tr><td>プロジェクトを複数持つ</td><td><a href="https://charlesvestal.github.io/fm1-x0x/backup/">バックアップページ</a>で、1 つずつパソコンに保存します。</td></tr></tbody></table></div>
+<hr>
+<h2 id="s3"><span class="num">3</span>コントロール</h2>
+<p>各コントロールの名前はマニュアル冒頭のイラストにあります。この表では、それぞれの働きを説明します。</p>
+<p>画面ごとに決まったボタンがあります。同じボタンをもう一度押すか SELECT を回すと、次のページに移ります。ページは記憶されるので、ボタンを押すと最後に使ったページが開きます。SEQ、EDIT、ARP は、ALGORITHM で選んだパートを表示します。</p>
+<div class="table"><table><thead><tr><th>コントロール</th><th>働き</th></tr></thead><tbody><tr><td>MASTER</td><td>音量を決めます。</td></tr><tr><td>SELECT</td><td>前や次のページに移ります。リストでは上下に動きます。ステップを押さえたまま回すと、そのステップが鳴る確率を決めます(<a href="#probability">確率</a>を参照)。</td></tr><tr><td>PRESETS</td><td>前や次のパターンに移ります。パートの画面ではそのパートだけ、HOME では 5 パートすべてが変わります。</td></tr><tr><td>ALGORITHM</td><td>パート(909、808、303A、303B、BREAK)を選びます。リストでは値を変えます。</td></tr><tr><td>OCT-, OCT+</td><td>前や次の 16 ステップを表示します。HOME と SONG では、パターン 1〜16 と 17〜32 を切り替えます。鍵盤で 303 を弾くときはオクターブを変えます。TB-3PO では、OCT+ で新しいラインを作り、OCT- で今のラインを変化させます。</td></tr><tr><td>KNOB 1–4</td><td>画面の下にある 4 つの値を決めます。ゆっくり回すと 1 つずつ、勢いよく回すと速く変わります。ENV を押さえたまま回すと初期値に戻ります。</td></tr><tr><td>FX</td><td>リバーブとディレイを開きます。</td></tr><tr><td>SEL</td><td>今の画面の項目をすべてリストで表示します。ページにない設定も出ます(<a href="#lists">リスト</a>を参照)。X0X の確認には「はい」で答えます。</td></tr><tr><td>ENV</td><td>押さえたままステップを押すと、アクセントが付きます。押さえたままノブを回すと、初期値に戻ります。</td></tr><tr><td>LFO</td><td>ミキサーとマスターを開きます。303 では、押さえたまま鍵を押すとスライドが付きます。</td></tr><tr><td>EDIT</td><td>パートの音色を開きます。鍵盤ではそのままステップを入力できます。</td></tr><tr><td>GLO</td><td>設定を開きます。もう一度押すと閉じます。</td></tr><tr><td>HOME</td><td>パターン画面を開きます。5 つのパートと、それぞれのパターンとミュートが見えます。もう一度押すとソング、さらに押すとパターンに戻ります。リストでは前に戻ります。X0X の確認には「いいえ」で答えます。</td></tr><tr><td>SAVE</td><td>すべて保存します。再生中に押すと、止めたときに保存します。押さえたまま白鍵を押すと、パターンをそこにコピーします。</td></tr><tr><td>ARP</td><td>303 のラインを作る TB-3PO を開きます。303 で使えます。</td></tr><tr><td>SEQ</td><td>パートのステップを開きます。ドラムマシンと 303 では LENGTH と RATE、303 ではさらに DIRECTION と TRANSPOSE があります。ブレイクでは<a href="#choose-how-much-it-jumps-around">ジェネレーター</a>が開きます。</td></tr><tr><td>PLAY</td><td>再生と停止です。</td></tr><tr><td>REC</td><td>録音をオン/オフします。ドラム、303 の音、ノブの動きを録音できます。SONG 画面ではソングを録音します。オンの間、303 は鍵盤で弾けます。</td></tr><tr><td>白鍵</td><td>ステップを選びます。HOME ではパターンを選びます。MASTER と FX では何もしません。</td></tr><tr><td>黒鍵</td><td>ドラムのトラックを選ぶか、ブレイクのスライスを鳴らします。HOME ではパートをミュートし、ミキサーではチャンネルを選びます。</td></tr></tbody></table></div>
+<p>HOME はシフトキーとしても使えます。</p>
+<ul><li>HOME を押さえたまま REC を押すと元に戻し、PLAY を押すとやり直します。</li><li>HOME を押さえたまま白鍵を押すと、どの画面からでもパターンを切り替えられます。</li><li>HOME を押さえたまま SELECT を回すと、テンポが変わります。</li><li>HOME を押さえたまま SEQ を拍に合わせて叩くと、タップでテンポを決められます。</li><li>HOME を押さえたまま黒鍵を押すと、909 と 808 の画面ではドラムのトラック、ミキサーではチャンネルをミュートします。</li></ul>
+<div class="figs"><figure class="wide"><img src="../manual/img/fm1-keys.svg" alt="鍵盤の役割:白鍵 1〜16 はステップ 1〜16(HOME ではパターン)。黒鍵 1〜11 は 909 のトラック BD、SD、LT、MT、HT、RS、CP、CH、OH、CR、RD(808 画面では 808 のトラック、BREAK ではブレイクのスライス、HOME ではパートミュート)。" loading="lazy"><figcaption>鍵盤の役割</figcaption></figure></div>
+<p>Felucca の入った FM-1 では、SEL ボタンは SCL という名前です。</p>
+<div class="callout"><p><strong>ボタンの働きがわからないときは、</strong> そのボタンだけを 1 秒押さえてください。今の画面での働きと、他のコントロールとの組み合わせがカードで表示されます。離しても何も起こりません。</p></div>
+<h3 id="lists">リスト</h3>
+<p>SEL を押すと、今の画面の項目がすべてリストになります。最初に、各ページのノブがグループごとに並びます。たとえば 909 なら、BD: THIS TRACK と 909: ALL TRACKS です。その後に <strong>MORE</strong> があり、あまり使わない、どのページにもない設定が入っています。ドラムの DRIVE と DIST や、コンプレッサーの詳細はここにあります。</p>
+<ul><li>SELECT を回して項目を移動します。</li><li>ALGORITHM を回して、選んだ項目の値を変えます。</li><li>戻る矢印の付いた項目は、CLEAR PATTERN のような操作です。SEL を押して実行します。</li><li>HOME を押すと前に戻ります。</li></ul>
+<p>音が消えてしまう操作の前には、必ず確認が出ます。SEL で「はい」、HOME で「いいえ」です。</p>
+<div class="figs"><figure class="shot"><img src="../manual/img/screen-list.png" alt="リスト表示になった MIX 画面:LEVEL -5 dB(ハイライト)、PAN C、REV 0%、DLY 0%、909 SD LEVEL 58、909 SD PAN C。最下部に SELECT: MOVE、ALGO: CHANGE、HOME: BACK。" loading="lazy"><figcaption>リスト表示</figcaption></figure><figure class="shot"><img src="../manual/img/screen-ask.png" alt="画面上の確認ダイアログ:FACTORY RESET? SOUND, PATTERNS, SONG — SEL YES / HOME NO。" loading="lazy"><figcaption>確認ダイアログ</figcaption></figure></div>
+<h3 id="undo">元に戻す</h3>
+<p>HOME を押さえたまま REC を押すと、最後の変更を元に戻します。画面には、UNDO 909 P1 のように、何を戻したかが出ます。やり直すには、HOME を押さえたまま PLAY を押します。</p>
+<p>最大 32 回分まで戻せます。とても大きな変更があると、回数は少なくなります。続けて行った操作は 1 回と数えます。たとえば、続けて押したいくつかのステップ、ノブを 1 回回した動き、1 回の録音全体などです。</p>
+<p>サウンド、パターン、ソング、ノブモーションを元に戻せます。CLEAR PATTERN や FACTORY RESET の後でも使えます。テンポと設定は戻せません。履歴は電源を切ると消えます。</p>
+<details><summary>鍵盤のライトの見かた</summary>
+<p>明るいライトは、オンになっているもの、または選ばれているものです。暗いライトは、選べるものです。</p>
+<div class="table tasks"><table><thead><tr><th>画面</th><th>明るい</th><th>暗い</th></tr></thead><tbody><tr><td>HOME</td><td>演奏中のパターン(次に鳴るものは点滅)、演奏中のパート</td><td>音の入ったパターン、ミュート中のパート</td></tr><tr><td>SONG</td><td>その小節のパターン、その小節で鳴るパート</td><td>音の入ったパターン、その小節でミュート中のパート</td></tr><tr><td>909 / 808</td><td>選んだトラックの音、選んだトラック</td><td>音の入った他のトラック</td></tr><tr><td>303</td><td>音</td><td>タイ</td></tr><tr><td>REC 中の 303</td><td>押さえている鍵</td><td>位置の目印になる C の鍵</td></tr><tr><td>BREAK</td><td>ブレイクが鳴るステップ</td><td>スライス 1〜8</td></tr><tr><td>ミキサー(PARTS、909 MIX、808 MIX)</td><td>ノブで調整するチャンネル(ミュート中は点滅)</td><td>他のチャンネル</td></tr></tbody></table></div>
+</details>
+<hr>
+<h2 id="s4"><span class="num">4</span>画面</h2>
+<div class="figs"><figure class="shot"><img src="../manual/img/screen-909.png" alt="909 画面。パターン P1、125 BPM、再生中:トラック BD〜RD とアクセント(AC)の 16 ステップのグリッドで、SD が選択されている。SD のノブ:TUNE 64、TONE 68、SNAPPY 64、DECAY 41。" loading="lazy"><figcaption>909 画面</figcaption></figure></div>
+<p><strong>一番上の行</strong>には、左から順に次のものが出ます。</p>
+<ul><li>パート。色分けされていて、909 はオレンジ、808 は赤、303A は緑、303B は青、BREAK は紫です。音色以外の画面では、続けて画面の名前(SEQ、TB-3PO、鍵盤で 303 を弾くときは KEYS)が出ます。</li><li>演奏中のパターン(P3 など)。「P3 &gt;5」は、次にパターン 5 が鳴るという意味です。16 ステップより長いパートでは、白鍵が受け持つ範囲(33-48 など)も出ます。</li><li>テンポ。外部の MIDI クロックに合わせているときは、琥珀色になります。</li><li>再生中は再生マーク、録音中は赤い点。小さな灰色の点は、まだ保存していない変更があることを示します。</li></ul>
+<p>ボタンを押すと、SAVED や P1 PASTED TO P5 のように、行ったことがこの行に出ることがあります。</p>
+<p><strong>ノブ</strong>は画面の下にあります。その上のタグは、ノブが何を変えるのかを示します。</p>
+<div class="table"><table><thead><tr><th>タグ</th><th>ノブで変わるもの</th></tr></thead><tbody><tr><td>BD</td><td>選んだドラムのトラック</td></tr><tr><td>909 KIT</td><td>ドラムマシン全体</td></tr><tr><td>303A TONE</td><td>303 の音色</td></tr><tr><td>P3 SEQUENCE</td><td>パターン</td></tr><tr><td>PARTS: 303A、909 MIX: CP</td><td>ミキサーのチャンネル</td></tr><tr><td>303A STEP 5</td><td>押さえている 303 のステップ</td></tr><tr><td>BD P-LOCK STEP 5</td><td>押さえているステップの Pロック</td></tr></tbody></table></div>
+<p>タグに (1/2) のような数字があれば、複数のページがあります。行の端の点は画面のページを表し、光っている点が今のページです。選択肢が少ない設定は、リングの代わりに小さな四角が並びます。</p>
+<p>ノブを回すと、その値が 1 秒ほど大きく表示されます。BD TUNE や P3 LENGTH のように、何の値かも出ます。パターンの設定は、パターンごとに別の値を持ちます。音色の設定は、どのパターンでも同じです。</p>
+<p><strong>一番下の行</strong>には、BLACK: TRACK、WHITE: STEP のように、今の画面での鍵盤の働きが出ます。最初にボタンを押すまでは、HOLD ANY BUTTON: WHAT IT DOES と出ています。</p>
+<div class="figs"><figure class="shot"><img src="../manual/img/screen-readout.png" alt="KNOB1 を回している 909 画面:グリッドの上に SD TUNE 70 という箱が重なり、下の TUNE ノブが 70 の位置でハイライトされている。" loading="lazy"><figcaption>ノブを回したところ</figcaption></figure></div>
+<hr>
+<h2 id="s5"><span class="num">5</span>909 と 808</h2>
+<p>どちらのドラムマシンにも 11 のトラックがあり、黒鍵 1 つに 1 つずつ割り当てられています。</p>
+<div class="table"><table><thead><tr><th>鍵</th><th>909</th><th>808</th></tr></thead><tbody><tr><td>1</td><td>バスドラム(BD)</td><td>バスドラム(BD)</td></tr><tr><td>2</td><td>スネア(SD)</td><td>スネア(SD)</td></tr><tr><td>3–5</td><td>ロー・ミッド・ハイタム</td><td>ロー・ミッド・ハイタム、またはコンガ</td></tr><tr><td>6</td><td>リムショット(RS)</td><td>リムショット、またはクラベス</td></tr><tr><td>7</td><td>クラップ(CP)</td><td>クラップ、またはマラカス</td></tr><tr><td>8</td><td>クローズドハット(CH)</td><td>カウベル(CB)</td></tr><tr><td>9</td><td>オープンハット(OH)</td><td>シンバル(CY)</td></tr><tr><td>10</td><td>クラッシュ(CR)</td><td>オープンハット(OH)</td></tr><tr><td>11</td><td>ライド(RD)</td><td>クローズドハット(CH)</td></tr></tbody></table></div>
+<p>909 のハットとシンバルは、実機と同じくサンプルです。それ以外のドラムはすべてシンセサイズしています。どちらのマシンでも、クローズドハットを鳴らすとオープンハットが止まります。</p>
+<p>808 には、音を 2 つ持つトラックがあります。タムとコンガ、リムショットとクラベス、クラップとマラカスです。トラックの SOUND で切り替えます。</p>
+<h3 id="write-a-beat">ビートを打ち込む</h3>
+<p>黒鍵を押してドラムを選びます。次に白鍵を押して、そのステップに置きます。もう一度押すと消えます。</p>
+<p>アクセントを付けるには、ENV を押さえたままステップの白鍵を押します。そのステップのドラムがすべて大きく鳴ります。</p>
+<p>停止中は、選んだドラムの音が鳴ります。再生中は鳴らないので、余計な音が入りません。いつでも鳴らしたいときは、GLO を押して KEY SOUND を ALWAYS にします。</p>
+<p>パターンは最大 64 ステップです。長くするには、SEQ を押して LENGTH を回します。白鍵が受け持つのは一度に 16 ステップです。OCT+ で次の 16 ステップへ、OCT- で前へ移ります。今の範囲は一番上の行に出ます。</p>
+<h3 id="mute-a-drum">ドラムをミュートする</h3>
+<p>HOME を押さえたまま、ドラムの黒鍵を押します。もう一度行うと戻ります。ミュートしたドラムの行は灰色になります。</p>
+<p>このミュートは保存されません。HOME でドラムマシン全体をミュートしても、ドラムごとのミュートはそのままです。</p>
+<h3 id="change-a-drum-s-sound">ドラムの音を変える</h3>
+<p>EDIT を押し、黒鍵でドラムを選びます。ノブで音を変えます。909 のキックは 2 ページ、その他は 1 ページです。最後の KIT ページには ACCENT があり、アクセントの付いたステップをどれだけ大きくするかを決めます。</p>
+<p>DRIVE と DIST(歪みの種類)は、SEL を押して MORE の中にあります。</p>
+<p>レベル、パン、リバーブ、ディレイは、LFO を押して 909 MIX か 808 MIX で決めます。11 個のレベルが一度に見えます。黒鍵でドラムを選び、ノブで LEVEL、PAN、REV、DLY を決めます。808 では、1 つのトラックの 2 つの音は同じパンを使うので、コンガはタムと同じ位置で鳴ります。</p>
+<p>SEQ には、ドラムマシンの LENGTH と RATE があります。SWING はすべてのパートにかかるので、HOME にあります。</p>
+<hr>
+<h2 id="s6"><span class="num">6</span>303A と 303B</h2>
+<p>303 は 2 台あります。同じものですが、音色とラインは別々です。</p>
+<div class="figs"><figure class="shot"><img src="../manual/img/screen-303.png" alt="303A 画面:パターンのノートが A1〜A3 のピアノロールに表示され、アクセント(AC)とスライド(SL)の行、スケール A MIN、SEED B5CD。303A TONE ノブ:CUTOFF 48、RESO 100、ENVMOD 85、DECAY 64。" loading="lazy"><figcaption>303A 画面</figcaption></figure></div>
+<h3 id="write-a-line-step-by-step">ステップごとに入力する</h3>
+<p>白鍵を押すとステップがオンになり、もう一度押すとオフになります。</p>
+<p>ステップを変えるには、SEQ を押します。ステップの白鍵を押さえたままノブを回します。</p>
+<ul><li>KNOB 1 で音程を決めます。OCT- と OCT+ で 1 オクターブ動きます。</li><li>KNOB 2 で長さを決めます。REST(休符)、NOTE、長さ、TIE から選びます。</li><li>KNOB 3 でアクセントをオン/オフします。</li><li>KNOB 4 でスライドをオン/オフします。スライドは、この音から次の音へなめらかにつなぎます。</li></ul>
+<p>空のステップでも同じです。押した瞬間にオンになるので、そのまま押さえて音程を決められます。</p>
+<p>EDIT でステップを押さえてノブを回すと、別の働きになります。そのステップだけの音色を作ります(<a href="#p-locks">Pロック</a>を参照)。</p>
+<h3 id="make-a-note-longer">音を長くする</h3>
+<p>SEQ で、音のあるステップを押さえたまま、後ろのステップを押します。押したステップの終わりまで音が伸び、画面に LEN とステップ数が出ます。1 ステップに戻すには、音のステップを押さえたまま、その最後のステップをもう一度押します。</p>
+<p>ステップを押さえて KNOB 2 を回しても変えられます。NOTE の次に LEN 2、LEN 3 と続き、次の音の手前まで伸ばせます。その次の SLIDE は、次の音まで伸ばして、なめらかにつなぎます。</p>
+<p>長い音が続いているステップをタイと呼びます。<strong>タイ</strong>は前の音を伸ばすだけで、鳴らし直しません。画面では、音とタイが 1 本の長い棒になります。タイを独立した音にするには、そのステップを押さえて KNOB 1 を回します。</p>
+<p>パターンの終わりを越えて伸ばすことはできません。</p>
+<h3 id="play-and-record-on-the-keys">鍵盤で弾いて録音する</h3>
+<p>REC を押すと、27 鍵すべてで 303 を弾けます。一番上の行に KEYS と出ます。OCT- と OCT+ でオクターブを変えます。弾いた音は、次のように書き込まれます。</p>
+<ul><li>再生中は、弾いた位置に入り、鍵を押さえている間だけ伸びます。</li><li>停止中は、鍵を押すたびに次のステップに入ります。</li></ul>
+<p>2 つの音をスライドでつなぐには、最初の鍵を押さえたまま次の鍵を押します。終わったらもう一度 REC を押すと、白鍵がステップに戻ります。</p>
+<h3 id="play-the-303-without-recording">録音せずに 303 を弾く</h3>
+<p>パターンを変えずに試したいときは、SEQ を押し、SELECT を KEYS ページまで回して、FREE PLAY を ON にします。303 のどの画面でも鍵盤で弾けるので、EDIT で音を作りながら演奏できます。一番上の行に FREE PLAY と出ます。</p>
+<p>REC を押すと、上と同じように録音されます。白鍵をステップに戻すには、FREE PLAY を OFF にします。FREE PLAY は 303 ごとに別々で、電源を入れたときはどちらもオフです。</p>
+<h3 id="change-the-sound">音色を変える</h3>
+<p>EDIT を押します。ページは 2 つあります。</p>
+<ul><li>TONE には、CUTOFF、RESO(レゾナンス)、ENVMOD(音ごとにフィルターが開く量)、DECAY があります。</li><li>VOICE には、ACCENT、WAVE(のこぎり波か矩形波)、DRIVE、SLIDE(スライドにかかる時間)があります。</li></ul>
+<p>SEL を押すと、TUNE、VOLUME、DRIVE TYPE(off、soft、RAT)、ACCENT DECAY があります。</p>
+<p>DRIVE は 0 でオフです。上げると歪みが増えますが、音量はあまり変わらず、最大でも 3 dB 大きくなるだけです。RAT は軽い歪みから始まり、上げるほど荒くなります。VOLUME はドライブの後にあるので、歪み方を変えずに音量を決められます。</p>
+<p>SEQ には、LENGTH(1〜64 ステップ)、RATE、DIRECTION(順方向、逆方向、往復、ランダム)、TRANSPOSE があります。レベル、パン、リバーブ、ディレイは、LFO を押してミキサーで決めます。</p>
+<hr>
+<h2 id="s7"><span class="num">7</span>TB-3PO</h2>
+<p>TB-3PO は 303 のラインを自動で作ります。ALGORITHM で 303 を選び、ARP を押します。</p>
+<div class="figs"><figure class="shot"><img src="../manual/img/screen-tb3po.png" alt="303A に TB-3PO を表示:生成されたラインがピアノロールに、A MIN、SEED B5CD。P1 GENERATE ノブ:DENS 70%、ACCENT 40%、SLIDE 25%、OCTS 2。最下部に OCT+: NEW LINE、OCT-: MUTATE。" loading="lazy"><figcaption>TB-3PO</figcaption></figure></div>
+<ul><li><strong>OCT+</strong> を押すと、新しいラインを作ります。</li><li><strong>OCT-</strong> を押すと、今のラインのステップを 4 分の 1 ほど変えます。X0X ではこれを MUTATE と呼びます。</li></ul>
+<p>ノブは、次に作るラインの特徴を決めます。今鳴っているラインは変わらないので、OCT+ か OCT- を押すまで、手で直した部分もそのまま残ります。ラインを作った後でノブを変えると、NEW LINE と星印が出ます。</p>
+<p>ページは 2 つあります。もう一度 ARP を押すか、SELECT を回して切り替えます。</p>
+<ul><li>GENERATE には、DENS(鳴るステップの多さ)、ACCENT(アクセントの多さ)、SLIDE(スライドの多さ)、OCTS(音域、1〜3 オクターブ)があります。</li><li>SCALE には、ROOT、SCALE(マイナー、フリジアン、ハーモニックマイナー、マイナーペンタトニック、ドリアン、メジャー)、OCTAVE があります。MUTATE は、1〜16 小節ごとにラインを自動で変化させます。変化させないこともできます。</li></ul>
+<p>どのラインにもシードという番号があり、画面に出ています。同じシードと設定からは、いつも同じラインができます。Schwung の TB-3PO モジュールが作るラインとも同じです。</p>
+<p>手で直すには SEQ を、音色を変えるには EDIT を押します。</p>
+<hr>
+<h2 id="s8"><span class="num">8</span>ブレイク</h2>
+<p>ブレイクは、8 つのスライスに切ったドラムループです。X0X がスライスの順番を組み替えながら鳴らします。</p>
+<div class="figs"><figure class="shot"><img src="../manual/img/screen-break.png" alt="BREAK 画面:ループの波形が 8 つのスライスに切られ、再生中のスライスがハイライト、8 つすべて ON。A 909 GR、B 909 FL、PLAYING A。P1 LOOPS ノブ:LOOP A 909 GR、LOOP B 909 FL、B CHANCE 0%、PITCH 0。" loading="lazy"><figcaption>ブレイク(スライス 5 を再生中)</figcaption></figure></div>
+<h3 id="choose-when-it-plays">鳴る場所を決める</h3>
+<p>白鍵がステップです。押すとそこでブレイクが鳴り、もう一度押すと鳴らなくなります。</p>
+<h3 id="play-the-slices-yourself">スライスを自分で鳴らす</h3>
+<p>黒鍵 1〜8 を押さえると、そのスライスが鳴ります。黒鍵 9 で逆再生、10 で半分の速さ、11 でスタッターになります。離すと、また X0X がスライスを選びます。</p>
+<h3 id="put-a-slice-on-a-step">ステップにスライスを割り当てる</h3>
+<p>白鍵を押さえたまま黒鍵 1〜8 を押します。そのステップでは、いつもループ A のそのスライスが鳴り、枠に番号が出ます。もう一度同じ操作をすると、X0X が選ぶ状態に戻ります。</p>
+<p>キックとスネアを好きな場所に固定し、残りを X0X に任せる、という使い方ができます。</p>
+<h3 id="choose-how-much-it-jumps-around">組み替えの量を決める</h3>
+<p>SEQ を押します。GROOVE と RETRIG の 2 ページがあります。</p>
+<ul><li>COMPLEXITY(画面では CMPLX)が中心の設定です。別のスライスに飛ぶ頻度を決めます。0 ではループがそのまま鳴り、ROLL と FILL も効きません。この 2 つは COMPLEXITY が 25% のときに完全に効くので、それより低くすると元のループに近くなります。</li><li>ANCHOR は、キックとスネアを 1 拍目と 3 拍目にどれだけ残すかを決めます。</li><li>ROLL は、同じスライスを繰り返したり、隣のスライスに移ったりする頻度を決めます。</li><li>FILL は、フレーズの最後の小節をどれだけ崩すかを決めます。</li><li>RETRIG 2X、3X、4X、8X(画面では RTG)は、1 小節の中のどこかの 1 拍が、その速さでスタッターする確率を決めます。</li></ul>
+<p>SEL を押すと、さらに 3 つあります。PHRASE はフレーズの長さ(2、4、8、16 小節、またはオフ)です。A LENGTH と B LENGTH は、新しいスライスを選ぶ間隔で、4 分の 1 小節から 8 小節までです。</p>
+<h3 id="choose-the-loops">ループを選ぶ</h3>
+<p>EDIT を押します。ブレイクは LOOP A と LOOP B の 2 つのループを使います。B CHANCE は、フレーズの最後の小節でループ B に切り替わる確率です。PHRASE がオフのときは、どの小節でも切り替わることがあります。</p>
+<p>ループはテンポに合わせて再生の速さが変わるので、サンプラーと同じように音の高さも変わります。PITCH でそこから上げ下げできます。</p>
+<p>もう一度 EDIT を押すと、FILTER と LEVEL があります。FILTER は中央でオフです。左に回すと高音を、右に回すと低音を削ります。低音を削るとループのハットが残るので、キックとスネアを 909 や 808 に任せられます。</p>
+<p>X0X には、自分の 909 で作った 909 GR と 909 FL の 2 つのループが入っています。自分で入れたループは、その後に並びます。</p>
+<p>ステップ、スライス、ループはパターンと一緒に保存されます。ブレイクのレベル、パン、リバーブ、ディレイは、PARTS が出るまで LFO を押し、黒鍵 5 を押して決めます。</p>
+<h3 id="your-own-breaks">自分のブレイク</h3>
+<p>FM-1 を接続し、Chrome か Edge で<a href="https://charlesvestal.github.io/fm1-x0x/breaks/">ブレイクループページ</a>を開きます。入れたループは BR1、BR2 という名前で、X0X のループの後に並びます。全部で約 21 秒、1 小節のループなら 9 個ほど入ります。</p>
+<details><summary>コマンドラインを使う</summary>
+<p>FM-1 を接続して、次を実行します。</p>
+<pre tabindex="0" aria-label="コマンド"><code>python3 tools/upload_breaks.py --bars amen.wav think.wav funky.wav ...</code></pre>
+<p><code>--bars</code> を付けると、各ファイルの 1 小節だけを送ります。付けないとファイル全体を送ります。送ると、前に入れたループはすべて置き換わります。<code>--dry-run FOLDER</code> を使うと、FM-1 がなくても、どれだけ入るかを確かめられます。X0X の隣に schwung-breakbeat があれば、<code>--bbgen</code> で BB Gen の定番ブレイクを送れます。ループをファームウェアに組み込む方法は BUILDING.md にあります。</p>
+</details>
+<hr>
+<h2 id="s9"><span class="num">9</span>パターン</h2>
+<p>X0X には 32 個のパターンがあります。基本のビート、フィルを入れたビート、ブレイクダウンのように、曲の場面ごとに使い分けます。パターンは、別のパターンを選ぶまで繰り返します。</p>
+<div class="figs"><figure class="shot"><img src="../manual/img/screen-home.png" alt="HOME、パターン P1、125 BPM:パターンのスロットが 1 行に並び、その下に各パート(909、808、303A、303B、BRK)のステップ列。PERFORM ノブ:TEMPO 125 bpm、SWING 50%、FILTER OFF、PUMP 4.0 dB。" loading="lazy"><figcaption>HOME</figcaption></figure></div>
+<p><strong>HOME</strong> を押すとパターンが見えます。枠 1 つがパターン 1 つで、白鍵 1 つに対応します。最初に見えるのは 1〜16 です。OCT+ で 17〜32 に移り、OCT- で戻ります。</p>
+<p>枠の中の線は、そのパターンに音が入っているパートです。今そのパターンを演奏しているパートの線は明るくなります。</p>
+<h3 id="make-a-second-pattern">2 つ目のパターンを作る</h3>
+<p>1 つ目をコピーして変えるのが簡単です。</p>
+<ol><li>SAVE を押さえます。一番上の行に P1 COPIED と出ます。</li><li>白鍵 2 を押します。P1 PASTED TO P2 と出たら、SAVE を離します。</li><li>HOME を押し、白鍵 2 を押します。これでパターン 2 に移りました。</li><li>ALGORITHM で変えたいパートを選び、EDIT を押してステップを変えます。</li></ol>
+<p>パターン 1 は元のままです。空の状態から作りたいときは、コピーせずに HOME を押し、空のパターンの白鍵を押します。</p>
+<p>コピーでは、5 つのパートそれぞれについて、今演奏しているパターンがノブモーションごとコピーされます。コピー先に音が入っているときは、先に確認が出ます。17〜32 にコピーするには、SAVE を押さえている間に OCT+ を押します。</p>
+<h3 id="switch-patterns">パターンを切り替える</h3>
+<ul><li>HOME で、白鍵を押すか PRESETS を回します。</li><li>他の画面では、HOME を押さえたまま白鍵を押します。</li></ul>
+<p>再生中は、今の小節が終わってから新しいパターンが始まるので、早めに押してかまいません。停止中は、すぐに切り替わります。</p>
+<h3 id="change-the-pattern-of-one-part">1 つのパートだけ替える</h3>
+<p>パートごとに別のパターンを演奏できます。たとえば、ドラムがパターン 7、303 がパターン 3 を演奏できます。</p>
+<p>ALGORITHM でパートを選び、SEQ か EDIT を押して PRESETS を回します。そのパートだけが変わってステップ 1 から始まり、他のパートはそのまま続きます。</p>
+<p>5 つのパートを同じパターンにそろえるには、HOME で白鍵を押します。</p>
+<h3 id="play-several-patterns-in-a-row">複数のパターンを続けて鳴らす</h3>
+<p>HOME で、最初のパターンの白鍵を押さえたまま、最後のパターンの白鍵を押します。たとえば、白鍵 1 を押さえたまま白鍵 4 を押すと、パターン 1、2、3、4 を 1 小節ずつ演奏し、最初に戻ります。これをチェーンと呼びます。やめるには、白鍵を 1 つだけ押します。</p>
+<p>チェーンは、必ず番号の小さい方から大きい方へ進みます。順番を自由に決めたいときや、1 つのパターンを何小節も続けたいときは、<a href="#s10">ソング</a>を作ります。</p>
+<h3 id="clear-a-pattern">パターンを消す</h3>
+<p>1 つのパートを消すには、そのパートの画面で、SAVE を押さえたまま REC を押します。先に確認が出ます。消えるのは、そのパートが演奏しているパターンの分だけです。</p>
+<p>5 つのパートをすべて消すには、GLO を押して CLEAR PATTERN を選びます。</p>
+<h3 id="what-a-pattern-holds">パターンに入っているもの</h3>
+<p>パターンには、各パートのステップ、長さ、レートが入っています。ブレイクの設定、スイング、ノブモーション、Pロック、確率も入っています。</p>
+<p>音色、エフェクト、ミックスは入っていません。303 の CUTOFF を変えると、どのパターンでも変わります。パターンによって音を変えたいときは、<a href="#knob-motion">ノブモーション</a>か <a href="#p-locks">Pロック</a>を使います。</p>
+<h3 id="mute-parts">パートをミュートする</h3>
+<p>HOME で黒鍵 1〜5 を押すと、909、808、303A、303B、ブレイクをミュートします。もう一度押すと戻ります。このミュートは保存されませんが、ソングにはミュートを書き込めます。</p>
+<h3 id="tempo-and-swing">テンポとスイング</h3>
+<p>HOME の 4 つのノブは、演奏中に使うものです。TEMPO、SWING、FILTER、PUMP があります。FILTER と PUMP は<a href="#s14">マスター</a>と同じものです。</p>
+<p>SWING は、すべてのパートの 16 分音符を 1 つおきに遅らせます。50% でまっすぐ、75% が最大です。スイングはパターンごとに決められ、909 のステップと一緒に保存されます。</p>
+<p>タップでテンポを決めるには、HOME を押さえたまま、SEQ を拍に合わせて叩きます。3 回目でテンポが決まります。叩き続けると、最後の 4 回に合わせて変わります。2 秒休むと、最初からやり直せます。</p>
+<details><summary>タップテンポの詳しい動き</summary>
+<p>1〜2 回叩いただけでは何も変わらないので、間違って SEQ を押しても大丈夫です。</p>
+<p>再生中は、3 回目から拍の位置も合わせます。すべてのパートが一番近い 4 分音符に移り、そこから続きます。少し遅れて叩くと過ぎたばかりの拍に戻り、少し早く叩くと次の拍に進みます。小節の終わりの直前で叩くと、そこで小節が終わり、次のパターンかソングの次の小節が始まります。</p>
+<p>外部の MIDI クロックに合わせている間は、クロックがテンポを決めるので、タップしても何も起こりません。</p>
+</details>
+<h3 id="parts-of-different-lengths">パートごとに長さを変える</h3>
+<p>ドラムマシンと 303 は、それぞれの SEQ 画面で LENGTH を決められます。長さが違うとパート同士がずれていき、同じ組み合わせに戻るまでが長くなります。1 小節の長さは、909 の長さで決まります。</p>
+<hr>
+<h2 id="s10"><span class="num">10</span>ソング</h2>
+<p>ソングを使うと、パターンを好きな順番で演奏できます。ソングは最大 192 小節です。小節ごとに、各パートのパターンと、ミュートするパートを決めます。</p>
+<div class="figs"><figure class="shot"><img src="../manual/img/screen-song.png" alt="SONG 画面、ソング S3、120 BPM:小節 1 は全 5 パートが P1、小節 2 は P2(303B は P5)、小節 3 は 808 がサイレントの P1、小節 4 は END。小節 3 を再生中。BAR ノブ:BAR 1、303B P1、BREAK P1、REPEAT x1。" loading="lazy"><figcaption>SONG</figcaption></figure></div>
+<p>SONG 画面が出るまで HOME を押します。他の画面からは 2 回です。もう一度 HOME を押すとパターンに戻ります。</p>
+<h3 id="write-a-song">ソングを書く</h3>
+<p>1 小節につき 1 回、白鍵を押します。たとえば 1、1、1、2 と押すと、パターン 1 が 3 小節、パターン 2 が 1 小節になります。押すたびに、選んでいる小節にパターンが入り、次の小節に進みます。ソングの終わりでは、小節が増えます。</p>
+<h3 id="play-it">再生する</h3>
+<p>SONG 画面で PLAY を押します。選んでいる小節から始まり、終わりまで来ると最初に戻ります。</p>
+<p>再生中に他の画面へ移って、ミュートしたり音を変えたりできます。一番上の行に、S と小節の番号が出ます。</p>
+<p>ソングが鳴るのは、SONG 画面で PLAY を押したときだけです。他の画面で PLAY を押すとパターンが鳴ります。一番上の行には、ソングなら S、パターンなら P と出ます。</p>
+<h3 id="change-a-bar">小節を変える</h3>
+<p>KNOB 1 を回して小節を選びます。それから次の操作をします。</p>
+<ul><li>白鍵を押すと、5 つのパートのパターンがすべて変わります。</li><li>他のノブを回すと、1 つのパートのパターンが変わります。残りのパートは SELECT を回すと出てきます。</li><li>黒鍵 1〜5 を押すと、その小節でパートをミュートします。</li><li>SELECT で 2 ページ目に移り、REPEAT を回すと、その小節を最大 8 回繰り返します。行の端に x2〜x8 と出ます。</li></ul>
+<p>SEL を押すと、INSERT BAR、DELETE BAR、LENGTH、CLEAR SONG があります。</p>
+<h3 id="record-a-song-as-you-play">演奏しながらソングを録音する</h3>
+<ol><li>KNOB 1 を回して、始める小節を選びます。</li><li>REC を押し、PLAY を押します。</li><li>好きなようにパターンを切り替え、パートをミュートします。小節が進むたびに、ソングに書き込まれます。</li></ol>
+<p>終わりを越えて演奏すると、ソングが長くなります。録音した小節の前の内容は、上書きされます。</p>
+<hr>
+<h2 id="s11"><span class="num">11</span>録音</h2>
+<p>REC を押すと録音がオンになり、もう一度押すとオフになります。何が録音されるかは、パートと、再生中かどうかで変わります。</p>
+<div class="table"><table><thead><tr><th>録音するもの</th><th>操作</th></tr></thead><tbody><tr><td>ドラム</td><td>REC をオンにして PLAY を押し、黒鍵を弾きます。REC がオンの間は必ず音が鳴ります。ENV を押さえるとアクセントが付きます。</td></tr><tr><td>303(リアルタイム)</td><td>REC をオンにして PLAY を押し、鍵盤を弾きます。</td></tr><tr><td>303(1 ステップずつ)</td><td>停止して REC をオンにします。鍵を押すたびに、ステップ 1 から順に入ります。</td></tr><tr><td>ノブの動き</td><td>REC をオンにして PLAY を押し、音色のノブを回します(<a href="#knob-motion">ノブモーション</a>を参照)。</td></tr><tr><td>ソング</td><td>SONG 画面で REC をオンにして PLAY を押します(<a href="#s10">ソング</a>を参照)。</td></tr></tbody></table></div>
+<p>303 を 1 ステップずつ録音するときは、次の操作が使えます。</p>
+<ul><li>ENV を押さえたまま鍵を押すと、アクセントが付きます。</li><li>LFO を押さえたまま鍵を押すと、スライドが付きます。</li><li>ENV を押さえたまま OCT- か OCT+ を押すと、休符になります。</li><li>LFO を押さえたまま OCT- か OCT+ を押すと、タイになります。</li></ul>
+<hr>
+<h2 id="s12"><span class="num">12</span>ノブモーション、Pロック、確率</h2>
+<p>この 3 つは、演奏中のパターンに変化を付ける機能です。どれもパターンと一緒に保存されます。</p>
+<h3 id="knob-motion">ノブモーション</h3>
+<div class="figs"><figure class="shot"><img src="../manual/img/screen-motion.png" alt="記録したカットオフスイープを再生している 303A 画面:CUTOFF の横に点が付き、値は 18。RESO 100、ENVMOD 85、DECAY 64。" loading="lazy"><figcaption>記録したカットオフスイープの再生中</figcaption></figure></div>
+<p>ノブの動きを録音するには、REC を押し、PLAY を押して、音色のノブを回します。終わったらもう一度 REC を押します。パターンが繰り返すたびに、同じ動きが再生されます。ステップの間はなめらかにつながり、短い空きも埋まるので、ゆっくりした動きも途切れません。</p>
+<p>消すには、SAVE を押さえたままそのノブを回します。</p>
+<ul><li>モーションのあるノブには、隅に点が付きます。再生中は、リングも一緒に動きます。</li><li>ノブを動かさなかったステップでは、ノブの元の値で鳴ります。</li><li>REC がオフのときにノブを回すと、パターンが 1 周するまでは手の動きが優先されます。その後は録音した動きに戻ります。</li><li>停止すると、すべてのノブが元の値に戻ります。</li><li>303 のノブは、その 303 のパターンに録音されます。エフェクトとマスターは、909 のパターンに録音されます。パターンをコピーしたり消したりすると、モーションも一緒にコピーされ、消えます。</li></ul>
+<h3 id="p-locks">Pロック</h3>
+<p>Pロックを使うと、1 つのステップだけ音を変えられます。キックを 1 つだけ高くしたり、303 の 1 音だけフィルターを開いたり、ブレイクの 1 ステップだけ音を高くしたりできます。</p>
+<p>EDIT で、ステップを押さえたまま音色のノブを回します。そのステップだけが新しい値で鳴り、他のステップは変わりません。空のステップは、押したときにオンになります。</p>
+<p>押さえている間、タグに P-LOCK STEP 5 と出て、ノブはそのステップの値を示します。ロックしたノブには琥珀色の点が付きます。停止中なら、そのステップの音も鳴ります。</p>
+<p>ロックを 1 つ消すには、ステップを押さえ、さらに SAVE を押さえたまま、そのノブを回します。</p>
+<p>Pロックを作れるのは EDIT だけです。SEQ で 303 のステップを押さえてノブを回すと、音程などが変わります。</p>
+<h3 id="probability">確率</h3>
+<p>ステップをときどきだけ鳴らすには、SEQ か EDIT で、そのステップを押さえたまま SELECT を回します。100% から 5% まで選べます。一番上の行に STEP 5: 50% のように出ます。50% なら、だいたい 2 回に 1 回鳴ります。</p>
+<p>5% を過ぎても回し続けると、決まった回だけ鳴らせます。これを<strong>サイクル</strong>と呼びます。ランダムではありません。1:4 のステップは、パターンを 4 周するうちの 1 周目に鳴ります。2:4 なら 2 周目です。1:2 から 8:8 まであります。</p>
+<p>周回はパートごとに数えます。PLAY を押したときと、そのパートのパターンが変わったときに、1 に戻ります。</p>
+<ul><li>909 と 808 では、同じステップでもドラムごとに確率を決められます。キックとハットを別々にできます。</li><li>303 では、鳴らなかったステップは休符になります。</li><li>鳴らなかったドラムは、MIDI ノートも送りません。</li></ul>
+<h3 id="good-to-know">知っておくとよいこと</h3>
+<ul><li>Pロックや確率のあるステップには、グリッドに小さな切り込みが付きます。</li><li>隣り合う 2 つのステップで同じノブをロックすると、値がなめらかに移ります。</li><li>録音したノブとロックしたノブは、全パターン合わせて 160 個まで使えます。1 つのパートのパターンでロックした設定は、使うステップがいくつでも 1 個と数えます。ドラムのトラック、303、ブレイクの確率も、それぞれ 1 個です。いっぱいになると、MOTION FULL と出ます。</li></ul>
+<hr>
+<h2 id="s13"><span class="num">13</span>エフェクト</h2>
+<p>リバーブとディレイが 1 つずつあり、すべてのパートで共有します。どのパートをどれだけ送るかを決めて使います。</p>
+<div class="figs"><figure class="shot"><img src="../manual/img/screen-fx.png" alt="FX 画面:909、808、303A、303B、BRK の REVERB と DELAY のセンド量がバーで表示。DELAY 1/8. TAPE、FEEDBACK 40%、REVERB 57。REVERB ノブ:DECAY 73、TONE 57。" loading="lazy"><figcaption>FX</figcaption></figure></div>
+<p>パートにリバーブやディレイをかけるには、PARTS が出るまで LFO を押します。黒鍵でパートを選び、KNOB 3(REV)か KNOB 4(DLY)を回します。ドラム 1 つだけにかけるには、909 MIX か 808 MIX で同じようにします。</p>
+<p>リバーブとディレイそのものを変えるには、FX を押します。画面には、各パートが送っている量が出ます。ページは 2 つあります。</p>
+<ul><li>REVERB には DECAY と TONE があります。なめらかで広がりのあるステレオリバーブです。</li><li>DELAY には TIME、FEEDBACK、TONE、TAPE があります。TIME は音符の長さで、1/32 音符から付点 2 分音符までです。TAPE を左いっぱい(DIGI)にすると、きれいな 12 ビットのデジタルディレイになります。上げるとテープディレイになり、上げるほど揺れ、歪み、劣化が強くなります。FEEDBACK を高くすると、音が鳴り続けることがあります。</li></ul>
+<p>SEL を押すと、MORE の中に各エフェクトのローカットとリターンレベル、PING WIDTH があります。PING WIDTH は、エコーを左右に跳ね返らせます。0 でオフ、127 で一番広くなります。新しいプロジェクトでは 20 で、少しだけ左右に動きます。</p>
+<hr>
+<h2 id="s14"><span class="num">14</span>ミックスとマスター</h2>
+<div class="figs"><figure class="shot"><img src="../manual/img/screen-mix.png" alt="コンプレッサーがポンプしている MIX 画面:出力の波形、ゲインリダクションメーター(GR)、COMP -14dB、PUMP 11.5dB、AUDIO LOAD 0%。MASTER ノブ:DRIVE 41、COMP 78%、PUMP 11.5 dB、FILTER OFF。" loading="lazy"><figcaption>MIX(コンプレッサーがポンプしているところ)</figcaption></figure></div>
+<p>LFO を押すとミキサーが開きます。もう一度押すか SELECT を回すと、4 つのページを順に移動します。</p>
+<ul><li><strong>PARTS</strong> には、各パートのレベルとメーターがあります。黒鍵 1〜5 で 909、808、303A、303B、ブレイクを選び、ノブで LEVEL、PAN、REV、DLY を決めます。</li><li><strong>909 MIX</strong> と <strong>808 MIX</strong> には、すべてのドラムのレベルが出ます。黒鍵でドラムを選び、ノブで LEVEL、PAN、REV、DLY を決めます。</li><li><strong>MASTER</strong> は、ミックス全体にかかります。直前の 2 秒ほどのレベルが画面に出るので、コンプレッサーとポンプの効き方が見えます。</li></ul>
+<p>チャンネルをミュートするには、HOME を押さえたままその黒鍵を押します。もう一度行うと戻ります。PARTS ではパート、909 MIX と 808 MIX ではドラムがミュートされます。選んだチャンネルの鍵は明るく光り、ミュート中は点滅します。他のチャンネルは暗く光り、ミュート中は消えます。</p>
+<p>ALGORITHM を回すと、パートのページに直接移ります。ドラムマシンは 909 MIX か 808 MIX、303 とブレイクは PARTS です。</p>
+<h3 id="the-master">マスター</h3>
+<div class="table"><table><thead><tr><th>MASTER</th><th>働き</th></tr></thead><tbody><tr><td>DRIVE</td><td>ミックス全体を歪ませます。909 のドライブと同じものです。</td></tr><tr><td>COMP</td><td>ミックスを圧縮します。0 でオフです。上げるほど強く圧縮し、下がった音量も補います。最初は 4 分の 3 ほどで、強めの設定です。</td></tr><tr><td>PUMP</td><td>キックが鳴るたびにミックス全体を最大 24 dB 下げ、また戻します。アクセントの付いたキックでは、さらに大きく下がります。COMP が 0 でも、キックがミュートされていても働くので、聞こえないキックに合わせて動かすこともできます。</td></tr><tr><td>FILTER</td><td>ミックス全体のフィルターです。中央でオフです。左に回すとローパスで高音が減り、右に回すとハイパスで低音が減ります。</td></tr></tbody></table></div>
+<p>画面の右にある赤いバーは、コンプレッサーが音量をどれだけ下げているかを示します。</p>
+<p>PUMP は、909 のキック、808 のキック、または両方に合わせて動きます。選ぶには、SEL を押して PUMP BY を変えます。</p>
+<div class="callout"><p><strong>最初のミックスは、音の大きいビッグビート向けです。</strong> ブレイクが前に出て、その下に 909 のキックがあり、303 は RAT の歪みとテープディレイを通り、クラップにはリバーブがかかっています。すっきりしたミックスにするには、COMP と PUMP を 0 にします。</p></div>
+<details><summary>マスターの詳しい設定</summary>
+<p>SEL を押し、MORE を見ます。コンプレッサーには次の設定があります。</p>
+<ul><li>THRESH(-48〜0 dB)</li><li>RATIO(1:1〜20:1、INF)</li><li>ATTACK(0.1〜100 ms)</li><li>RELEASE(10〜1500 ms)</li><li>MAKEUP(0〜24 dB)</li><li>MIX(原音のみ〜すべて圧縮した音。パラレルコンプレッションに使います)</li></ul>
+<p>PUMP BY、フィルターの RESO、ドライブの DIST タイプ、GLUE コンプレッサー、VOLUME もここにあります。LIMIT は出力が割れるのを防ぐので、オンのままにしてください。</p>
+<p>COMP は、THRESH、RATIO、MAKEUP をまとめて決めます。4 分の 3 の位置では、-24 dB から 4:1、メイクアップ +16 dB です。細かく設定した後で COMP や FILTER を回すと、詳しい設定も変わります。</p>
+</details>
+<hr>
+<h2 id="s15"><span class="num">15</span>設定と保存</h2>
+<div class="figs"><figure class="shot"><img src="../manual/img/screen-global.png" alt="GLOBAL リスト:CLOCK OUT ON(ハイライト)、NOTES OUT OFF、909 MIDI CH 10、808 MIDI CH 11、303A MIDI CH 2、303B MIDI CH 3。" loading="lazy"><figcaption>GLOBAL</figcaption></figure></div>
+<p>GLO を押すと設定が開きます。SELECT で項目を移動し、ALGORITHM で値を変えます。</p>
+<div class="table"><table><thead><tr><th>設定</th><th>働き</th></tr></thead><tbody><tr><td>CLOCK OUT</td><td>MIDI クロック、スタート、ストップを送ります。</td></tr><tr><td>NOTES OUT</td><td>パターンを MIDI ノートとして送ります。</td></tr><tr><td>909 … BREAK MIDI CH</td><td>各パートの MIDI チャンネルです。ノートと CC の送受信に使います。1〜16 から選びます。OFF にすると、そのパートは MIDI を受けず、送りもしません。</td></tr><tr><td>CC OUT</td><td>ノブを MIDI CC として送ります。OFF(初期値)では送りません。KNOBS では、手で回したノブを送ります。ALL では、ノブモーションと Pロックの値も送ります。<a href="#midi-cc">MIDI CC</a>を参照してください。</td></tr><tr><td>MIX MIDI CH</td><td>ミキサーのレベル、エフェクト、マスターの MIDI チャンネルです。1(初期値)〜16、または OFF です。</td></tr><tr><td>OUTPUT</td><td>NORMAL か LOUD です。LOUD では、ヘッドホン、ライン出力、USB オーディオが 6 dB 大きくなります。ヘッドホンの音が小さいときに使います。音が割れないように、マスターの LIMIT はオンにしておいてください。</td></tr><tr><td>USB AUDIO</td><td>FOLLOWS KNOB(初期値)では、MASTER ノブで USB オーディオの音量も変わります。FULL では常に最大なので、スピーカーの音を絞ったまま録音できます。</td></tr><tr><td>LIGHTS</td><td>ON では鍵盤が光り、ボタンも文字が読めるように薄く光ります。KEYS では鍵盤だけが光ります。OFF ではどちらも光りません。</td></tr><tr><td>KEY SOUND</td><td>STOPPED(初期値)では、再生中にドラムを選んだり 303 のステップを変えたりしても音が鳴りません。ALWAYS では鳴ります。REC がオンのときと、303 を鍵盤で弾くときは、どちらでも鳴ります。</td></tr><tr><td>THEME</td><td>画面の色です。緑、琥珀、シアン、赤、モノクロから選びます。</td></tr><tr><td>SAVE PROJECT</td><td>すべて保存します。</td></tr><tr><td>AUTOSAVE</td><td>ON(初期値)では、停止中に 4 秒間何も触らないと自動で保存します。OFF では、SAVE を押したときだけ保存します。</td></tr><tr><td>CLEAR PATTERN</td><td>今のパターンの 5 つのパートをすべて消します。</td></tr><tr><td>FACTORY RESET</td><td>最初のサウンドに戻し、パターン、ソング、ノブモーションを消します。保存したプロジェクトは、上書き保存するまで残ります。</td></tr><tr><td>PERFORMANCE</td><td>FM-1 にかかっている負荷を表示します(下を参照)。</td></tr><tr><td>2ND CORE</td><td>ON(初期値)では、FM-1 のプロセッサーコアを 2 つとも使います。OFF では 1 つだけ使います。変更は、次に電源を入れたときに反映されます。2 つのコアでクラッシュすると、X0X が自動で OFF にします。</td></tr><tr><td>ABOUT X0X</td><td>バージョン、パターン用メモリーの使用量(MEM)、オーディオ負荷を表示します。</td></tr><tr><td>BATTERY</td><td>バッテリーの残量を FULL、2/3、1/3、EMPTY で示します。パソコンから給電しているときは USB POWER と出ます。</td></tr></tbody></table></div>
+<h3 id="saving">保存</h3>
+<p>SAVE を押すと、サウンド、32 個のパターン、ソング、ノブモーション、テンポ、設定を保存します。</p>
+<p>X0X は自動でも保存します。停止中に 4 秒間何も触らないと、保存して AUTOSAVED と表示します。GLO &gt; AUTOSAVE でオフにできます。</p>
+<p>画面の右上に小さな灰色の点があるときは、まだ保存していない変更があります。そのまま電源を切ると消えます。</p>
+<div class="callout"><p><strong>X0X は再生中には保存できません。</strong> 保存すると音が途切れるためです。再生中に SAVE を押すと、SAVES WHEN STOPPED と出て、止めたときに保存します。</p></div>
+<details><summary>保存できる量</summary>
+<p>空のステップはほとんど場所を取らないので、たいていのプロジェクトはメモリーの一部しか使いません。使用量を見るには、GLO を押して ABOUT X0X を選び、MEM を確認します。</p>
+<p>プロジェクトが大きくなりすぎると、MEMORY FULL: NOT SAVED と出ます。前に保存した内容はそのまま残ります。使わないパターンを消すと、空きができます。</p>
+<p>古いバージョンのプロジェクトも読み込めます。ステップは 1〜32、パターンは 1〜16 に入ります。</p>
+</details>
+<details><summary>FM-1 にかかっている負荷</summary>
+<p>GLO を押して PERFORMANCE を選びます。オーディオ負荷とそのピーク、音切れの回数、各パートのプロセッサー使用率が出ます。表示は 1 秒ごとに変わります。</p>
+<p>自分の FM-1 で測るには、SEL を押して RUN PERF TEST を選びます。X0X が用意した 3 つのパターンを約 15 秒で再生します。単純なループから、一番負荷の高い状態までです。終わると、プロジェクトを元に戻して結果を表示します。途中でやめるには、HOME か PLAY を押します。</p>
+<p><strong>限界に近づくと、</strong> X0X は音切れを防ぐために音を少し簡単にします。303 の明るい音が少しざらつき、808 の音が少し早めに終わります。このとき、オーディオ負荷の横に GUARD が琥珀色で出ます。3 秒落ち着くと消えます。GUARD 3x のように、起きた回数も出ます。</p>
+<p><strong>X0X は FM-1 のプロセッサーコアを 2 つとも使います。</strong> 808 とブレイクは 2 つ目のコアで動きます。ページの右上には 2 CORES と出ます。808 の行は、1 つ目のコアが 2 つ目を待っている時間です。ある FM-1 では、テストの 3 つのパターンの負荷が、1 コアで 43%、83%、115%、2 コアで 39%、54%、68% でした。</p>
+<p>FM-1 によっては、2 つ目のコアがデータを読み違えることがあります。X0X は最初の 1 回で気づき、1 コアで続けます。ページには 1 CORE: BAD READS と赤で出ます。すべての機能が使えますが、負荷の高いパターンでは音が切れることがあります。</p>
+<p>2 つのコアを使っているときにクラッシュすると、X0X は 1 コアで再起動し、GLO &gt; 2ND CORE を OFF にします。ページには 1 CORE (GLO) と出ます。もう一度 2 コアを試すには、2ND CORE を ON にして、電源を入れ直します。起動中にクラッシュしたときも、次の 1 回だけ 1 コアで起動します。</p>
+<p><strong>コアの下の電圧</strong>は、X0X がプロセッサーを動かしている電圧です。1.38 / 1.60V で、M-VAVE のファームウェアと同じです。FM-1 は、起動時にはもっと低い 1.26 / 1.40V で動きます。この電圧のままだと、2 つのコアが忙しいときにメモリーを読み違える FM-1 があります。</p>
+<p><strong>クラッシュすると、</strong> X0X は赤い画面を数秒表示して再起動します。そのときの数値(CRASH PC … RA …、EMU … DBG …)は、電源を切るまで、このページの下に赤で残ります。</p>
+<p>クラッシュを報告するときは、この数値の写真を送ってください。音切れを報告するときは、テスト結果の写真とパターンの写真を送ってください。</p>
+<p>KNOB 1 で追加のカウンター(STALLS)をオンにできます。実験的な機能です。オンにして FM-1 の動きがおかしくなったら、電源を入れ直してください。</p>
+</details>
+<h3 id="back-up-your-project">プロジェクトのバックアップ</h3>
+<p>X0X に入るプロジェクトは 1 つです。複数のプロジェクトを持ちたいときや、別のファームウェアを試すときは、パソコンのファイルに保存します。FM-1 を USB でつなぎ、Chrome か Edge で<a href="https://charlesvestal.github.io/fm1-x0x/backup/">バックアップページ</a>を開きます。</p>
+<p><strong>バックアップするには、</strong> X0X を止めて、ページの Back up を押します。ダウンロードフォルダーに .x0b ファイルができます。サウンド、32 個のパターン、ソング、ノブモーション、テンポ、設定が入っています。再生中でもバックアップできますが、まだ保存していない変更は入りません。</p>
+<p><strong>復元するには、</strong> X0X を止めて、ページでファイルを選び、Restore を押します。FM-1 に RESTORE FROM USB? と出ます。SEL を押すと復元し、HOME を押すと今のままにします。復元すると、FM-1 のプロジェクトが置き換わり、すぐに読み込まれます。X0X は、何かを変える前にファイル全体を確かめます。</p>
+<p>自分で入れたブレイクループは、このファイルに入りません。WAV ファイルを残しておき、<a href="https://charlesvestal.github.io/fm1-x0x/breaks/">ブレイクループページ</a>から入れ直してください。</p>
+<p>古いバージョンの X0X で作ったバックアップは、新しいバージョンで復元できます。</p>
+<details><summary>コマンドラインを使う</summary>
+<p>FM-1 を接続して、次を実行します。</p>
+<pre tabindex="0" aria-label="コマンド"><code>python3 tools/x0x_backup.py backup my-song.x0b
+python3 tools/x0x_backup.py restore my-song.x0b</code></pre>
+<p><code>python3 tools/x0x_backup.py info my-song.x0b</code> で、バックアップの中身を確かめられます。ファイルは、バックアップページで作るものと同じです。</p>
+</details>
+<hr>
+<h2 id="s16"><span class="num">16</span>MIDI と USB オーディオ</h2>
+<h3 id="midi-notes-and-clock">MIDI ノートとクロック</h3>
+<p>FM-1 を USB でつなぐと、「X0X FM-1」という MIDI デバイスとして表示されます。FM-1 の TRS MIDI IN 端子も使えます。どちらから来た MIDI も、同じように扱います。</p>
+<p>パートごとに受信するチャンネルがあります。初期値は次のとおりです。</p>
+<div class="table"><table><thead><tr><th>入力</th><th>鳴るもの</th></tr></thead><tbody><tr><td>チャンネル 10</td><td>909。General MIDI のドラムノートを使います。36 キック、38 スネア、41・45・50 タム、37 リム、39 クラップ、42 クローズドハット、46 オープンハット、49 クラッシュ、51 ライド。</td></tr><tr><td>チャンネル 11</td><td>808。同じノートに加えて、56 がカウベル、49 がシンバルです。</td></tr><tr><td>チャンネル 2</td><td>303A。重なったノートはスライドし、ベロシティ 100 以上でアクセントが付きます。</td></tr><tr><td>チャンネル 3</td><td>303B。303A と同じです。</td></tr><tr><td>チャンネル 4</td><td>ブレイク。ノート 36〜43 でスライス 1〜8 を鳴らします。</td></tr><tr><td>クロック</td><td>MIDI クロックに自動で合わせ、クロックが止まって 0.5 秒たつと自分のテンポに戻ります。Start、Stop、Continue にも対応しています。</td></tr></tbody></table></div>
+<p>チャンネルを変えるには、GLO を押して 909 MIDI CH から続く項目を選びます。別の機器が同じチャンネルに送るノートを鳴らしたくないときは、そのパートを OFF にします。</p>
+<p>X0X から MIDI を送ることもできます。CLOCK OUT を ON にすると、クロック、スタート、ストップを送ります。NOTES OUT を ON にすると、パターンをノートとして、パートごとのチャンネルで送ります。</p>
+<p>外部クロックに合わせている間、一番上の行のテンポは約 1 秒間の平均です。</p>
+<h3 id="midi-cc">MIDI CC</h3>
+<p>MIDI コントローラーで X0X のノブを動かせます。各パートは、ノートと同じチャンネルで CC を受けます。ミキサー、エフェクト、マスターは MIX MIDI CH(初期値はチャンネル 1)を使います。</p>
+<p>CC は、どの画面を開いていても、ノブを回すのと同じように働きます。再生中に REC がオンなら、動きがノブモーションとして録音されます。そのノブにすでにモーションがあるときは、パターンが 1 周するまで CC が優先されます。連続した CC の動きは、1 回の操作で元に戻せます。</p>
+<p>どの CC がどのノブを動かすかは変えられません。最初のバンクは CTL-1 と同じなので、CTL-1 なら設定なしで使えます。</p>
+<p>パートのチャンネル(909 は 10、808 は 11、303A は 2、303B は 3、ブレイクは 4)では:</p>
+<div class="table"><table><thead><tr><th>CC</th><th>303A と 303B</th><th>909 と 808</th><th>ブレイク</th></tr></thead><tbody><tr><td>7, 10, 91, 93</td><td>パートのレベル、パン、リバーブセンド、ディレイセンド</td><td>同じ</td><td>同じ</td></tr><tr><td>16–19</td><td>CUTOFF、RESO、ENVMOD、DECAY</td><td></td><td>16 FILTER、17 LEVEL、18 PITCH</td></tr><tr><td>20–23</td><td>ACCENT、WAVE、DRIVE、SLIDE</td><td>20〜30:トラック 1〜11 の TUNE</td><td></td></tr><tr><td>24–27</td><td>TUNE、VOLUME、DRVTYP、ACCDEC</td><td></td><td></td></tr><tr><td>74, 71, 75</td><td>CUTOFF、RESO、DECAY(受信のみ)</td><td></td><td>74:FILTER</td></tr><tr><td>70–80</td><td></td><td>トラック 1〜11 の DECAY</td><td></td></tr><tr><td>102–112</td><td></td><td>トラック 1〜11 の LEVEL</td><td></td></tr><tr><td>12</td><td></td><td>キットの ACCENT</td><td></td></tr></tbody></table></div>
+<p>ドラムのトラックは、画面に並んでいる順に数えます。909 は BD、SD、LT、MT、HT、RS、CP、CH、OH、CR、RD、808 は BD、SD、LT、MT、HT、RS、CP、CB、CY、OH、CH です。909 のクラップの DECAY は TAIL です。909 のリムショットには DECAY がないので、チャンネル 10 の CC 75 は何もしません。</p>
+<p>MIX MIDI CH では:</p>
+<div class="table"><table><thead><tr><th>CC</th><th>変わるもの</th></tr></thead><tbody><tr><td>16–19</td><td>MASTER ページの DRIVE、COMP、PUMP、FILTER(64 でオフ)</td></tr><tr><td>74, 71</td><td>マスターの FILTER と、その RESO</td></tr><tr><td>20, 21</td><td>リバーブの DECAY と TONE</td></tr><tr><td>22–25</td><td>ディレイの TIME、FEEDBACK、TONE、TAPE</td></tr><tr><td>102–106</td><td>909、808、303A、303B、ブレイクのレベル</td></tr></tbody></table></div>
+<p>WAVE のような切り替えは、64 で変わります。パートのチャンネルに CC 120(オールサウンドオフ)か CC 123(オールノートオフ)を送ると、MIDI で鳴らしたままのノートが止まります。</p>
+<h3 id="send-ccs-from-x0x">X0X から CC を送る</h3>
+<p>GLO を押して CC OUT を選びます。KNOBS にすると、ページでもリストでも、手でノブの値を変えるたびに CC を送ります。ALL にすると、ノブモーションと Pロックの値も送るので、パターンで別のシンセのノブを動かせます。</p>
+<p>プロジェクトを読み込んだときと、元に戻したりやり直したりしたときは、すべてのノブの値を 1 回ずつ送ります。LED リングのあるコントローラーに、正しい値が表示されます。</p>
+<details><summary>X0X が送る CC の詳しい説明</summary>
+<p>受け取った CC を送り返すことはないので、MIDI をそのまま返す DAW につないでもループしません。ALL では、送ったばかりの値と同じ CC が返ってきても無視します。</p>
+<p>パートのレベルは 2 回送ります。パートのチャンネルの CC 7 と、MIX MIDI CH の CC 102〜106 です。</p>
+<p>ノブモーションと Pロックの CC は、6 ms ごとに最大 4 つで、ノートを送った後に空きがあるときだけ送ります。音の多いパターンでも、CC のためにノートが抜けることはありません。</p>
+</details>
+<h3 id="usb-audio">USB オーディオ</h3>
+<p>同じ USB ケーブルで、FM-1 はパソコンのオーディオ入力にもなります。名前は「X0X FM-1」で、ドライバーは要りません。ヘッドホンで聞こえる音を、44.1 kHz のステレオで送ります。</p>
+<p>どのオーディオアプリでも録音でき、アプリを通してそのまま聴くこともできます。パソコンのタイミングに合わせて動くので、ずれたり途切れたりしません。アプリが入力を開いた直後に、プチッという音がすることがあります。</p>
+<p>録音される音量は MASTER ノブで変わります。ノブに関係なく最大の音量で録音するには、GLO を押して USB AUDIO を FULL にします。</p>
+<h3 id="screen-reader">スクリーンリーダー</h3>
+<p>X0X は、画面の内容をスクリーンリーダーに送れます。FM-1 を USB でつなぎ、Chrome か Edge で <a href="https://charlesvestal.github.io/fm1-reader/">FM-1 Screen Reader</a> を開いて Connect をクリックします。</p>
+<p>今のページとそのノブ、回しているノブの値を読み上げます。リスト、説明カード、確認、メッセージ、オン/オフしたステップ、再生と停止も読み上げます。リストでは、「clock out on, 1 of 22」のように位置も伝えます。「BD TUNE 37」ではなく「bass drum tune 37」のように、略さずに読みます。読み上げは英語です。</p>
+<p>ページの音声で読み上げるときは、速さと高さを選べます。VoiceOver、NVDA、JAWS、TalkBack など、自分のスクリーンリーダーに任せることもできます。W を押すと、画面全体をもう一度読み上げます。</p>
+<p>ページが接続するまで FM-1 は何も送らないので、同じケーブルを使う DAW の邪魔になりません。</p>
+<hr>
+<h2 id="s17"><span class="num">17</span>トラブルシューティング</h2>
+<h3 id="a-part-makes-no-sound">パートの音が出ない</h3>
+<ul><li>HOME を押して、そのパートの行を見ます。ミュートされていたら、黒鍵 1〜5 を押して戻します。</li><li>PARTS が出るまで LFO を押します。黒鍵でパートを選び、LEVEL が上がっているか確かめます。</li><li>そのパートが演奏しているパターンに、ステップが入っているか確かめます。他のパートとは別のパターンになっていることがあります(<a href="#change-the-pattern-of-one-part">1 つのパートだけ替える</a>を参照)。</li></ul>
+<h3 id="the-white-keys-don-t-write-steps">白鍵でステップを入力できない</h3>
+<p>画面によって鍵盤の働きが変わります。HOME ではパターンを選び、SONG では小節を書き込みます。303 では、REC か FREE PLAY がオンのときに音を弾きます。SEQ か EDIT を押すと、ステップの入力に戻ります。今の働きは、画面の一番下の行に出ています。</p>
+<h3 id="a-button-or-knob-does-the-wrong-thing">ボタンやノブが正しく動かない</h3>
+<p>FM-1 をキャリブレーションします。OCT- と OCT+ を押さえたまま電源を入れます。画面の指示に従って、ボタンとノブを 1 つずつ操作します。</p>
+<h3 id="x0x-crashes">X0X がクラッシュする</h3>
+<p>赤い CRASH 画面が出て、数秒後に自動で再起動します。起動すると、RESTARTED AFTER A CRASH とアドレス(PC ...)が少しの間表示されます。報告するときは、そのアドレスと、何をしていたかを書いてください。</p>
+<p>起動中に 2 回続けてクラッシュすると、SAFE MODE で起動します。音は出ませんが USB は使えるので、ウェブインストーラーで X0X を入れ直すか、M-VAVE のファームウェアに戻せます。PLAY を押すと、ふつうの起動をもう一度試します。セーフモードでも 2 回失敗すると、FM-1 はチップ自体のアップデートモードに入ります。その場合は<a href="#recovering-an-fm-1-that-won-t-start">復旧スクリプト</a>が必要です。</p>
+<h3 id="put-the-fm-1-in-update-mode">アップデートモードにする</h3>
+<p>OCT- と OCT+ を同時に 5 秒押さえます。カウントダウンが出ます。終わる前に離すと、取り消せます。</p>
+<details><summary>BRIGHTNESS を変えた後、起動画面で止まる(0.9-beta 以前)</summary>
+<p>0.9-beta までのバージョンには、FM-1 が止まることのある明るさの設定がありました。設定が保存されるため、入れ直しても起動のたびに止まりました。ウェブインストーラーで 0.10-beta 以降を入れてください。この設定はなくなり、FM-1 はふつうに起動します。</p>
+</details>
+<h3 id="recovering-an-fm-1-that-won-t-start">起動しなくなった FM-1 の復旧</h3>
+<p>まずウェブインストーラーを試してください。SAFE MODE と出ているなら、インストーラーで直せます。</p>
+<p>画面が真っ暗で、赤い充電ランプだけが点いているときは、チップ自体のアップデートモードに入っている可能性があります。ケーブルが抜けたり、パソコンがスリープしたりして、インストールが途中で止まると起こります。0.5-beta より前のバージョンでは、2 回クラッシュしたときにもこの状態になりました。この状態の FM-1 は、ウェブインストーラーからも M-VAVE のアップデーターからも見えません。Mac なら、いつもの USB ケーブルとスクリプトで M-VAVE のファームウェアに戻せます。</p>
+<p>2026 年秋以降に販売された、UC25HQ80 フラッシュチップを使う新しい FM-1 に X0X 1.2.0 を入れたときも、このスクリプトが必要です。X0X は起動しますが、保存できず、どのインストーラーからも見えません。スクリプトを実行してから、X0X 1.2.1 以降を入れてください。1.2.1 以降は、この FM-1 でも動きます。</p>
+<p>ターミナルを開き、次の行を貼り付けて Return を押します。</p>
+<pre tabindex="0" aria-label="コマンド"><code>bash -c "$(curl -fsSL https://raw.githubusercontent.com/charlesvestal/fm1-x0x/main/tools/fm1_rescue.sh)"</code></pre>
+<ol><li>コマンドライン開発者ツールのインストールを求められたら、Install をクリックします。終わったら、同じ行をもう一度貼り付けます。</li><li>パスワードを求められたら、Mac のパスワードを入力して Return を押します。入力中は何も表示されません。</li><li>待機中と出たら、FM-1 をつないで電源を入れます。クラッシュして画面が暗くなり、スクリプトが FM-1 を見つけます。X0X がふつうに起動したときは、カウントダウンが終わって画面が暗くなるまで、OCT- と OCT+ を押さえます。</li><li>スクリプトはチップを確かめ、FM-1 のメモリーのバックアップをホームフォルダーの <code>fm1-rescue</code> フォルダーに保存します。書き込む前に確認が出るので、<strong>yes</strong> と入力して Return を押します。</li><li>FM-1 を再起動していると表示されるまで、何も抜かないでください。FM-1 は M-VAVE のファームウェアで起動します。そこから X0X を入れ直せます。</li></ol>
+<p>スクリプトは何度実行してもかまいません。失敗したときは、ターミナルの内容をすべてコピーして <a href="https://github.com/charlesvestal/fm1-x0x/issues">issue を作成</a>してください。</p>
+<p>FM-1 がまったく見つからないときは、Felucca の <a href="https://github.com/kurogedelic/FM-1-transporter">FM-1-transporter</a> を使う方法が残っています。USB の線につなぐ、小さな RP2040 ボードです。</p>
+<details><summary>スクリプトが行うこと</summary>
+<p>M-VAVE の FM-1 ファームウェア(V16 と、Internet Archive の V15)と、JieLi のフラッシュローダーをダウンロードし、正しいファイルかどうかを確かめます。そして、FM-1 に入っているブートローダーに合うバージョンを書き込みます。その後 V15 から V16 にするには、M-VAVE の M-UPGRADE を使います。</p>
+<p>書き込むのはファームウェアの領域だけです。ブートローダーと FM-1 自体の設定には書き込みません。書き込んだ内容はすべて確かめます。</p>
+</details>
+<hr>
+<h2 id="s18"><span class="num">18</span>パラメータ</h2>
+<p>ドラムの設定は 0〜127 です。DIST は歪みの種類で、DIODE、CLIP、SAT、BFZ、PDIST、FOLD、CRUSH から選びます。PAN は L64 から C(中央)を通って R63 までです。</p>
+<p>各ドラムの Level、Pan、Rev、Dly はミキサー(909 MIX と 808 MIX)に、Drive と Dist は SEL のリストにあります。残りは EDIT のページにあります。</p>
+<details><summary>909 のトラック</summary>
+<div class="table"><table><thead><tr><th>909 トラック</th><th>設定</th></tr></thead><tbody><tr><td>BD</td><td>Tune, Attack, Decay, Level, Pitch depth, Pitch, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>SD</td><td>Tune, Tone, Snappy, Decay, Level, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>LT, MT, HT</td><td>Tune, Decay, Level, Attack, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>RS</td><td>Level, Tune, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>CP</td><td>Level, Tune, Tail, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>CH, OH</td><td>Decay, Level, Tune, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>CR, RD</td><td>Tune, Level, Decay, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>KIT</td><td>Accent(アクセント付きステップの音量増分)</td></tr></tbody></table></div>
+</details>
+<details><summary>808 のトラック</summary>
+<div class="table"><table><thead><tr><th>808 トラック</th><th>設定</th></tr></thead><tbody><tr><td>BD</td><td>Level, Tone, Decay, Tune, Attack, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>SD</td><td>Level, Tone, Snappy, Tune, Decay, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>LT, MT, HT</td><td>Level, Tune, Decay, Sound, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>RS</td><td>Level, Tune, Decay, Sound, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>CP</td><td>Level, Tune, Decay, Attack, Sound, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>CB, CH</td><td>Level, Tune, Decay, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>CY, OH</td><td>Level, Decay, Tune, Drive, Dist, Rev, Dly, Pan</td></tr><tr><td>KIT</td><td>Accent</td></tr></tbody></table></div>
+</details>
+<details><summary>303</summary>
+<div class="table"><table><thead><tr><th>303 設定</th><th>範囲</th></tr></thead><tbody><tr><td>Cutoff, Reso, EnvMod</td><td>0–127</td></tr><tr><td>Decay</td><td>200–2000 ms</td></tr><tr><td>Accent</td><td>0–127</td></tr><tr><td>Wave</td><td>Saw(のこぎり波)または Square(矩形波)</td></tr><tr><td>Tune</td><td>A = 400〜480 Hz。中央は 440 Hz</td></tr><tr><td>Volume</td><td>0–127</td></tr><tr><td>Drive, Drive type</td><td>Off、soft、RAT</td></tr><tr><td>Slide</td><td>2–360 ms</td></tr><tr><td>Accent decay</td><td>30–3000 ms</td></tr></tbody></table></div>
+</details>
+<details><summary>ブレイク</summary>
+<div class="table tasks"><table><thead><tr><th>ブレイク設定</th><th>範囲</th></tr></thead><tbody><tr><td>Complexity, Anchor, Roll, Fill</td><td>0–100</td></tr><tr><td>Retrig 2x, 3x, 4x, 8x</td><td>0–100</td></tr><tr><td>Phrase</td><td>Off、2、4、8、16 小節</td></tr><tr><td>B chance</td><td>0–100</td></tr><tr><td>A length, B length</td><td>1/4、1/2、1、2、4、8 小節</td></tr><tr><td>Level</td><td>0–127</td></tr><tr><td>Pitch</td><td>-12〜+12 半音</td></tr><tr><td>Filter</td><td>LP 100%〜1%、OFF、HP 1%〜100%</td></tr></tbody></table></div>
+</details>
+<details><summary>エフェクトとマスター</summary>
+<div class="table"><table><thead><tr><th>エフェクトページ</th><th>設定</th></tr></thead><tbody><tr><td>REVERB</td><td>Decay, Tone。リストでは:ローカット、リターンレベル</td></tr><tr><td>DELAY</td><td>Time(1/32, 1/16T, 1/16, 1/8T, 1/16., 1/8, 1/4T, 1/8., 1/4, 1/2T, 1/4., 1/2, 1/2.)、Feedback, Tone, Tape(DIGI、その先はテープとその劣化度)。リストでは:ローカット、リターンレベル、ping width(0 でオフ)</td></tr><tr><td>MASTER</td><td>Drive, Comp, Pump, Filter。リストでは:コンプレッサーの詳細、pump by、resonance、リミッター、ドライブのタイプ、glue、音量</td></tr></tbody></table></div>
+<p>ディレイはテンポに合わせて変わります。外部の MIDI クロックにも合わせます。2 秒を超えるディレイ(90 BPM 未満の 1/2. と、60 BPM 未満の 1/2)は半分の長さで鳴りますが、拍には合います。PING WIDTH が 0 より大きいと、エコーはディレイタイムごとに左右を行き来します。1 秒を超えるディレイは中央で鳴ります。</p>
+</details>
+<hr>
+<h2 id="s19"><span class="num">19</span>クレジット</h2>
+<p>X0X は GNU General Public License バージョン 3 のフリーソフトウェアです。ファームウェアを共有する場合は、ソースコードも共有しなければなりません。</p>
+<ul><li>プラットフォーム(ハードウェア層、USB、アップデートローダー、インストーラー、ストレージ)は、Leo Kuroshita 氏(<strong>Hügelton Instruments</strong>)の <strong>Felucca</strong> によるものです。</li><li>909 は athousanddetails 氏の <strong>9W9</strong> によるもので、Matthew Cieplak 氏の <strong>ER-99</strong> が基になっています。ハットとシンバルのサンプルは ER-99 のものです。</li><li>808 は athousanddetails 氏の <strong>8W8</strong> によるものです。</li><li>リバーブは <strong>luchak</strong> 氏によるものです。</li><li>303 は <strong>schwung-303</strong> によるもので、Robin Schmidt 氏の Open303(MIT ライセンス)を土台に、jc303 と dm-Rat に基づく拡張を加えています。</li><li>TB-3PO は <strong>schwung-tb3po</strong> によるもので、Phazerville Hemisphere Suite に由来します。</li><li>ブレイクジェネレーターは mestela 氏の <strong>BB Gen</strong> によるもので、許諾を得て使用しています。</li><li>フォントは Barlow Semi Condensed と Terminus(SIL Open Font License)です。</li></ul>
+<p>M-VAVE と FM-1 はそれぞれの所有者の商標であり、TR-808、TR-909、TB-303 は Roland の商標です。X0X は M-VAVE、Roland、Hügelton Instruments とは関係ありません。</p>
+</main>
+<script>
+(() => {
+  const tables = [...document.querySelectorAll(".table")];
+  tables.forEach((t) => {
+    const th = t.querySelector("th");
+    t.setAttribute("aria-label", "表" + (th ? ": " + th.textContent : ""));
+  });
+  const fit = () => tables.forEach((t) => {
+    if (t.scrollWidth > t.clientWidth + 1) { t.tabIndex = 0; t.setAttribute("role", "region"); }
+    else { t.removeAttribute("tabindex"); t.removeAttribute("role"); }
+  });
+  fit();
+  addEventListener("resize", fit);
+})();
+</script>
+</body>
+</html>
