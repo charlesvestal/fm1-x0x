@@ -183,7 +183,7 @@ static void warn(const char *a, const char *b) { say_as(a, b, ANN_NOW | ANN_KEEP
 enum { R_NONE, R_ENG, R_SWING, R_DLEN, R_DRATE, R_BLEN, R_BRATE, R_BDIR, R_BTRANS, R_GEN, R_BRKSET,
        R_BRKSLOT, R_TEMPO, R_ACCENT, R_CLKOUT, R_NOTEOUT, R_PALETTE, R_KEYLED, R_KEYSOUND, R_AUTOSAVE, R_ACT, R_SBAR, R_SPAT,
        R_SLEN, R_STALLS, R_HDR, R_TAPE, R_MIDICH, R_OUTLOUD, R_SREP, R_BATT, R_USBFULL, R_FREEPLAY, R_CORES, R_CCOUT,
-       R_MIXCH };   /* R_TAPE: FX's one-knob TAPE (DIGI .. worn tape) */          /* R_HDR: a list's section header (a = its group), never selected */
+       R_MIXCH, R_RECNOTES };   /* R_TAPE: FX's one-knob TAPE (DIGI .. worn tape) */          /* R_HDR: a list's section header (a = its group), never selected */
 typedef struct { uint8_t kind, a, b, c; } pref_t;
 #define PR(k, a, b, c) ((pref_t){(k), (a), (b), (c)})
 #define NONE PR(R_NONE, 0, 0, 0)
@@ -232,6 +232,7 @@ static const x0x_param_t USBA_P = {"USB AUDIO", 1, 0, USBA_N};
 static const char *const CORES_N[] = {"ON", "OFF"};
 static const x0x_param_t CORES_P = {"2ND CORE", 1, 0, CORES_N};   /* proj.set.one_core: at the next power-on */
 static const char *const CCOUT_N[] = {"OFF", "KNOBS", "ALL"};
+static const x0x_param_t RECNOTES_P = {"REC NOTES IN", 1, 0, ONOFF_N};   /* proj.set.rec_notes */
 static const x0x_param_t CCOUT_P = {"CC OUT", 2, 0, CCOUT_N};       /* proj.set.cc_out: CC_OUT_* */
 static const x0x_param_t MIXCH_P = {"MIX MIDI CH", 16, 1, 0};       /* 0 = OFF, 1-16 */
 static const x0x_param_t FREEPLAY_P = {"FREE PLAY", 1, 0, ONOFF_N};
@@ -302,6 +303,7 @@ static const x0x_param_t *pref_desc(pref_t r)
     case R_CORES: return &CORES_P;
     case R_CCOUT: return &CCOUT_P;
     case R_MIXCH: return &MIXCH_P;
+    case R_RECNOTES: return &RECNOTES_P;
     case R_FREEPLAY: return &FREEPLAY_P;
     case R_SREP: return &SREP_P;
     case R_BATT: return &BATT_P;
@@ -362,6 +364,7 @@ static int pref_get(pref_t r)
     case R_CORES: return proj.set.one_core;
     case R_CCOUT: return proj.set.cc_out <= CC_OUT_ALL ? proj.set.cc_out : CC_OUT_OFF;
     case R_MIXCH: return !proj.set.mix_ch ? 1 : proj.set.mix_ch > 16 ? 0 : proj.set.mix_ch;
+    case R_RECNOTES: return proj.set.rec_notes == 1;
     case R_FREEPLAY: return ui.freeplay[r.a];
     case R_SREP: return ui.song_sel < song()->len ? song()->bar[ui.song_sel].mute >> 5 : 0;
     case R_BATT: return plat_battery() < 0 ? 5 : plat_battery();
@@ -444,6 +447,7 @@ static void pref_set(pref_t r, int v)
         break;
     case R_CCOUT: proj.set.cc_out = (uint8_t)v; project_apply_cc(); break;
     case R_MIXCH: proj.set.mix_ch = (uint8_t)(v ? v : 17); project_apply_cc(); break;
+    case R_RECNOTES: proj.set.rec_notes = (uint8_t)v; break;
     case R_FREEPLAY:
         ui.freeplay[r.a] = (uint8_t)v;
         if (!v && kbd_held_note[r.a]) {                /* a key still down: let it go */
@@ -1021,6 +1025,7 @@ static void open_global(void)
         list_add(PR(R_MIDICH, p, 0, 0));
     list_add(PR(R_CCOUT, 0, 0, 0));
     list_add(PR(R_MIXCH, 0, 0, 0));
+    list_add(PR(R_RECNOTES, 0, 0, 0));
     list_rows[ui.list_n++] = PR(R_HDR, GR_AUDIO, 0, 0);
     list_add(PR(R_OUTLOUD, 0, 0, 0));
     list_add(PR(R_USBFULL, 0, 0, 0));
@@ -2007,8 +2012,8 @@ static void bass_write(int b, int note, int gate)
 {
     bpart_t *bp = &cur_pat()->bass[b];
     int len = bp->len ? bp->len : 16, w = ui.wpos[b] % len;
-    uint8_t f = (uint8_t)gate;
-    if (gate == G_NOTE) {
+    uint8_t f = (uint8_t)gate;                        /* (MIDI in: with its accent) */
+    if ((gate & BS_GATE_MASK) == G_NOTE) {
         if (ui.btn & (1u << B_ENV)) {
             f |= BS_ACCENT;
             ui.btn_used |= 1u << B_ENV;
@@ -2031,6 +2036,7 @@ static void bass_write(int b, int note, int gate)
 static struct {
     bpart_t *bp;                                      /* the line being written (none: 0) */
     uint8_t first, last;                              /* the note's step, its last tie so far */
+    uint8_t midi;                                     /* held from MIDI: this note; 0: by a key */
 } kbd_rec[NBASS];
 
 static void kbd_rec_end(int b)
@@ -2051,10 +2057,10 @@ static void kbd_rec_tick(void)                         /* each pass of the main 
     int b;
     for (b = 0; b < NBASS; b++) {
         bpart_t *bp = kbd_rec[b].bp;
-        int s, len;
+        int s, len, held = kbd_rec[b].midi ? engine_midi_held(b) == kbd_rec[b].midi : kbd_held_note[b] != 0;
         if (!bp)
             continue;
-        if (!ui.rec || !seq.playing || !kbd_held_note[b] || bp != &pat_of(PART_303A + b)->bass[b]) {
+        if (!ui.rec || !seq.playing || !held || bp != &pat_of(PART_303A + b)->bass[b]) {
             kbd_rec_end(b);
             continue;
         }
@@ -2068,36 +2074,83 @@ static void kbd_rec_tick(void)                         /* each pass of the main 
     }
 }
 
+/* a note played into line bp of 303 b while the pattern plays, at step s; midi: not by a key */
+static void bass_rec(int b, bpart_t *bp, int s, int n, int acc, int legato, int midi)
+{
+    int len = bp->len ? bp->len : 16, p;
+    s %= len;
+    p = (s + len - 1) % len;
+    if (kbd_rec[b].bp == bp && kbd_rec[b].last == s && kbd_rec[b].first != s)
+        kbd_rec[b].last = (uint8_t)p;                 /* (its tie on this step: this note's now) */
+    if (legato && kbd_rec[b].bp == bp && kbd_rec[b].last == p)
+        bp->step[p].flags |= BS_SLIDE;                /* the held note glides into this one */
+    kbd_rec_end(b);
+    bp->step[s].note = (uint8_t)n;
+    bp->step[s].flags = (uint8_t)(G_NOTE | (acc ? BS_ACCENT : 0));
+    kbd_rec[b].bp = bp;
+    kbd_rec[b].first = kbd_rec[b].last = (uint8_t)s;
+    kbd_rec[b].midi = (uint8_t)midi;
+    mark_dirty();
+}
+
+/* a note played while stopped: the next step of the 303 on screen */
+static void bass_rec_step(int b, int n, int acc, int legato)
+{
+    bpart_t *bp = &cur_pat()->bass[b];
+    int len = bp->len ? bp->len : 16, p = (ui.wpos[b] % len + len - 1) % len;
+    if (legato && bstep_gate(&bp->step[p]) != G_REST)
+        bp->step[p].flags |= BS_SLIDE;                /* the step written before slides into this one */
+    bass_write(b, n, G_NOTE | (acc ? BS_ACCENT : 0));
+}
+
+/* the notes that came in over MIDI, with REC NOTES IN on: recorded as the keys are (the engine has played them). Every
+ * part on its own channel, whatever part is on screen; stopped, only the 303 on screen, step by step. On
+ * SONG, REC writes the song: the patterns are left alone. The break has no notes to record */
+static void note_in_drain(void)
+{
+    uint32_t e;
+    while (engine_note_take(&e)) {
+        int part = NI_PART(e), n = NI_NOTE(e), s = NI_STEP(e), acc = NI_VEL(e) >= MIDI_ACCENT;
+        pattern_t *pt = &proj.pat[NI_PAT(e)];
+        if (proj.set.rec_notes != 1 || !ui.rec || ui.view == V_SONG || perf_testing())
+            continue;
+        ui.act_t = plat_ms();                         /* (stopped: an undo step once it is quiet) */
+        if (part < NKIT) {
+            if (!NI_PLAYING(e) || !seq.playing)
+                continue;
+            sm_set(pt->drum[part].hit[n], s);
+            if (acc)
+                sm_set(pt->drum[part].accent, s);
+            mark_dirty();
+        } else {
+            int b = part - PART_303A, held = n;
+            while (n < 12)                            /* (the notes a step can have) */
+                n += 12;
+            while (n > 108)
+                n -= 12;
+            if (NI_PLAYING(e) && seq.playing)
+                bass_rec(b, &pt->bass[b], s, n, acc, NI_LEGATO(e), held);
+            else if (!seq.playing && ui.part == part)
+                bass_rec_step(b, n, acc, NI_LEGATO(e));
+        }
+    }
+}
+
 static void bass_kbd(int key, int down)
 {
-    int b = bidx(), n = kbd_note(key), legato = kbd_held_note[b] != 0;
+    int b = bidx(), n = kbd_note(key), legato = kbd_held_note[b] != 0, acc = (ui.btn & (1u << B_ENV)) != 0;
     if (down) {
-        engine_bass_on(b, n, (ui.btn & (1u << B_ENV)) != 0, legato);
+        engine_bass_on(b, n, acc, legato);
         kbd_held_note[b] = (uint8_t)n;
-        if (ui.rec && !seq.playing) {
-            bpart_t *bp = &cur_pat()->bass[b];
-            int len = bp->len ? bp->len : 16, p = (ui.wpos[b] % len + len - 1) % len;
-            if (legato && bstep_gate(&bp->step[p]) != G_REST)
-                bp->step[p].flags |= BS_SLIDE;        /* the step written before slides into this one */
-            bass_write(b, n, G_NOTE);
-        } else if (ui.rec && seq.playing) {
-            bpart_t *bp = &cur_pat()->bass[b];
-            int len = bp->len ? bp->len : 16, s = rec_step(TRK_BASS0 + b) % len, p = (s + len - 1) % len;
-            if (kbd_rec[b].bp == bp && kbd_rec[b].last == s && kbd_rec[b].first != s)
-                kbd_rec[b].last = (uint8_t)p;         /* (its tie on this step: this note's now) */
-            if (legato && kbd_rec[b].bp == bp && kbd_rec[b].last == p)
-                bp->step[p].flags |= BS_SLIDE;        /* the held note glides into this one */
-            kbd_rec_end(b);
-            bp->step[s].note = (uint8_t)n;
-            bp->step[s].flags = (uint8_t)(G_NOTE | ((ui.btn & (1u << B_ENV)) ? BS_ACCENT : 0));
-            kbd_rec[b].bp = bp;
-            kbd_rec[b].first = kbd_rec[b].last = (uint8_t)s;
-            mark_dirty();
-        }
+        if (ui.rec && !seq.playing)
+            bass_rec_step(b, n, acc, legato);
+        else if (ui.rec)
+            bass_rec(b, &cur_pat()->bass[b], rec_step(TRK_BASS0 + b), n, acc, legato, 0);
     } else if (kbd_held_note[b] == n) {
         engine_bass_off(b);
         kbd_held_note[b] = 0;
-        kbd_rec_end(b);
+        if (!kbd_rec[b].midi)
+            kbd_rec_end(b);
     }
 }
 
@@ -2689,7 +2742,8 @@ static void input(void)
     uint32_t btn = plat_buttons(), keys = plat_keys(), ch, i;
     int e;
     cc_in_drain();                                     /* MIDI in's CCs: as their knobs (midicc.c) */
-    kbd_rec_tick();                                    /* live recording: a held 303 key's ties */
+    note_in_drain();                                   /* MIDI in's notes: recorded (REC NOTES IN, REC) */
+    kbd_rec_tick();                                    /* live recording: a held 303 note's ties */
     ch = btn ^ ui.btn;
     for (i = 0; i < NB; i++) {
         uint32_t m = 1u << i;

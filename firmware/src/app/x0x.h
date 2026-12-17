@@ -45,6 +45,7 @@ typedef struct {
                                           * beside it); applies at the next power-on. Older projects: 0, two */
     uint8_t cc_out;                      /* CC OUT: 0 OFF, 1 KNOBS, 2 ALL (CC_OUT_*). Older projects: 0, off */
     uint8_t mix_ch;                      /* MIX MIDI CH: 0 = its default (1), 1-16, 17 = OFF */
+    uint8_t rec_notes;                   /* REC NOTES IN: 1 = REC records MIDI notes. Older projects: 0, off */
 } settings_t;
 
 /* the song and the motion lanes: one blob, split across OBJ_SONG and OBJ_MOTION */
