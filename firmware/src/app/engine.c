@@ -686,8 +686,35 @@ int engine_cc_take(uint32_t *pkt)
 }
 
 /* ---------------------------------------------------------------- MIDI in --- */
-static uint8_t bass_held[NBASS];       /* note held from MIDI, for legato = slide */
+static volatile uint8_t bass_held[NBASS];   /* note held from MIDI, for legato = slide */
 static uint8_t brk_held POOL;          /* the break's slices held from MIDI (bit: key) */
+int engine_midi_held(int b) { return bass_held[b]; }
+
+/* the notes that came in, for the main loop to record (ui.c note_in_drain), with the step they fell on: by
+ * the time the main loop looks, the next one may play. Full, the newest is dropped */
+#define NOTE_INQ 32u
+static volatile uint32_t note_inq[NOTE_INQ] POOL;
+static volatile uint8_t note_in_w POOL, note_in_r POOL;
+static void note_in_put(int part, int note, int vel, int legato)
+{
+    uint8_t w = note_in_w;
+    if ((uint8_t)(w - note_in_r) >= NOTE_INQ)
+        return;
+    note_inq[w % NOTE_INQ] = (uint32_t)part | (uint32_t)note << 3 | (uint32_t)vel << 10 | (eng_step[part] & 63u) << 17 |
+                             (seq.ppat[part] & 31u) << 23 | (seq.playing ? 1u << 28 : 0u) | (legato ? 1u << 29 : 0u);
+    __asm__ volatile("" ::: "memory");
+    note_in_w = (uint8_t)(w + 1u);
+}
+int engine_note_take(uint32_t *n)
+{
+    uint8_t r = note_in_r;
+    if (r == note_in_w)
+        return 0;
+    *n = note_inq[r % NOTE_INQ];
+    __asm__ volatile("" ::: "memory");
+    note_in_r = (uint8_t)(r + 1u);
+    return 1;
+}
 
 static void midi_in(uint32_t pkt)
 {
@@ -725,13 +752,16 @@ static void midi_in(uint32_t pkt)
             static const uint8_t GM[NDRUM] = {36, 38, 41, 45, 50, 37, 39, 42, 46, 49, 51};
             static const uint8_t GM8[NDRUM] = {36, 38, 41, 45, 50, 37, 39, 56, 49, 46, 42};
             for (v = 0; v < NDRUM; v++)
-                if ((k ? GM8 : GM)[v] == d1)
+                if ((k ? GM8 : GM)[v] == d1) {
                     s_drum(0, k, v, (float)d2 / 127.0f);
+                    note_in_put(PART_909 + k, v, d2, 0);
+                }
         }
     for (k = 0; k < NBASS; k++)                         /* the 303s: overlapping notes slide */
         if (seq.ch[TRK_BASS0 + k] == ch) {
             if (ty == 0x90) {
-                bass303_note_on(&b303[k], d1, d2 >= 100, bass_held[k] != 0);
+                bass303_note_on(&b303[k], d1, d2 >= MIDI_ACCENT, bass_held[k] != 0);
+                note_in_put(PART_303A + k, d1, d2, bass_held[k] != 0);
                 bass_held[k] = d1;
             } else if (ty == 0x80 && bass_held[k] == d1) {
                 bass303_note_off(&b303[k]);

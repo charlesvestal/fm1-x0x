@@ -961,6 +961,8 @@ static int expect(const char *what, const char *val)
         got = cc_last[(c - 1) & 15][n & 127];
     } else if (!strcmp(what, "ccoutset"))          /* GLO's CC OUT: 0 OFF, 1 KNOBS, 2 ALL */
         got = proj.set.cc_out;
+    else if (!strcmp(what, "recnotes"))            /* GLO's REC NOTES IN: 1 on */
+        got = proj.set.rec_notes;
     else if (!strcmp(what, "mixchset"))            /* MIX MIDI CH as saved: 0 the default (1), 1-16, 17 OFF */
         got = proj.set.mix_ch;
     else if (!strcmp(what, "store_writes"))
@@ -985,6 +987,14 @@ static int expect(const char *what, const char *val)
         int k, v, s;
         sscanf(what, "hit%d.%d.%d", &k, &v, &s);
         got = sm_get(proj.pat[seq.ppat[k]].drum[k].hit[v], s);
+    } else if (!strncmp(what, "accent", 6)) {      /* accentK.S: kit K's accent row, step S */
+        int k, s;
+        sscanf(what, "accent%d.%d", &k, &s);
+        got = sm_get(proj.pat[seq.ppat[k]].drum[k].accent, s);
+    } else if (!strncmp(what, "accb", 4)) {        /* accbB.S: 303 B step S accented */
+        int b, s;
+        sscanf(what, "accb%d.%d", &b, &s);
+        got = (proj.pat[seq.ppat[PART_303A + b]].bass[b].step[s].flags & BS_ACCENT) != 0;
     } else if (!strncmp(what, "gate", 4)) {        /* gateB.S: 303 B step S gate */
         int b, s;
         sscanf(what, "gate%d.%d", &b, &s);
