@@ -99,6 +99,17 @@ int engine_cc_of(int t, int v, int i, int *role);           /* the CC a pot send
 int engine_cc_send(int t, int v, int i, int val);           /* main loop: the pot's CC out (CC OUT on, room
                                                              * left for the notes): packets sent */
 int engine_cc_take(uint32_t *pkt);                          /* main loop: a CC that came in (USB-MIDI), 0 none */
+int engine_note_take(uint32_t *n);                          /* main loop: a note that came in for a drum machine or a
+                                                             * 303 (NI_*), 0 none */
+#define NI_PART(n) ((int)((n) & 7u))                        /* PART_909 .. PART_303B */
+#define NI_NOTE(n) ((int)((n) >> 3 & 127u))                 /* a 303: the note; a drum machine: its track */
+#define NI_VEL(n) ((int)((n) >> 10 & 127u))
+#define NI_STEP(n) ((int)((n) >> 17 & 63u))                 /* when it came in: the part's step and its pattern */
+#define NI_PAT(n) ((int)((n) >> 23 & 31u))
+#define NI_PLAYING(n) ((int)((n) >> 28 & 1u))
+#define NI_LEGATO(n) ((int)((n) >> 29 & 1u))                /* a 303: played over a note MIDI still held */
+#define MIDI_ACCENT 100                                     /* a note in this hard or harder: an accent */
+int engine_midi_held(int b);                                /* the note MIDI holds on 303 b, 0 none */
 int engine_cc_echo(uint32_t pkt);                           /* 1: a CC the lanes just sent (ALL), come back */
 int engine_brk_nslots(void);                                /* built-in loops + user slots */
 const char *const *engine_brk_slot_names(void);

@@ -1,0 +1,130 @@
+# MIDI notes in are recorded with REC on, as the keys are: each part on its own channel,
+# whatever part is on screen. 125 BPM: a step every 120 ms; step 2 starts 40 ms after PLAY's tap (as recheld.x0x).
+wait 300
+expect tempo 125
+# REC off: heard, not written
+tap PLAY
+wait 10
+midi 99 24 50
+midi 91 30 50
+wait 100
+tap PLAY
+expect playing 0
+midi 91 30 50
+midi 81 30 00
+wait 100
+expect hit0.0.0 0
+expect gate0.0 0
+expect dirty 0
+# the 909 (channel 10) and the 808 (11) by their GM notes, the 909 on screen; a drum's velocity writes no accent,
+# ENV held does
+tap REC
+tap PLAY
+wait 10
+midi 99 24 50
+wait 120
+midi 9A 2A 64
+wait 120
+press ENV
+midi 99 26 63
+midi 99 00 7F
+wait 30
+release ENV
+expect hit0.0.0 1
+expect hit1.10.1 1
+expect hit0.1.2 1
+expect accent1.1 0
+expect accent0.0 0
+expect accent0.2 1
+expect hit0.0.1 0
+# 303 B (channel 3) with the 909 on screen: held over two steps more, then a short one
+# (now 280 ms after PLAY's tap; step 5 is 400 to 520)
+wait 180
+midi 92 30 40
+wait 240
+midi 82 30 00
+wait 120
+midi 92 34 70
+wait 20
+midi 82 34 00
+wait 60
+expect gate1.4 1
+expect note1.4 48
+expect accb1.4 0
+expect gate1.5 2
+expect gate1.6 2
+expect gate1.7 1
+expect note1.7 52
+expect accb1.7 1
+expect gate1.8 0
+expect slide1.6 0
+expect gate0.4 0
+tap PLAY
+expect playing 0
+# overlapping notes slide, on and off between two looks of the main loop too
+tap PLAY
+wait 10
+midi 91 30 40
+wait 120
+midi 91 34 40
+midi 81 30 00
+wait 120
+midi 81 34 00
+wait 20
+expect gate0.0 1
+expect slide0.0 1
+expect gate0.1 1
+expect note0.1 52
+expect slide0.1 0
+expect gate0.2 2
+expect gate0.3 0
+# a note too low for a step moves up by octaves
+midi 91 05 40
+midi 81 05 00
+wait 20
+expect note0.2 17
+expect gate0.2 1
+tap PLAY
+wait 600
+# stopped, a drum is only heard; the 303 on screen takes notes step by step, the other one does not
+midi 99 31 50
+wait 30
+expect hit0.9.0 0
+turn ALGO 2
+tap SEQ
+tap REC
+tap REC
+midi 92 3C 40
+midi 82 3C 00
+midi 91 3C 40
+midi 81 3C 00
+midi 91 3E 7F
+midi 91 40 40
+midi 81 40 00
+wait 30
+expect gate1.0 0
+expect note0.0 60
+expect slide0.0 0
+expect note0.1 62
+expect accb0.1 1
+expect slide0.1 1
+expect note0.2 64
+expect slide0.2 0
+# one undo step takes back what was played stopped
+wait 900
+press HOME
+tap REC
+release HOME
+wait 100
+expect note0.0 48
+expect note0.1 52
+# on SONG, REC writes the song and no notes
+tap HOME
+tap HOME
+expect view 6
+tap PLAY
+wait 10
+midi 99 33 50
+wait 30
+expect hit0.10.0 0
+tap PLAY

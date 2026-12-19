@@ -985,6 +985,14 @@ static int expect(const char *what, const char *val)
         int k, v, s;
         sscanf(what, "hit%d.%d.%d", &k, &v, &s);
         got = sm_get(proj.pat[seq.ppat[k]].drum[k].hit[v], s);
+    } else if (!strncmp(what, "accent", 6)) {      /* accentK.S: kit K's accent row, step S */
+        int k, s;
+        sscanf(what, "accent%d.%d", &k, &s);
+        got = sm_get(proj.pat[seq.ppat[k]].drum[k].accent, s);
+    } else if (!strncmp(what, "accb", 4)) {        /* accbB.S: 303 B step S accented */
+        int b, s;
+        sscanf(what, "accb%d.%d", &b, &s);
+        got = (proj.pat[seq.ppat[PART_303A + b]].bass[b].step[s].flags & BS_ACCENT) != 0;
     } else if (!strncmp(what, "gate", 4)) {        /* gateB.S: 303 B step S gate */
         int b, s;
         sscanf(what, "gate%d.%d", &b, &s);

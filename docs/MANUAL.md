@@ -737,6 +737,7 @@ part and on whether it's playing.
 | drums | Turn REC on, press PLAY and play the black keys. You always hear them while REC is on. Hold ENV for accents. |
 | a 303, live | Turn REC on, press PLAY and play the keys. |
 | a 303, step by step | Stop X0X and turn REC on. Each key you press fills the next step, starting from step 1. |
+| MIDI notes | Turn REC on, press PLAY and play X0X over MIDI (see [Record MIDI notes](#record-midi-notes)). |
 | knob moves | Turn REC on, press PLAY and turn any sound knob (see [Knob motion](#knob-motion)). |
 | a song | Go to the SONG screen, turn REC on and press PLAY (see [Song](#s10)). |
 
@@ -1056,6 +1057,21 @@ send the patterns as notes, each part on its own channel.
 
 While X0X follows an external clock, the tempo on the top line is an average over about a second.
 
+### Record MIDI notes
+
+Turn REC on, press PLAY and play the 909, the 808 or a 303 over MIDI. X0X writes each note into
+the pattern its part is playing, on the step where you play it. You can record several parts at once,
+whatever part is on screen.
+
+- A 303 note lasts as long as you hold it. Overlapping notes slide.
+- On a 303, a velocity of 100 or more writes an accent.
+- On a drum machine, hold ENV to write an accent, as with the keys. An accent applies to every drum
+  on that step.
+- With X0X stopped and REC on, each note fills the next step of the 303 on screen.
+
+X0X doesn't record MIDI notes for the break, or on the SONG screen. If NOTES OUT is on too, make sure
+your DAW doesn't send X0X's notes back while you record, or they're written again.
+
 ### MIDI CC
 
 You can turn X0X's knobs from a MIDI controller. Each part takes CCs on the same channel as its
@@ -1137,7 +1153,7 @@ Reader](https://charlesvestal.github.io/fm1-reader/) in Chrome or Edge and click
 
 It reads the page you're on, its knobs and their values as you turn them. It also reads lists,
 help cards, questions, messages, the steps you turn on or off, and play and stop. In a list, it
-says where you are, for example "clock out on, 1 of 22". It uses whole words: "bass drum tune 37",
+says where you are, for example "clock out on, 1 of 23". It uses whole words: "bass drum tune 37",
 not "BD TUNE 37".
 
 The page can speak with its own voice, and you can set the speed and pitch. Or it can pass
