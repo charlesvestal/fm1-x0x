@@ -1,43 +1,23 @@
-# MIDI notes in are recorded with GLO's REC NOTES IN and REC on, as the keys are: each part on its own channel,
+# MIDI notes in are recorded with REC on, as the keys are: each part on its own channel,
 # whatever part is on screen. 125 BPM: a step every 120 ms; step 2 starts 40 ms after PLAY's tap (as recheld.x0x).
 wait 300
 expect tempo 125
-# REC NOTES IN is off until it is turned on: heard, not written, playing or stopped
-expect recnotes 0
-tap REC
+# REC off: heard, not written
 tap PLAY
 wait 10
 midi 99 24 50
 midi 91 30 50
 wait 100
 tap PLAY
-turn ALGO 2
+expect playing 0
 midi 91 30 50
 midi 81 30 00
 wait 100
-turn ALGO -2
 expect hit0.0.0 0
 expect gate0.0 0
 expect dirty 0
-# on (GLO, the last of the MIDI rows), but REC off: the same
-tap REC
-expect rec 0
-tap GLO
-turn SELECT 9
-expect listsel 10
-turn ALGO 1
-expect recnotes 1
-tap HOME
-tap PLAY
-wait 10
-midi 99 24 50
-midi 91 30 50
-wait 100
-expect hit0.0.0 0
-expect gate0.0 0
-tap PLAY
-expect playing 0
-# the 909 (channel 10) and the 808 (11) by their GM notes, the 909 on screen; 100 and up is an accent
+# the 909 (channel 10) and the 808 (11) by their GM notes, the 909 on screen; a drum's velocity writes no accent,
+# ENV held does
 tap REC
 tap PLAY
 wait 10
@@ -45,15 +25,17 @@ midi 99 24 50
 wait 120
 midi 9A 2A 64
 wait 120
+press ENV
 midi 99 26 63
 midi 99 00 7F
 wait 30
+release ENV
 expect hit0.0.0 1
 expect hit1.10.1 1
 expect hit0.1.2 1
-expect accent1.1 1
+expect accent1.1 0
 expect accent0.0 0
-expect accent0.2 0
+expect accent0.2 1
 expect hit0.0.1 0
 # 303 B (channel 3) with the 909 on screen: held over two steps more, then a short one
 # (now 280 ms after PLAY's tap; step 5 is 400 to 520)
@@ -146,9 +128,3 @@ midi 99 33 50
 wait 30
 expect hit0.10.0 0
 tap PLAY
-# the setting is saved
-tap SAVE
-wait 1500
-reboot
-wait 300
-expect recnotes 1

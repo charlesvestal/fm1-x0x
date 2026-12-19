@@ -737,7 +737,7 @@ part and on whether it's playing.
 | drums | Turn REC on, press PLAY and play the black keys. You always hear them while REC is on. Hold ENV for accents. |
 | a 303, live | Turn REC on, press PLAY and play the keys. |
 | a 303, step by step | Stop X0X and turn REC on. Each key you press fills the next step, starting from step 1. |
-| MIDI notes | First turn on REC NOTES IN (see [Record MIDI notes](#record-midi-notes)). |
+| MIDI notes | Turn REC on, press PLAY and play X0X over MIDI (see [Record MIDI notes](#record-midi-notes)). |
 | knob moves | Turn REC on, press PLAY and turn any sound knob (see [Knob motion](#knob-motion)). |
 | a song | Go to the SONG screen, turn REC on and press PLAY (see [Song](#s10)). |
 
@@ -913,7 +913,6 @@ value.
 | 909 … BREAK MIDI CH | Sets each part's MIDI channel, for notes and CCs in both directions. Choose 1–16, or OFF to ignore MIDI for that part and send none. |
 | CC OUT | Sends knobs as MIDI CCs. OFF (the default) sends none. KNOBS sends the knobs you turn. ALL also sends what knob motion and p-locks play. See [MIDI CC](#midi-cc). |
 | MIX MIDI CH | Sets the MIDI channel for the mixer's levels, the effects and the master: 1 (the default) to 16, or OFF. |
-| REC NOTES IN | With ON, REC also records the notes that come in over MIDI. The default is OFF. See [Record MIDI notes](#record-midi-notes). |
 | OUTPUT | NORMAL, or LOUD for 6 dB more from the headphones, the line out and USB audio. Use LOUD if your headphones are too quiet. Keep the master's LIMIT on so it doesn't clip. |
 | USB AUDIO | With FOLLOWS KNOB (the default), the MASTER knob also sets the level of USB audio. With FULL, USB audio stays at full level, so you can record with the speaker turned down. |
 | LIGHTS | ON lights the keys, and lights the buttons dimly so you can read them. KEYS lights only the keys. OFF turns both off. |
@@ -1060,20 +1059,18 @@ While X0X follows an external clock, the tempo on the top line is an average ove
 
 ### Record MIDI notes
 
-Press GLO and set REC NOTES IN to ON. It's off until you do, so notes from a DAW don't change your
-patterns by accident.
-
-Now turn REC on, press PLAY and play the 909, the 808 or a 303 over MIDI. X0X writes each note into
+Turn REC on, press PLAY and play the 909, the 808 or a 303 over MIDI. X0X writes each note into
 the pattern its part is playing, on the step where you play it. You can record several parts at once,
 whatever part is on screen.
 
 - A 303 note lasts as long as you hold it. Overlapping notes slide.
-- A velocity of 100 or more writes an accent. On a drum machine, an accent applies to every drum on
-  that step.
+- On a 303, a velocity of 100 or more writes an accent.
+- On a drum machine, hold ENV to write an accent, as with the keys. An accent applies to every drum
+  on that step.
 - With X0X stopped and REC on, each note fills the next step of the 303 on screen.
 
 X0X doesn't record MIDI notes for the break, or on the SONG screen. If NOTES OUT is on too, make sure
-your DAW doesn't echo X0X's notes back, or they're written again.
+your DAW doesn't send X0X's notes back while you record, or they're written again.
 
 ### MIDI CC
 
