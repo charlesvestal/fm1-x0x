@@ -3,6 +3,46 @@
 The newest version first. Install it with the [web installer](../install/); the
 [manual](../manual/) covers everything in detail.
 
+## 1.4 · 30 December 2026
+
+- X0X can now record MIDI notes. Turn REC on, press PLAY and play the 909, the 808 or a 303 from a keyboard or DAW. Each part records on its own MIDI channel, so you can record several at once, whatever part is on screen. On a 303, a held note keeps its length, overlapping notes slide, and a velocity of 100 or more writes an accent. For details, see [Record MIDI notes](../manual/#record-midi-notes). Thanks to @substatica ([#62](https://github.com/charlesvestal/fm1-x0x/issues/62)).
+- X0X's USB audio should now show up on Macs with macOS 13 to 15. Before, those Macs could list X0X for MIDI but not as an audio input. If it still doesn't show up on yours, please say so in [#59](https://github.com/charlesvestal/fm1-x0x/issues/59), with your macOS version. Thanks to everyone who reported it.
+- The manual is rewritten in plainer language, in English and Japanese.
+
+## 1.3.1 · 29 November 2026
+
+- On newer FM-1s (with the FM-1 / M-VAVE logo under the screen) this fixes washed-out colors, missing reds or a blank screen. Older FM-1s look as before. Thanks to Jake Handy for finding and measuring M-VAVE's screen setup.
+
+Your projects carry over.
+
+## 1.3 · 21 November 2026
+
+- The 303's DRIVE is rescaled. The loudness stays about the same as you turn it up, RAT starts mild and gets steadily dirtier across the whole knob, and VOLUME now comes after the drive, so it sets the level without changing how hard the drive is hit. Projects saved before are converted to the new scale, and with DRIVE at 0 the 303 sounds exactly as before. Thanks to @luchak for the work and the measurements ([#40](https://github.com/charlesvestal/fm1-x0x/issues/40)).
+- Turning DRIVE or VOLUME no longer clicks. Both glide to their new value, and the drive fades in and out at 0 and when you change its type.
+- Long notes on the 303. Press SEQ, hold a note's step and press a later step, and the note lasts until that step. On a held step, KNOB 2 goes through REST, NOTE, LEN 2, LEN 3 and so on, then SLIDE. Thanks to @zambari ([#33](https://github.com/charlesvestal/fm1-x0x/issues/33)).
+- Live recording keeps how long you hold each key, written as ties, and a key played while you still hold another writes a slide into it. Thanks to @blazzr for asking ([#39](https://github.com/charlesvestal/fm1-x0x/issues/39)).
+- With SEL's list open on a drum track, a black key that picks another drum track now shows that track's list. Before, the list kept the old track's rows, so an edit went to the track no longer shown. Thanks to @SeanDunford for finding it and its cause ([#54](https://github.com/charlesvestal/fm1-x0x/issues/54)).
+- When two patterns have motion on the same knob, the new pattern's motion now wins when you switch. Thanks to @dipsylala for the fix ([#50](https://github.com/charlesvestal/fm1-x0x/issues/50)).
+- The manual is also in Japanese. Thanks to @qnosuke for the translation ([#48](https://github.com/charlesvestal/fm1-x0x/issues/48)).
+- The rescue script accepts an FM-1 whose bootloader settings file was rewritten by another tool, as long as the bootloader itself is M-VAVE's. Thanks to @MurrayBoz for the report and the backup ([#55](https://github.com/charlesvestal/fm1-x0x/issues/55)).
+
+Your projects carry over.
+
+## 1.2.2 · 11 November 2026
+
+- On an external MIDI clock, the parts that change pattern with the 909 now start with it. Before, they played their step 1 one clock tick late and stayed a tick behind until you stopped. Thanks to @fc79 for finding it and the fix ([#26](https://github.com/charlesvestal/fm1-x0x/issues/26)).
+- On an external MIDI clock, the delay's echoes no longer drift in pitch. The delay now follows the clock's tempo measured over a whole beat, so the small jitter of a USB or TRS clock doesn't move it. A real tempo change still reaches it within a beat. Thanks to @jollyaxe ([#51](https://github.com/charlesvestal/fm1-x0x/issues/51)).
+- A quick tap on a step that is on takes it off again every time. Before, a tap could count as a hold after a busy screen or a save, and the step stayed. Thanks to @Andreas079 ([#47](https://github.com/charlesvestal/fm1-x0x/issues/47)).
+- When a host loops its timeline and sends Stop and then Continue at once, X0X keeps playing. Thanks to @ngregorich ([#45](https://github.com/charlesvestal/fm1-x0x/issues/45)).
+
+Your projects carry over.
+
+## 1.2.1 · 5 November 2026
+
+- X0X now works on the newer FM-1s. Units sold since autumn 2026, mostly on AliExpress, have a different flash chip (UC25HQ80). Until this release, X0X couldn't save projects on them, back them up or install another firmware. Now it can, and the rescue script takes them too. Thanks to Laurens (@profikid) for the fix ([fm1-base#35](https://github.com/tidelands/fm1-base/issues/35)).
+- If one of these newer FM-1s has X0X 1.2.0 on it, no installer can reach it, not even "Back to the stock firmware". Use the rescue script on a Mac to put M-VAVE's firmware back, then install 1.2.1. When the script is waiting, hold OCT- and OCT+ until the countdown ends and the screen goes black. For details, see [Recovering an FM-1 that won't start](../manual/#recovering-an-fm-1-that-won-t-start). Thanks to @ToddMurphy92 for working this out ([#46](https://github.com/charlesvestal/fm1-x0x/issues/46)).
+- M-VAVE's updater, M-UPGRADE 3.11 (2026-11-03), didn't find an FM-1 running X0X. It said "A USB MIDI device is present but did not answer". This version answers it, so M-UPGRADE can put M-VAVE's firmware back. Older versions of X0X still aren't found: for those, use "Back to the stock firmware" on the install page.
+
 ## 1.2.0 · 1 November 2026
 
 - Tap tempo. Hold HOME and tap SEQ in time, from any screen, playing or stopped. From the third tap
