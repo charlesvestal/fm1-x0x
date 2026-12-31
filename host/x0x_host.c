@@ -961,7 +961,7 @@ static int expect(const char *what, const char *val)
         got = cc_last[(c - 1) & 15][n & 127];
     } else if (!strcmp(what, "ccoutset"))          /* GLO's CC OUT: 0 OFF, 1 KNOBS, 2 ALL */
         got = proj.set.cc_out;
-    else if (!strcmp(what, "clkinset"))            /* GLO's CLOCK IN as saved: 0 USB, 1 TRS, 2 INT (CLK_IN_*) */
+    else if (!strcmp(what, "clkinset"))            /* GLO's CLOCK IN as saved: 0 BOTH, 1 USB, 2 TRS, 3 INT */
         got = proj.set.clk_in;
     else if (!strcmp(what, "mixchset"))            /* MIX MIDI CH as saved: 0 the default (1), 1-16, 17 OFF */
         got = proj.set.mix_ch;

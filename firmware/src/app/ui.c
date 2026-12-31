@@ -234,8 +234,9 @@ static const x0x_param_t CORES_P = {"2ND CORE", 1, 0, CORES_N};   /* proj.set.on
 static const char *const CCOUT_N[] = {"OFF", "KNOBS", "ALL"};
 static const x0x_param_t CCOUT_P = {"CC OUT", 2, 0, CCOUT_N};       /* proj.set.cc_out: CC_OUT_* */
 static const x0x_param_t MIXCH_P = {"MIX MIDI CH", 16, 1, 0};       /* 0 = OFF, 1-16 */
-static const char *const CLKIN_N[] = {"TRS", "USB", "INT"};      /* the list's order; proj.set.clk_in: CLK_IN_* */
-static const x0x_param_t CLKIN_P = {"CLOCK IN", 2, 1, CLKIN_N};
+static const char *const CLKIN_N[] = {"TRS", "USB", "BOTH", "INT"};   /* the list's order; proj.set.clk_in: CLK_IN_* */
+static const uint8_t CLKIN_SET[] = {CLK_IN_TRS, CLK_IN_USB, CLK_IN_BOTH, CLK_IN_INT};   /* a row's value -> CLK_IN_* */
+static const x0x_param_t CLKIN_P = {"CLOCK IN", 3, 2, CLKIN_N};
 static const x0x_param_t FREEPLAY_P = {"FREE PLAY", 1, 0, ONOFF_N};
 static const x0x_param_t SREP_P = {"REPEAT", 7, 0, 0};    /* the bar plays 1-8 times */
 static const char *const BATT_N[] = {"EMPTY", "1/3", "2/3", "FULL", "USB POWER", "..."};
@@ -365,7 +366,13 @@ static int pref_get(pref_t r)
     case R_CORES: return proj.set.one_core;
     case R_CCOUT: return proj.set.cc_out <= CC_OUT_ALL ? proj.set.cc_out : CC_OUT_OFF;
     case R_MIXCH: return !proj.set.mix_ch ? 1 : proj.set.mix_ch > 16 ? 0 : proj.set.mix_ch;
-    case R_CLKIN: return proj.set.clk_in == CLK_IN_TRS ? 0 : proj.set.clk_in == CLK_IN_INT ? 2 : 1;
+    case R_CLKIN: {
+        int k;
+        for (k = 0; k < 4; k++)
+            if (CLKIN_SET[k] == proj.set.clk_in)
+                return k;
+        return 2;                                       /* BOTH */
+    }
     case R_FREEPLAY: return ui.freeplay[r.a];
     case R_SREP: return ui.song_sel < song()->len ? song()->bar[ui.song_sel].mute >> 5 : 0;
     case R_BATT: return plat_battery() < 0 ? 5 : plat_battery();
@@ -449,7 +456,7 @@ static void pref_set(pref_t r, int v)
     case R_CCOUT: proj.set.cc_out = (uint8_t)v; project_apply_cc(); break;
     case R_MIXCH: proj.set.mix_ch = (uint8_t)(v ? v : 17); project_apply_cc(); break;
     case R_CLKIN:
-        proj.set.clk_in = (uint8_t)(!v ? CLK_IN_TRS : v == 2 ? CLK_IN_INT : CLK_IN_USB);
+        proj.set.clk_in = CLKIN_SET[v & 3];
         engine_clock_in(proj.set.clk_in);
         break;
     case R_FREEPLAY:

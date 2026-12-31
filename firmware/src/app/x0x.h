@@ -46,7 +46,8 @@ typedef struct {
     uint8_t cc_out;                      /* CC OUT: 0 OFF, 1 KNOBS, 2 ALL (CC_OUT_*). Older projects: 0, off */
     uint8_t mix_ch;                      /* MIX MIDI CH: 0 = its default (1), 1-16, 17 = OFF */
     uint8_t clk_in;                      /* CLOCK IN: the clock and Start / Stop / Continue followed from
-                                          * 0 USB, 1 TRS, 2 neither (INT: X0X runs its own). Older projects: 0 */
+                                          * 0 both, 1 USB, 2 TRS, 3 neither (INT: X0X runs its own). Older
+                                          * projects: 0, both (as before CLOCK IN) */
 } settings_t;
 
 /* the song and the motion lanes: one blob, split across OBJ_SONG and OBJ_MOTION */
