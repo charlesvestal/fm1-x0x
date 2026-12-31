@@ -227,6 +227,8 @@ void engine_out_loud(int on)
 static volatile int usb_full;
 static float vol_after = -1.0f;
 void engine_usb_full(int on) { usb_full = on; }
+static volatile uint8_t clk_in;                      /* CLK_IN_*: the one source whose clock and transport count */
+void engine_clock_in(int src) { clk_in = (uint8_t)src; }
 
 void engine_volume(int32_t *out_lr, uint32_t n)
 {
@@ -721,6 +723,8 @@ static void midi_in(uint32_t pkt)
     uint8_t st = (uint8_t)(pkt >> 8), d1 = (uint8_t)(pkt >> 16) & 0x7F, d2 = (uint8_t)(pkt >> 24) & 0x7F;
     uint8_t ch = st & 0x0F, ty = st & 0xF0;
     int k, v;
+    if (st >= 0xF8u && (clk_in == CLK_IN_INT || (pkt >> 4 & 15u) != (clk_in == CLK_IN_TRS ? 1u : 0u)))
+        return;                                         /* CLOCK IN: another source's clock and transport */
     switch (st) {
     case 0xF8: seq_ext_clock(&seq); return;
     case 0xFA: seq_start(&seq); return;

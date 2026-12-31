@@ -68,6 +68,7 @@ const char *engine_voice_name(int target, int voice);
 /* main loop -> ISR */
 void engine_set(int target, int voice, int i, int value);   /* queued; the sound_t mirror is the caller's */
 void engine_out_loud(int on);          /* 1: the output at the codec's full scale (6 dB hotter than Felucca's) */
+void engine_clock_in(int src);         /* where the clock and transport come from: CLK_IN_USB, _TRS, _INT */
 void engine_usb_full(int on);          /* 1: engine_render at full level, engine_volume the MASTER knob after */
 void engine_volume(int32_t *out_lr, uint32_t n);   /* ISR, after engine_render (and the USB tap) */
 void engine_apply_sound(const sound_t *s);                  /* queue every value (load, init) */
@@ -91,6 +92,7 @@ void engine_master_format(int i, char *buf);                /* a master pot in i
 /* MIDI CC (the fixed map: docs/MANUAL.md section 16). A role is a part (PART_*), its CCs on its own channel,
  * or CC_ROLE_MIX: the mixer, the FX and the master, on MIX MIDI CH */
 enum { CC_OUT_OFF, CC_OUT_KNOBS, CC_OUT_ALL };
+enum { CLK_IN_USB, CLK_IN_TRS, CLK_IN_INT };  /* GLO > CLOCK IN (proj.set.clk_in); a packet's cable: 0 USB, 1 TRS */
 #define CC_ROLE_MIX NPARTS
 void engine_cc_config(int mode, int mix_ch);               /* CC OUT; MIX MIDI CH 0-15, SEQ_CH_OFF = none */
 int engine_cc_chan(int role);                               /* the role's channel 0-15, SEQ_CH_OFF = none */
