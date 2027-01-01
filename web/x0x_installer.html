@@ -98,6 +98,7 @@ const TEXT = {
     stockok: "M-VAVE の FM-1 ファームウェア（{V}）です。ボタンを押してください。",
     stockbad: "これは M-VAVE の FM-1 V15 / V16 のファイルではありません。上のリンクのファイルを選んでください。",
     stockhead: "何も書き込まれていません。FM-1 は、すでに入っているブートローダーと同じバージョンしか受け付けません。もう一方のファイル（V15 または V16）を選んで、もう一度ボタンを押してください。",
+    notstarted: "何も書き込まれていません。FM-1 が更新を開始しませんでした。M-UPGRADE など MIDI を使う他のアプリを閉じ、FM-1 の電源を入れ直してから、もう一度ボタンを押してください。",
     stockdone: "完了。FM-1 は純正ファームウェアで起動しました。",
     nomidi: "このブラウザでは使えません。Chrome か Edge で開いてください。", loadfail: "読み込めませんでした: ",
     start: "開始します", verify: "確認中", loader: "書き込みモードに切り替え中", write: "書き込み中",
@@ -138,6 +139,7 @@ const TEXT = {
     stockok: "That is M-VAVE's FM-1 {V}. Press the button to install it.",
     stockbad: "That is not M-VAVE's FM-1 V15 or V16 file. Choose a file from the links above.",
     stockhead: "Nothing was written. The FM-1 takes only the version whose bootloader it already has: choose the other file (V15 or V16) and press the button again.",
+    notstarted: "Nothing was written. The FM-1 did not start the update. Close M-UPGRADE and other apps that use MIDI, turn the FM-1 off and on, and press the button again.",
     stockdone: "Done. The FM-1 has restarted with its original firmware.",
     nomidi: "This browser cannot do it. Open the page in Chrome or Edge.", loadfail: "Could not load: ",
     start: "Starting", verify: "Verifying", loader: "Switching to update mode", write: "Writing",
@@ -172,7 +174,7 @@ $("lang").addEventListener("click", () => { lang = lang === "ja" ? "en" : "ja"; 
 applyLang();
 /* the step in words in a status region (polite), a failure in an alert; progress at most every 2 s or 10 percent */
 const FAILS = new Set(["nomidi", "loadfail", "stopped", "error", "denied", "notfound", "model", "lost", "noloader", "noreturn",
-                       "mismatch", "badpkg", "stockbad", "stockhead"]);
+                       "mismatch", "badpkg", "stockbad", "stockhead", "notstarted"]);
 function show(txt, fail) {
   $(fail ? "status" : "alert").textContent = "";
   $(fail ? "alert" : "status").textContent = txt;

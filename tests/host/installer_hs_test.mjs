@@ -63,5 +63,24 @@ for (const [what, answer, want, asksFull, jedec] of cases) {
 check("HS_FULL is 00 59 11, length 1, body 01, checksum FE",
       same(HS_FULL, [0xF0, ...pack7([0, 0x59, 0x11, 1, 0, 0, 1, 0xFE]), 0xF7]) &&
       same(unpack7(HS_FULL.slice(1, -1)).slice(0, 8), [0, 0x59, 0x11, 1, 0, 0, 1, 0xFE]));
+// an FM-1 that never starts the update (#64) or stops after reading part of the package (another head)
+const readReq = (addr, len) => {
+  const b = [0, 0x59, 0x30, 8, 0, 0, 0, addr & 0xFF, addr >> 8 & 0xFF, 0, 0, len & 0xFF, len >> 8, 0];
+  return [0xF0, ...pack7([...b, ~b.slice(6).reduce((x, v) => x + v, 0) & 0xFF]), 0xF7];
+};
+async function step1(reads) {
+  const a = access(before("FM-1_987010100"));
+  const input = a.inputs.get(1), send = a.output.send;
+  a.output.send = function (b) {
+    send.call(this, b);
+    if (reads && same(Array.from(b), [0xF0, 0x22, 0x24, 0x35, 0x7F, 0xF7]))
+      setTimeout(() => input.onmidimessage({ data: readReq(0, 512) }), 5);
+  };
+  try { await new Updater(a).install(new Uint8Array(1024), "FM-1_016"); } catch (e) { return e.code; }
+  return null;
+}
+const [none, some] = await Promise.all([step1(false), step1(true)]);
+check("the device reads nothing: error code 'notstarted'", none === "notstarted");
+check("the device stops after a read: error code 'stopped'", some === "stopped");
 if (bad) { console.log(`${bad} FAILED`); process.exit(1); }
 console.log("installer handshake tests passed");

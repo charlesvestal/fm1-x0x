@@ -17,8 +17,8 @@ const MAXDATA = 512;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const IS_OTA = (id) => /^ota-/i.test(id.model);
 
-// errors carry a code the pages translate: notfound, model, stopped, noloader, lost, noreturn,
-// mismatch (detail: the identity the device reports), badreq
+// errors carry a code the pages translate: notfound, model, notstarted (the device read nothing of the
+// package), stopped, noloader, lost, noreturn, mismatch (detail: the identity the device reports), badreq
 function fail(code, msg, detail = "") { const e = new Error(msg); e.code = code; e.detail = detail; return e; }
 
 export function pack7(data) {
@@ -200,7 +200,7 @@ export class Updater {
     await sleep(2000);
     const s1 = await this.serve(dev.link, image, 0xE0000000, 8000, (n) => step("verify", n));
     dev.link.close();
-    if (!s1.finished) throw Object.assign(fail(s1.lost ? "lost" : "stopped", `the device ${s1.lost ? "was disconnected" : "stopped"} after ${s1.served} requests: nothing was written`), { step: 1 });
+    if (!s1.finished) throw Object.assign(fail(s1.lost ? "lost" : s1.served ? "stopped" : "notstarted", `the device ${s1.lost ? "was disconnected" : "stopped"} after ${s1.served} requests: nothing was written`), { step: 1 });
     step("loader");
     await sleep(3000);
     const ota = await this.waitFor(IS_OTA, 30000);
