@@ -1,0 +1,108 @@
+# GLO > CLOCK IN (the first row; TRS, USB, BOTH, INT): the clock and Start / Stop / Continue follow its
+# sources. BOTH (the default) takes either; USB ignores the TRS jack's; TRS ignores USB's; INT ignores
+# both, and X0X runs on its own.
+wait 300
+tapkey b0
+tapkey w0
+tapkey w8
+expect clkinset 0
+# BOTH: the jack's start and clock, and USB's
+trsmidi FA 00 00
+trsmidi F8 00 00
+wait 18
+trsmidi F8 00 00
+wait 18
+expect playing 1
+trsmidi FC 00 00
+wait 700
+expect playing 0
+midi FA 00 00
+midi F8 00 00
+wait 18
+midi F8 00 00
+wait 18
+expect playing 1
+midi FC 00 00
+wait 700
+expect playing 0
+# USB: the TRS jack's start and clock do nothing, USB's do
+tap GLO
+turn ALGO -1
+tap GLO
+wait 100
+expect clkinset 1
+trsmidi FA 00 00
+trsmidi F8 00 00
+wait 18
+trsmidi F8 00 00
+wait 18
+expect playing 0
+midi FA 00 00
+midi F8 00 00
+wait 18
+midi F8 00 00
+wait 18
+expect playing 1
+midi FC 00 00
+wait 700
+expect playing 0
+# TRS: USB's start does nothing, the jack's starts and stops it
+tap GLO
+turn ALGO -1
+tap GLO
+wait 100
+expect clkinset 2
+midi FA 00 00
+midi F8 00 00
+wait 18
+midi F8 00 00
+wait 18
+expect playing 0
+trsmidi FA 00 00
+trsmidi F8 00 00
+wait 18
+trsmidi F8 00 00
+wait 18
+expect playing 1
+midi FC 00 00
+wait 50
+expect playing 1
+trsmidi FC 00 00
+wait 700
+expect playing 0
+# INT: neither starts it, and PLAY runs on X0X's own tempo while a clock comes in
+tap GLO
+turn ALGO 3
+tap GLO
+wait 100
+expect clkinset 3
+midi FA 00 00
+trsmidi FA 00 00
+wait 100
+expect playing 0
+tap PLAY
+midi F8 00 00
+trsmidi F8 00 00
+midi FC 00 00
+trsmidi FC 00 00
+wait 100
+expect playing 1
+tap PLAY
+wait 100
+expect playing 0
+# saved (the autosave), loaded at power-on
+wait 5000
+reboot
+wait 600
+expect clkinset 3
+# a project saved before CLOCK IN: it loads as BOTH, and the jack's clock still runs it
+settrunc 34
+reboot
+wait 600
+expect clkinset 0
+trsmidi FA 00 00
+trsmidi F8 00 00
+wait 18
+trsmidi F8 00 00
+wait 18
+expect playing 1

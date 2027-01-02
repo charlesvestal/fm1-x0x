@@ -3,7 +3,7 @@
 # is lost. The computer here takes 300 packets a second (a slow host).
 wait 300
 tap GLO
-turn SELECT 1
+turn SELECT 2
 turn ALGO 1
 turn SELECT 6
 turn ALGO 2

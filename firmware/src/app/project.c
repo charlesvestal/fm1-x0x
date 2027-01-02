@@ -578,6 +578,7 @@ void project_apply_io(void)
     }
     engine_out_loud(proj.set.out_loud);
     engine_usb_full(proj.set.usb_full);
+    engine_clock_in(proj.set.clk_in <= CLK_IN_INT ? proj.set.clk_in : CLK_IN_BOTH);
     project_apply_cc();
 }
 

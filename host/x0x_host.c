@@ -961,6 +961,8 @@ static int expect(const char *what, const char *val)
         got = cc_last[(c - 1) & 15][n & 127];
     } else if (!strcmp(what, "ccoutset"))          /* GLO's CC OUT: 0 OFF, 1 KNOBS, 2 ALL */
         got = proj.set.cc_out;
+    else if (!strcmp(what, "clkinset"))            /* GLO's CLOCK IN as saved: 0 BOTH, 1 USB, 2 TRS, 3 INT */
+        got = proj.set.clk_in;
     else if (!strcmp(what, "mixchset"))            /* MIX MIDI CH as saved: 0 the default (1), 1-16, 17 OFF */
         got = proj.set.mix_ch;
     else if (!strcmp(what, "store_writes"))
@@ -1195,9 +1197,9 @@ int main(int argc, char **argv)
                                                        * the last ones were added saved them */
             if (store_len[OBJ_SET] > atoi(a))
                 store_len[OBJ_SET] = atoi(a);
-        } else if (!strcmp(cmd, "midi")) {
+        } else if (!strcmp(cmd, "midi") || !strcmp(cmd, "trsmidi")) {   /* trsmidi: from the TRS jack (cable 1) */
             uint32_t s = (uint32_t)strtoul(a, 0, 16), d1 = (uint32_t)strtoul(b, 0, 16), d2 = (uint32_t)strtoul(c, 0, 16);
-            uint32_t cin = s >= 0xF0 ? 0x0F : s >> 4;
+            uint32_t cin = (s >= 0xF0 ? 0x0F : s >> 4) | (cmd[0] == 't' ? 0x10u : 0u);
             min_q[mi_w++ % MQ] = cin | s << 8 | d1 << 16 | d2 << 24;
         } else if (!strcmp(cmd, "wav")) {
             snprintf(out, sizeof out, "%s/%s", dir, a);

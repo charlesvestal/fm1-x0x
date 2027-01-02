@@ -183,7 +183,7 @@ static void warn(const char *a, const char *b) { say_as(a, b, ANN_NOW | ANN_KEEP
 enum { R_NONE, R_ENG, R_SWING, R_DLEN, R_DRATE, R_BLEN, R_BRATE, R_BDIR, R_BTRANS, R_GEN, R_BRKSET,
        R_BRKSLOT, R_TEMPO, R_ACCENT, R_CLKOUT, R_NOTEOUT, R_PALETTE, R_KEYLED, R_KEYSOUND, R_AUTOSAVE, R_ACT, R_SBAR, R_SPAT,
        R_SLEN, R_STALLS, R_HDR, R_TAPE, R_MIDICH, R_OUTLOUD, R_SREP, R_BATT, R_USBFULL, R_FREEPLAY, R_CORES, R_CCOUT,
-       R_MIXCH };   /* R_TAPE: FX's one-knob TAPE (DIGI .. worn tape) */          /* R_HDR: a list's section header (a = its group), never selected */
+       R_MIXCH, R_CLKIN };   /* R_TAPE: FX's one-knob TAPE (DIGI .. worn tape) */          /* R_HDR: a list's section header (a = its group), never selected */
 typedef struct { uint8_t kind, a, b, c; } pref_t;
 #define PR(k, a, b, c) ((pref_t){(k), (a), (b), (c)})
 #define NONE PR(R_NONE, 0, 0, 0)
@@ -234,6 +234,9 @@ static const x0x_param_t CORES_P = {"2ND CORE", 1, 0, CORES_N};   /* proj.set.on
 static const char *const CCOUT_N[] = {"OFF", "KNOBS", "ALL"};
 static const x0x_param_t CCOUT_P = {"CC OUT", 2, 0, CCOUT_N};       /* proj.set.cc_out: CC_OUT_* */
 static const x0x_param_t MIXCH_P = {"MIX MIDI CH", 16, 1, 0};       /* 0 = OFF, 1-16 */
+static const char *const CLKIN_N[] = {"TRS", "USB", "BOTH", "INT"};   /* the list's order; proj.set.clk_in: CLK_IN_* */
+static const uint8_t CLKIN_SET[] = {CLK_IN_TRS, CLK_IN_USB, CLK_IN_BOTH, CLK_IN_INT};   /* a row's value -> CLK_IN_* */
+static const x0x_param_t CLKIN_P = {"CLOCK IN", 3, 2, CLKIN_N};
 static const x0x_param_t FREEPLAY_P = {"FREE PLAY", 1, 0, ONOFF_N};
 static const x0x_param_t SREP_P = {"REPEAT", 7, 0, 0};    /* the bar plays 1-8 times */
 static const char *const BATT_N[] = {"EMPTY", "1/3", "2/3", "FULL", "USB POWER", "..."};
@@ -302,6 +305,7 @@ static const x0x_param_t *pref_desc(pref_t r)
     case R_CORES: return &CORES_P;
     case R_CCOUT: return &CCOUT_P;
     case R_MIXCH: return &MIXCH_P;
+    case R_CLKIN: return &CLKIN_P;
     case R_FREEPLAY: return &FREEPLAY_P;
     case R_SREP: return &SREP_P;
     case R_BATT: return &BATT_P;
@@ -362,6 +366,13 @@ static int pref_get(pref_t r)
     case R_CORES: return proj.set.one_core;
     case R_CCOUT: return proj.set.cc_out <= CC_OUT_ALL ? proj.set.cc_out : CC_OUT_OFF;
     case R_MIXCH: return !proj.set.mix_ch ? 1 : proj.set.mix_ch > 16 ? 0 : proj.set.mix_ch;
+    case R_CLKIN: {
+        int k;
+        for (k = 0; k < 4; k++)
+            if (CLKIN_SET[k] == proj.set.clk_in)
+                return k;
+        return 2;                                       /* BOTH */
+    }
     case R_FREEPLAY: return ui.freeplay[r.a];
     case R_SREP: return ui.song_sel < song()->len ? song()->bar[ui.song_sel].mute >> 5 : 0;
     case R_BATT: return plat_battery() < 0 ? 5 : plat_battery();
@@ -444,6 +455,10 @@ static void pref_set(pref_t r, int v)
         break;
     case R_CCOUT: proj.set.cc_out = (uint8_t)v; project_apply_cc(); break;
     case R_MIXCH: proj.set.mix_ch = (uint8_t)(v ? v : 17); project_apply_cc(); break;
+    case R_CLKIN:
+        proj.set.clk_in = CLKIN_SET[v & 3];
+        engine_clock_in(proj.set.clk_in);
+        break;
     case R_FREEPLAY:
         ui.freeplay[r.a] = (uint8_t)v;
         if (!v && kbd_held_note[r.a]) {                /* a key still down: let it go */
@@ -1015,6 +1030,7 @@ static void open_global(void)
 {
     ui.list_n = 0;
     list_rows[ui.list_n++] = PR(R_HDR, GR_MIDI, 0, 0);
+    list_add(PR(R_CLKIN, 0, 0, 0));
     list_add(PR(R_CLKOUT, 0, 0, 0));
     list_add(PR(R_NOTEOUT, 0, 0, 0));
     for (int p = 0; p < NPARTS; p++)
