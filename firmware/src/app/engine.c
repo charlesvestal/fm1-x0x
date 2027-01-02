@@ -724,19 +724,37 @@ static uint8_t brk_held POOL;          /* the break's slices held from MIDI (bit
 int engine_midi_held(int b) { return bass_held[b]; }
 
 /* the notes that came in, for the main loop to record (ui.c note_in_drain), with the step they fell on: by
- * the time the main loop looks, the next one may play. Full, the newest is dropped */
+ * the time the main loop looks, the next one may play. A note often comes with the clock (or the Start) that
+ * plays its step, in one block: it gets its step once the sequencer has moved (note_in_stamp), and only then
+ * may the main loop have it. Full, the newest is dropped */
 #define NOTE_INQ 32u
 static volatile uint32_t note_inq[NOTE_INQ] POOL;
 static volatile uint8_t note_in_w POOL, note_in_r POOL;
+static uint8_t note_in_p POOL;         /* ISR: as note_in_w, the notes not stamped yet with them */
 static void note_in_put(int part, int note, int vel, int legato)
 {
-    uint8_t w = note_in_w;
+    uint8_t w = note_in_p;
+    int c = seq_cue_of(&seq, part);                     /* stopped, a PC just before it: the pattern it chose */
     if ((uint8_t)(w - note_in_r) >= NOTE_INQ)
         return;
-    note_inq[w % NOTE_INQ] = (uint32_t)part | (uint32_t)note << 3 | (uint32_t)vel << 10 | (eng_step[part] & 63u) << 17 |
-                             (seq.ppat[part] & 31u) << 23 | (seq.playing ? 1u << 28 : 0u) | (legato ? 1u << 29 : 0u);
+    note_inq[w % NOTE_INQ] = (uint32_t)part | (uint32_t)note << 3 | (uint32_t)vel << 10 |
+                             ((uint32_t)(c >= 0 ? c : seq.ppat[part]) & 31u) << 23 | (legato ? 1u << 29 : 0u);
+    note_in_p = (uint8_t)(w + 1u);
+}
+/* after the sequencer's move: playing, the block's notes are on the step and in the pattern that play now;
+ * stopped, they keep the pattern they came in on (a PC right behind one is not for it) */
+static void note_in_stamp(void)
+{
+    uint8_t w = note_in_w;
+    if (w == note_in_p)
+        return;
+    for (; w != note_in_p; w++)
+        if (seq.playing) {
+            uint32_t e = note_inq[w % NOTE_INQ], part = e & 7u;
+            note_inq[w % NOTE_INQ] = (e & ~(31u << 23)) | (eng_step[part] & 63u) << 17 | (seq.ppat[part] & 31u) << 23 | 1u << 28;
+        }
     __asm__ volatile("" ::: "memory");
-    note_in_w = (uint8_t)(w + 1u);
+    note_in_w = w;
 }
 int engine_note_take(uint32_t *n)
 {
@@ -1071,6 +1089,7 @@ void engine_render(int32_t *out_lr, uint32_t n)
             motion_tick(&mot, n);
         fxbus_set_bpm(&fx, seq_tempo_steady(&seq));   /* (an external clock's, held steady: #51) */
         seq_advance(&seq, 0, &SINK);
+        note_in_stamp();
         PROF_ADD(7, pt);
     }
     while (done < n) {

@@ -2118,7 +2118,8 @@ static void bass_rec_step(int b, bpart_t *bp, int n, int acc, int legato)
 }
 
 /* the notes that came in over MIDI, with REC on: recorded as the keys are (the engine has played them). Every
- * part on its own channel, whatever part is on screen; stopped, only the 303 on screen, step by step. On
+ * part on its own channel, whatever part is on screen; stopped, only the 303 on screen (its own screens, no
+ * list over them), step by step. On
  * SONG, REC writes the song: the patterns are left alone. The break has no notes to record. A drum's velocity is only
  * its level, so it writes no accent (that would raise the whole step); ENV held does, as with the keys */
 static void note_in_drain(void)
@@ -2129,7 +2130,6 @@ static void note_in_drain(void)
         pattern_t *pt = &proj.pat[NI_PAT(e)];
         if (!ui.rec || ui.view == V_SONG || perf_testing())
             continue;
-        ui.act_t = plat_ms();                         /* (stopped: an undo step once it is quiet) */
         if (part < NKIT) {
             if (!NI_PLAYING(e) || !seq.playing)
                 continue;
@@ -2147,8 +2147,10 @@ static void note_in_drain(void)
                 n -= 12;
             if (NI_PLAYING(e) && seq.playing)
                 bass_rec(b, &pt->bass[b], s, n, acc, NI_LEGATO(e), held + 1);
-            else if (!seq.playing && ui.part == part)
+            else if (!seq.playing && ui.part == part && part_view() && ui.overlay == O_NONE) {
+                ui.act_t = plat_ms();                 /* (an undo step once it is quiet) */
                 bass_rec_step(b, &pt->bass[b], n, acc, NI_LEGATO(e));   /* (a Program Change may have switched since) */
+            }
         }
     }
 }
