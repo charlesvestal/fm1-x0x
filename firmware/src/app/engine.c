@@ -685,25 +685,76 @@ int engine_cc_take(uint32_t *pkt)
     return 1;
 }
 
+/* ------------------------------------------------------- Program Change in --- */
+/* PC IN CH (GLO): Program Change n on that channel plays pattern n+1, so X0X follows another box's pattern
+ * changes (a drum machine sending one as it changes pattern). PCs from NPAT up have no pattern: they change
+ * nothing, as PCs on other channels do. */
+static volatile uint8_t pc_ch1 POOL;   /* PC IN CH + 1; 0 = OFF */
+static volatile uint8_t pc_pat POOL, pc_seen POOL;   /* the pattern the last followed PC cued, and how many were (UI) */
+static uint8_t pc_taken POOL;
+static const pattern_t *pc_pats POOL;   /* the project's patterns: a PC's number is one of theirs */
+void engine_pc_config(int ch) { pc_ch1 = (uint8_t)(ch >= 0 && ch < 16 ? ch + 1 : 0); }
+int engine_pc_take(int *pattern)
+{
+    uint8_t n = pc_seen;
+    if (n == pc_taken)
+        return 0;
+    pc_taken = n;
+    *pattern = pc_pat;
+    return 1;
+}
+/* A PC that names a pattern: every part cues it for the 909's next bar (at once when stopped) and a chain
+ * ends, as turning PRESETS on HOME does. A TR-8S, playing, sends its PC as it switches, 24-35 ms before the new
+ * pattern's first note (measured): one or two clocks before the bar line, so the cue plays on that line (seq_test.c
+ * test_ext_cue_last_tick). Stopped, it sends it on the pick. ISR: flag writes only */
+static void pc_in(int pc)
+{
+    if (pc >= NPAT || seq_song_playing(&seq) ||       /* a song playing decides itself; the PERF test's */
+        seq.pat != pc_pats)                           /* own three patterns are not the project's */
+        return;
+    seq_chain(&seq, 0, 0);
+    seq_cue(&seq, pc);
+    pc_pat = (uint8_t)pc;
+    pc_seen++;
+}
+
 /* ---------------------------------------------------------------- MIDI in --- */
 static volatile uint8_t bass_held[NBASS];   /* note held from MIDI, for legato = slide */
 static uint8_t brk_held POOL;          /* the break's slices held from MIDI (bit: key) */
 int engine_midi_held(int b) { return bass_held[b]; }
 
 /* the notes that came in, for the main loop to record (ui.c note_in_drain), with the step they fell on: by
- * the time the main loop looks, the next one may play. Full, the newest is dropped */
+ * the time the main loop looks, the next one may play. A note often comes with the clock (or the Start) that
+ * plays its step, in one block: it gets its step once the sequencer has moved (note_in_stamp), and only then
+ * may the main loop have it. Full, the newest is dropped */
 #define NOTE_INQ 32u
 static volatile uint32_t note_inq[NOTE_INQ] POOL;
 static volatile uint8_t note_in_w POOL, note_in_r POOL;
+static uint8_t note_in_p POOL;         /* ISR: as note_in_w, the notes not stamped yet with them */
 static void note_in_put(int part, int note, int vel, int legato)
 {
-    uint8_t w = note_in_w;
+    uint8_t w = note_in_p;
+    int c = seq_cue_of(&seq, part);                     /* stopped, a PC just before it: the pattern it chose */
     if ((uint8_t)(w - note_in_r) >= NOTE_INQ)
         return;
-    note_inq[w % NOTE_INQ] = (uint32_t)part | (uint32_t)note << 3 | (uint32_t)vel << 10 | (eng_step[part] & 63u) << 17 |
-                             (seq.ppat[part] & 31u) << 23 | (seq.playing ? 1u << 28 : 0u) | (legato ? 1u << 29 : 0u);
+    note_inq[w % NOTE_INQ] = (uint32_t)part | (uint32_t)note << 3 | (uint32_t)vel << 10 |
+                             ((uint32_t)(c >= 0 ? c : seq.ppat[part]) & 31u) << 23 | (legato ? 1u << 29 : 0u);
+    note_in_p = (uint8_t)(w + 1u);
+}
+/* after the sequencer's move: playing, the block's notes are on the step and in the pattern that play now;
+ * stopped, they keep the pattern they came in on (a PC right behind one is not for it) */
+static void note_in_stamp(void)
+{
+    uint8_t w = note_in_w;
+    if (w == note_in_p)
+        return;
+    for (; w != note_in_p; w++)
+        if (seq.playing) {
+            uint32_t e = note_inq[w % NOTE_INQ], part = e & 7u;
+            note_inq[w % NOTE_INQ] = (e & ~(31u << 23)) | (eng_step[part] & 63u) << 17 | (seq.ppat[part] & 31u) << 23 | 1u << 28;
+        }
     __asm__ volatile("" ::: "memory");
-    note_in_w = (uint8_t)(w + 1u);
+    note_in_w = w;
 }
 int engine_note_take(uint32_t *n)
 {
@@ -727,6 +778,11 @@ static void midi_in(uint32_t pkt)
     case 0xFB: seq_continue(&seq); return;
     case 0xFC: seq_stop(&seq); return;
     default: break;
+    }
+    if (ty == 0xC0) {
+        if (pc_ch1 == ch + 1u)
+            pc_in(d1);
+        return;
     }
     if (ty == 0xB0) {
         if (d1 == 120 || d1 == 123) {                   /* all sound / notes off: the part's MIDI-held notes */
@@ -1033,6 +1089,7 @@ void engine_render(int32_t *out_lr, uint32_t n)
             motion_tick(&mot, n);
         fxbus_set_bpm(&fx, seq_tempo_steady(&seq));   /* (an external clock's, held steady: #51) */
         seq_advance(&seq, 0, &SINK);
+        note_in_stamp();
         PROF_ADD(7, pt);
     }
     while (done < n) {
@@ -1243,6 +1300,7 @@ void engine_init(pattern_t *patterns, song_t *song, lane_t *lanes, const sound_t
     fxbus_init(&fx, dly_buf, DLY_LEN);
     master_init(&mst);
     seq_init(&seq, patterns);
+    pc_pats = patterns;
     seq.song = song;
     motion_init(&mot, lanes);
     mot.base = mot_base;

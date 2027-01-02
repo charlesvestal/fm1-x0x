@@ -1,0 +1,64 @@
+# Program Change in while MIDI notes are recorded: each note stays in the pattern it was played in. 125 BPM: a step
+# every 120 ms; step 2 starts 40 ms after PLAY's tap (as midinotes.x0x), the next bar 1840 ms after it.
+wait 300
+tap GLO
+turn SELECT 9
+turn ALGO 10
+expect pcch 10
+tap HOME
+tap HOME
+expect view 0
+# playing: a kick on step 1 of P1, PC 1 (P2), a 303 A note held from step 15 over the bar line, an 808 kick in P2
+tap REC
+tap PLAY
+wait 10
+midi 99 24 50
+wait 300
+midi C9 01 00
+wait 1320
+expect cue 2
+midi 91 30 40
+wait 270
+expect pattern 2
+midi 9A 24 50
+wait 200
+expect hit0.0.0 0
+expect hit1.0.0 1
+# the held note ended at the change: no ties in P2
+expect gate0.0 0
+expect gate0.1 0
+expect gate0.15 0
+midi 81 30 00
+tap PLAY
+wait 600
+expect playing 0
+midi C9 00 00
+wait 100
+expect pattern 1
+expect hit0.0.0 1
+expect hit1.0.0 0
+expect gate0.14 1
+expect note0.14 48
+expect gate0.15 2
+expect gate0.0 0
+# stopped, step by step: a note with a PC right behind it is written where it was played, the next one in P2
+turn ALGO 2
+tap SEQ
+tap REC
+tap REC
+midi 91 3C 40
+midi 81 3C 00
+midi C9 01 00
+wait 50
+expect pattern 2
+expect gate0.0 0
+midi 91 3E 40
+midi 81 3E 00
+wait 50
+expect gate0.1 1
+expect note0.1 62
+midi C9 00 00
+wait 100
+expect gate0.0 1
+expect note0.0 60
+expect gate0.1 0

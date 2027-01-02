@@ -1,0 +1,77 @@
+# Recording MIDI notes (midinotes.x0x), where they meet the clock, the screen and undo.
+wait 300
+# a sequencer sends its clock and its notes together: each note is written on the step its clock starts, the first
+# one with Start too. 125 BPM: 20 ms a clock, 6 a step
+tap REC
+clocks 2 20
+midi FA 00 00
+midi F8 00 00
+midi 99 24 50
+wait 20
+clocks 5 20
+midi F8 00 00
+midi 99 26 50
+wait 20
+clocks 5 20
+midi F8 00 00
+midi 99 2A 50
+wait 20
+clocks 5 20
+midi F8 00 00
+midi 91 30 40
+wait 20
+midi 81 30 00
+clocks 2 20
+expect hit0.0.0 1
+expect hit0.1.1 1
+expect hit0.7.2 1
+expect gate0.3 1
+expect hit0.1.0 0
+expect hit0.7.1 0
+expect gate0.2 0
+midi FC 00 00
+wait 1000
+expect playing 0
+# stopped, a drum is only heard: a drum machine that keeps playing does not hold undo back, two edits are two steps
+tapkey b0
+tapkey w8
+wait 200
+midi 99 31 50
+wait 200
+midi 99 31 50
+wait 200
+midi 99 31 50
+wait 200
+midi 99 31 50
+wait 200
+midi 99 31 50
+tapkey w10
+expect hit0.0.10 1
+wait 900
+press HOME
+tap REC
+release HOME
+wait 100
+expect hit0.0.10 0
+expect hit0.0.8 1
+# stopped, a 303 takes notes only while it is on screen: not on HOME, nor under the GLO list
+turn ALGO 2
+tap HOME
+expect view 0
+midi 91 3C 40
+midi 81 3C 00
+wait 50
+expect gate0.0 0
+tap GLO
+midi 91 3C 40
+midi 81 3C 00
+wait 50
+expect gate0.0 0
+expect gate0.1 0
+tap GLO
+tap SEQ
+midi 91 3C 40
+midi 81 3C 00
+wait 50
+expect gate0.0 1
+expect note0.0 60

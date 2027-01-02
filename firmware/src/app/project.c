@@ -30,6 +30,7 @@ static const uint8_t STREAM_OBJ[] = {OBJ_PAT0, OBJ_PAT1, OBJ_SONG, OBJ_MOTION};
 #define RAW_LEN (sizeof(project_t) - RAW_OFF)   /* the patterns and the arrangement, contiguous */
 typedef char raw_fits[(RAW_LEN < 0xFFFFu) ? 1 : -1];
 typedef char raw_contiguous[(__builtin_offsetof(project_t, arr) == RAW_OFF + sizeof proj.pat) ? 1 : -1];
+typedef char settings_size[(sizeof(settings_t) == 32u) ? 1 : -1];   /* PC IN CH took the padding: the size is kept */
 
 static void arrange_defaults(void);
 static uint32_t packed_len;             /* the last save's (or load's) packed stream, bytes */
@@ -127,7 +128,8 @@ static int load_obj(uint32_t obj, void *dst, uint32_t len)
 }
 
 /* the settings may have grown since they were saved: a shorter payload of this format loads into
- * the front of dst, and the rest keeps what dst held (zeros: the new settings' defaults) */
+ * the front of dst, and the settings added since (the MIDI channels and on) are 0, their defaults,
+ * not what the project before it had (a restore) */
 static int load_settings(settings_t *dst)
 {
     int n = plat_store_load(OBJ_SET, io_buf, sizeof io_buf);
@@ -136,6 +138,8 @@ static int load_settings(settings_t *dst)
         return -1;
     for (i = 0; i + 4u < (uint32_t)n; i++)
         ((uint8_t *)dst)[i] = io_buf[4u + i];
+    for (i = i > __builtin_offsetof(settings_t, midi_ch) ? i : __builtin_offsetof(settings_t, midi_ch); i < sizeof *dst; i++)
+        ((uint8_t *)dst)[i] = 0;
     if ((uint32_t)n == sizeof *dst + 4u) {           /* exactly what a save of these settings writes */
         stored_known[OBJ_SET] = 1;
         stored_hash[OBJ_SET] = hash_of(io_buf, (uint32_t)n);
@@ -579,6 +583,12 @@ void project_apply_io(void)
     engine_out_loud(proj.set.out_loud);
     engine_usb_full(proj.set.usb_full);
     project_apply_cc();
+    project_apply_pc();
+}
+
+void project_apply_pc(void)
+{
+    engine_pc_config(proj.set.pc_ch >= 1 && proj.set.pc_ch <= 16 ? proj.set.pc_ch - 1 : SEQ_CH_OFF);
 }
 
 void project_apply_cc(void)

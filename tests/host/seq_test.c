@@ -736,6 +736,27 @@ static void test_ext_cue_together(void)
     printf("  external clock: parts switching pattern with the 909 stay on its tick: checked\n");
 }
 
+/* A TR-8S sends its Program Change 24-35 ms before its bar line (one or two ticks): the cue plays on that line */
+static void test_ext_cue_last_tick(void)
+{
+    int before, t;
+    for (before = 1; before <= 6; before++) {
+        reset();
+        clock_ticks(2, 882);                                  /* 125 BPM */
+        seq_start(&S);
+        clock_ticks(96 - before + 1, 882);
+        seq_cue(&S, 1);
+        if (before > 1)
+            clock_ticks(before - 1, 882);
+        for (t = 0; t < NTRACKS; t++)
+            CHECK(S.ppat[t] == 0, "part %d: a cue %d ticks before the line waits for it", t, before);
+        clock_ticks(1, 882);
+        for (t = 0; t < NTRACKS; t++)
+            CHECK(S.ppat[t] == 1 && S.t[t].pos == 0, "part %d: a cue %d ticks before the line plays on it", t, before);
+    }
+    printf("  external clock: a cue 1 to 6 ticks before the bar line plays on it: checked\n");
+}
+
 /* fm1-x0x#51: a jittery external clock (USB MIDI's: +-1 ms a clock) moves the measured tempo clock by clock, but the
  * effects' tempo (seq_tempo_steady) holds still, and a real tempo change reaches it within two beats */
 static void test_ext_tempo_steady(void)
@@ -887,6 +908,7 @@ int main(void)
     test_song();
     test_ext_clock_and_midi_out();
     test_ext_cue_together();
+    test_ext_cue_last_tick();
     test_ext_tempo_steady();
     test_break_clock();
     test_transport_batch();

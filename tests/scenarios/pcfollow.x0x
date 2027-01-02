@@ -1,0 +1,190 @@
+# Program Change in: GLO > MIDI > PC IN CH (OFF by default). PC n on that channel cues pattern n+1 for the next
+# bar (at once when stopped), as PRESETS does; other channels, PCs past the last pattern, a song and the PERF
+# test's own patterns change nothing. Here a drum machine sends its pattern PCs on channel 10 and its kit PC
+# on channel 1.
+wait 300
+expect pcch 0
+# OFF: a PC changes nothing
+midi C9 02 00
+wait 100
+expect pattern 1
+expect cue 0
+# PC IN CH 10 (GLO: the row after MIX MIDI CH)
+tap GLO
+turn SELECT 9
+expect listsel 10
+listen
+turn ALGO 10
+wait 400
+said PC IN CH 10
+expect pcch 10
+shot pc01_glo_pc_in_ch.png
+tap HOME
+tap HOME
+expect view 0
+# wrong channel: the kit PC on channel 1
+midi C0 02 00
+wait 100
+expect pattern 1
+expect cue 0
+# past the last pattern: PC 32 and PC 127 change nothing
+midi C9 20 00
+wait 100
+midi C9 7F 00
+wait 100
+expect pattern 1
+expect cue 0
+expect pbank 0
+# stopped: at once, every part; PC 19 -> P20 takes HOME to the second bank, PC 31 -> P32, PC 0 -> P1
+midi C9 13 00
+wait 100
+expect pattern 20
+expect ppat2 20
+expect ppat4 20
+expect pbank 1
+midi C9 1F 00
+wait 100
+expect pattern 32
+midi C9 00 00
+wait 100
+expect pattern 1
+expect pbank 0
+midi C9 01 00
+wait 100
+expect pattern 2
+expect cue 0
+# playing: cued (HOME's box blinks), every part lands when the 909's bar ends (125 BPM: 1.92 s)
+tap PLAY
+wait 300
+midi C9 02 00
+wait 100
+expect cue 3
+expect pattern 2
+shot pc02_home_cue.png
+wait 1400
+expect pattern 2
+expect ppat3 2
+wait 250
+expect pattern 3
+expect ppat3 3
+expect ppat4 3
+expect cue 0
+tap PLAY
+wait 100
+# on a TR-8S's clock (125 BPM, 20 ms a tick) its PC comes 24-35 ms before its bar line, one or two ticks: the
+# pattern changes on that line, not a bar later. Stopped, PC 1 -> P2; then PC 2 -> P3 on the bar's last tick
+midi C9 01 00
+wait 100
+expect pattern 2
+clocks 2 20
+midi FA 00 00
+clocks 95 20
+expect playhead0 16
+midi C9 02 00
+clocks 1 20
+expect cue 3
+expect pattern 2
+clocks 1 20
+expect pattern 3
+expect ppat4 3
+expect playhead0 1
+expect cue 0
+# and two ticks before the next line: PC 1 -> P2
+clocks 93 20
+midi C9 01 00
+clocks 2 20
+expect pattern 3
+clocks 1 20
+expect pattern 2
+expect playhead0 1
+midi FC 00 00
+wait 1000
+expect playing 0
+midi C9 02 00
+wait 100
+expect pattern 3
+# it ends a chain: P1-P4 chained, PC 2 -> P3 in the first bar; the chain alone would play P2, then P4
+expect view 0
+key w0 down
+key w3 down
+wait 50
+key w3 up
+key w0 up
+wait 100
+expect pattern 1
+tap PLAY
+wait 300
+midi C9 02 00
+wait 1750
+expect pattern 3
+wait 1920
+expect pattern 3
+tap PLAY
+wait 100
+# the PERF test plays three patterns of its own: a PC during it changes nothing, and the test ends
+tap GLO
+turn SELECT 19
+expect listsel 24
+tap SEL
+expect view 7
+tap SEL
+turn SELECT 1
+tap SEL
+wait 300
+expect perftest 0
+expect patptr 0
+midi C9 13 00
+wait 100
+expect cue 0
+wait 5600
+midi C9 13 00
+wait 5000
+midi C9 02 00
+wait 100
+expect cue 0
+wait 6000
+expect perftest 3
+expect patptr 1
+expect pattern 3
+tap HOME
+# kept: SAVE, then power on again
+tap SAVE
+wait 1500
+reboot
+wait 300
+expect pcch 10
+midi C9 01 00
+wait 100
+expect pattern 2
+# the SONG screen with a song: the song decides, so a PC is ignored, stopped or playing
+tap HOME
+tap HOME
+expect view 6
+tapkey w0
+tapkey w0
+expect songlen 2
+midi C9 02 00
+wait 100
+expect pattern 2
+expect cue 0
+turn K1 -5
+tap PLAY
+expect songon 1
+wait 300
+midi C9 02 00
+wait 100
+expect cue 0
+tap PLAY
+wait 100
+# recording the song, a PC is written into it like PRESETS: bar 2 gets P3
+tap REC
+turn K1 -5
+tap PLAY
+wait 300
+midi C9 02 00
+wait 1800
+expect pattern 3
+tap PLAY
+tap REC
+wait 100
+expect songbar2.0 3
