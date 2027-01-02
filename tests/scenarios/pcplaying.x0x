@@ -1,0 +1,118 @@
+# Program Change in, more of what it can meet (pcgestures.x0x): a step held over the bar line, what a paste copies,
+# a note right behind a PC, an older project restored. 125 BPM: the next bar starts 1840 ms after PLAY's tap.
+wait 300
+# P1: kicks on steps 5 and 9; P2: a kick on step 5; P3: a kick on step 13
+tapkey b0
+tapkey w4
+press SAVE
+tapkey w1
+release SAVE
+tapkey w8
+tap GLO
+turn SELECT 9
+turn ALGO 10
+expect pcch 10
+tap HOME
+tap HOME
+midi C9 02 00
+wait 100
+tap EDIT
+tapkey w12
+expect hit0.0.12 1
+midi C9 00 00
+wait 100
+expect pattern 1
+# playing, step 5 tapped across the bar line where a PC changes the pattern: its release leaves P2's step 5 on
+tap PLAY
+wait 1500
+midi C9 01 00
+wait 270
+key w4 down
+wait 140
+expect pattern 2
+key w4 up
+wait 50
+expect hit0.0.4 1
+tap PLAY
+wait 600
+# the same with a knob turned after the change: no p-lock in P2
+midi C9 00 00
+wait 100
+tap PLAY
+wait 1500
+midi C9 01 00
+wait 270
+key w4 down
+wait 140
+expect pattern 2
+turn K1 5
+key w4 up
+wait 50
+expect lanes 0
+tap PLAY
+wait 600
+# playing, SAVE held and PRESETS turned: the paste is of what plays, P1, not of what is cued
+midi C9 00 00
+wait 100
+tap HOME
+expect view 0
+tap PLAY
+wait 200
+press SAVE
+turn PRESET 1
+expect cue 2
+tapkey w4
+release SAVE
+tap PLAY
+wait 600
+midi C9 04 00
+wait 100
+expect pattern 5
+expect hit0.0.8 1
+# SAVE pressed while a question is open, which HOME then closes: the paste is of P3, on now
+midi C9 02 00
+wait 100
+expect pattern 3
+tap GLO
+turn SELECT 17
+tap SEL
+press SAVE
+tap HOME
+tapkey w8
+release SAVE
+midi C9 08 00
+wait 100
+expect pattern 9
+expect hit0.0.12 1
+expect hit0.0.8 0
+# stopped, a PC and a note right behind it: the note is for the pattern the PC chose
+midi C9 00 00
+wait 100
+tap HOME
+tap EDIT
+turn ALGO 2
+tap SEQ
+tap REC
+midi C9 01 00
+midi 91 3C 40
+midi 81 3C 00
+wait 50
+expect pattern 2
+expect gate0.0 1
+expect note0.0 60
+midi C9 00 00
+wait 100
+expect gate0.0 0
+tap REC
+# a backup from before PC IN CH, restored: OFF, as at power-on
+tap SAVE
+wait 1500
+settrunc 32
+backup old.x0b
+expect pcch 10
+restore old.x0b
+expect restore_rc 0
+expect pcch 0
+midi C9 02 00
+wait 100
+expect pattern 1

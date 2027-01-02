@@ -128,7 +128,8 @@ static int load_obj(uint32_t obj, void *dst, uint32_t len)
 }
 
 /* the settings may have grown since they were saved: a shorter payload of this format loads into
- * the front of dst, and the rest keeps what dst held (zeros: the new settings' defaults) */
+ * the front of dst, and the settings added since (the MIDI channels and on) are 0, their defaults,
+ * not what the project before it had (a restore) */
 static int load_settings(settings_t *dst)
 {
     int n = plat_store_load(OBJ_SET, io_buf, sizeof io_buf);
@@ -137,6 +138,8 @@ static int load_settings(settings_t *dst)
         return -1;
     for (i = 0; i + 4u < (uint32_t)n; i++)
         ((uint8_t *)dst)[i] = io_buf[4u + i];
+    for (i = i > __builtin_offsetof(settings_t, midi_ch) ? i : __builtin_offsetof(settings_t, midi_ch); i < sizeof *dst; i++)
+        ((uint8_t *)dst)[i] = 0;
     if ((uint32_t)n == sizeof *dst + 4u) {           /* exactly what a save of these settings writes */
         stored_known[OBJ_SET] = 1;
         stored_hash[OBJ_SET] = hash_of(io_buf, (uint32_t)n);
